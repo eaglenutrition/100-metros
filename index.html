@@ -17,9 +17,9 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;background:rad
 #recs,#clock{position:absolute;bottom:22px;font-variant-numeric:tabular-nums;font-weight:600;font-size:24px;line-height:1.35}
 #recs{left:22px}#recs p{width:max-content}#recs b{min-width:44px;text-align:center}#recs em{font-style:normal;font-size:18px;line-height:32px;padding-right:12px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#recs em:empty{display:none}#recs p{display:flex;margin:0 0 4px;background:#0e4a52;border-radius:4px;overflow:hidden}#recs b{background:var(--gold);color:#10231f;padding:0 9px}#recs p+p b{background:#d5e6e4}#recs span{padding:0 14px;min-width:84px;text-align:right}
 #clock{right:22px;text-align:right}#time{background:#c9f0ea;color:#0b2f35;font-size:40px;line-height:1.15;padding:0 16px;min-width:130px;border-radius:4px 4px 0 0}#ev2{background:#12636b;padding:0 16px;border-radius:0 0 4px 4px}#sub{white-space:pre-line;font-size:18px;font-weight:500;text-shadow:0 1px 3px #000;margin-top:4px}
-#again{position:fixed;z-index:2;left:22px;top:14px;min-height:44px;padding:0 16px}#again[hidden]{display:none}@media(max-width:760px),(pointer:coarse){#again{left:14px}}
+#again[hidden],#menu[hidden]{display:none}#izq{position:fixed;z-index:2;left:22px;top:14px;display:flex;gap:8px;align-items:flex-start}#izq button{position:static;min-height:44px;padding:0 16px}@media(max-width:760px),(pointer:coarse){#izq{left:14px}}@media(max-width:760px){#izq{flex-direction:column}#izq b{display:none}#izq button{padding:0 14px}}
 #cam{position:fixed;z-index:2;right:138px;top:14px;min-height:44px;padding:0 14px}
-@media(max-width:760px),(pointer:coarse){#recs,#clock{bottom:auto;top:70px}#recs{left:14px;font-size:19px}#clock{right:14px}#time{font-size:32px}}
+@media(max-width:760px),(pointer:coarse){#recs,#clock{bottom:auto;top:70px}#recs{left:14px;font-size:19px}@media(max-width:760px){#recs{top:122px}}#clock{right:14px}#time{font-size:32px}}
 #msg{position:absolute;left:0;right:0;top:24%;text-align:center;font-size:clamp(34px,6vw,60px);font-style:italic;font-weight:700;line-height:1;text-shadow:0 4px 0 #000a;padding:0 16px}
 #pad{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:14px;align-items:center}
 .k{width:62px;height:54px;border-radius:9px;background:#fff;box-shadow:0 5px 0 #b9b9c9;display:grid;place-items:center;pointer-events:auto}
@@ -63,26 +63,26 @@ li em{font-style:normal;opacity:.8}
 #fiesta.pr b{font-size:clamp(38px,6vw,84px);animation:sube .4s ease-out both}#fiesta.pr strong{font-size:clamp(34px,4.6vw,62px);color:var(--gold)}
 @keyframes golpe{from{transform:scale(3.4) rotate(-5deg);opacity:0}}@keyframes latido{to{transform:scale(1.045)}}@keyframes sube{from{transform:translateY(26px);opacity:0}}@keyframes destello{from{opacity:.75}to{opacity:0}}
 @media(prefers-reduced-motion:reduce){#fiesta *,#fiesta::before{animation:none!important}#fiesta.wr::before{opacity:0}}
-@media(max-width:760px){#fiesta{padding-top:158px}#fiesta.wr b{font-size:min(15vw,96px)}#fiesta.pr b{font-size:min(11vw,64px)}}
+@media(max-width:760px){#fiesta{padding-top:206px}#fiesta.wr b{font-size:min(15vw,96px)}#fiesta.pr b{font-size:min(11vw,64px)}}
 #card .inv{width:100%;min-height:44px;margin:0 0 12px;background:#fff;color:#1b1d4d;font-size:20px}.url{user-select:text;-webkit-user-select:text;overflow-wrap:anywhere}
 #rec{margin:12px 0 0;text-align:center}
 </style></head><body>
 <canvas id="c"></canvas><div id="load"><span id="lt">Preparando el estadio</span><div><i></i></div></div>
 <div id="hud"><div id="recs"><p><b>RM</b><span id="wr"></span><em id="wn"></em></p><p><b id="orl">TÚ</b><span id="or"></span></p></div><div id="clock"><div id="time">0.0</div><div id="ev2"></div><div id="sub"></div></div><div id="msg" role="status"></div>
 <div id="pad"><div class="k" id="kL"><svg viewBox="0 0 24 24"><path d="M3 12 13 3v6h8v6h-8v6z"/></svg></div><div id="meter"><i></i></div><div class="k" id="kR"><svg viewBox="0 0 24 24"><path d="M21 12 11 3v6H3v6h8v6z"/></svg></div></div></div>
-<button id="again" hidden>Reiniciar (R)</button><button id="cam">Cámara: TV</button><button id="mute">Sonido: sí</button>
+<div id="izq"><button id="again" hidden></button><button id="menu" hidden>Menú<b> (Esc)</b></button></div><button id="cam">Cámara: TV</button><button id="mute">Sonido: sí</button>
 <div id="fiesta" role="status" hidden></div><div id="fps"></div>
 <section id="card"><div id="ev" role="group" aria-label="Distancia en metros"></div><h1 id="ttl">100 metros</h1><div id="body"><p>Alterna las flechas izquierda y derecha. Cuanto más rápido las toques, más rápido corres.</p><p>Repetir la misma flecha o tocar las dos a la vez no suma velocidad.</p></div><div id="pi" role="group" aria-label="Pista"><span id="pit">Tu pista</span><div></div></div><label id="nv">Nivel de los bots <output id="nvo"></output><input id="nvi" type="range" min="0" max="100" step="1"></label><button id="go">Correr (Espacio)</button><p id="rec"></p><button id="pjb"></button><button id="net">Jugar online con amigos</button></section><div id="tags" aria-hidden="true"></div>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 <script type="module">
-import'./js/p2p.js?v=15ac0cbd';
+import'./js/p2p.js?v=47fc7cf0';
 import * as THREE from 'three';
 import{EXRLoader}from'./lib/loaders/EXRLoader.js';
-import{loadModel,loadB64,dress,undress,runPose,strideLen,POSES,mix,setBib,setKit}from'./js/people.js?v=15ac0cbd';
-import{PJ,CUERPO,PIEL,PELO,COLOR as TINTA,BASE,limpia,viste}from'./js/personajes.js?v=15ac0cbd';
-import{fuegos}from'./js/fuegos.js?v=15ac0cbd';
-import{buildStadium,makeTrack,LANE,SUN}from'./js/stadium.js?v=15ac0cbd';
-import{Net,MAX,DIST,LEGS}from'./js/online.js?v=15ac0cbd';
+import{loadModel,loadB64,dress,undress,runPose,strideLen,POSES,mix,setBib,setKit}from'./js/people.js?v=47fc7cf0';
+import{PJ,CUERPO,PIEL,PELO,COLOR as TINTA,BASE,limpia,viste}from'./js/personajes.js?v=47fc7cf0';
+import{fuegos}from'./js/fuegos.js?v=47fc7cf0';
+import{buildStadium,makeTrack,LANE,SUN}from'./js/stadium.js?v=47fc7cf0';
+import{Net,MAX,DIST,LEGS}from'./js/online.js?v=47fc7cf0';
 const $=i=>document.getElementById(i),cv=$('c');
 for(const k of DIST){const b=document.createElement('button');b.id='p'+k;b.textContent=LEGS[k]?'Relevo '+k:k;if(LEGS[k]){b.className='rel';b.hidden=true}else b.setAttribute('aria-label',k+' metros');$('ev').append(b)}
 // ---------- Ajustes ----------
@@ -551,7 +551,7 @@ function watch(dt){
 }
 function draw(now){
   watch(now-lastF);lastF=now;
-  if(shown!==$('card').hidden){shown=$('card').hidden;$('again').hidden=!shown;$('again').textContent=race?'Salir':'Reiniciar (R)';resize()}
+  if(shown!==$('card').hidden){shown=$('card').hidden;$('again').hidden=!shown;$('again').innerHTML=race?'Salir de la sala':'Reiniciar<b> (R)</b>';$('menu').hidden=!shown||!!race;resize()}
   place(now);ren.render(scene,cam);
 }
 let hudT=0;
@@ -569,6 +569,7 @@ advance(now);draw(now);
 // ---------- Entrada ----------
 const key=e=>e.key==='ArrowLeft'?'L':e.key==='ArrowRight'?'R':null;
 addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!$('menu').hidden){$('menu').click();return}
   if(e.target.closest?.('input')){if(e.key==='Enter'&&!e.repeat)e.target.id==='cod'?$('unir').click():mainBtn();if(e.target.type!=='range'||e.code!=='Space')return}
   const k=key(e);
   if(k){e.preventDefault();if(!e.repeat)press(k,e.timeStamp);return}
@@ -587,6 +588,7 @@ for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{const k=touch
 $('go').onclick=mainBtn;
 for(const k of DIST)$('p'+k).onclick=()=>{if(people.length&&(E!==k||state==='over')){choose(k);if(mode==='sala'){net.event(k);card()}}$('p'+k).blur()};
 $('cam').onclick=()=>{setCam();$('cam').blur()};if(!tv)$('cam').textContent='Cámara: detrás';
+$('menu').onclick=()=>{$('menu').blur();if(!race&&people.length&&$('card').hidden)back('solo')};
 $('again').onclick=()=>{$('again').blur();if(race){net.leave();back('lobby')}else if(people.length)start()};
 $('mute').onclick=()=>{snd=!snd;$('mute').textContent='Sonido: '+(snd?'sí':'no');$('mute').blur()};
 addEventListener('resize',resize);
