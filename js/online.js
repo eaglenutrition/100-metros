@@ -1,6 +1,6 @@
 // Salas online sobre la capacidad "room" de la página: todo viaja como presencia (estado absoluto), nada se guarda.
 // Todos comparten el reloj del anfitrión, y solo él publica el resultado oficial (res), para que todas las pantallas muestren lo mismo.
-// Vestíbulo: cada jugador anuncia su sala. Sala: {n:nombre, h:anfitrión, d:prueba, go:{id,d,l:[peers],m}, r:{i,x,v,t,f}, q:mi hora, e:{peer:[q,hora anfitrión]}, res:{id,at,o:[[peer,tiempo,vel]],w:[quién batió el récord, 1 si había una marca antes]}}
+// Vestíbulo: cada jugador anuncia su sala. Sala: {n:nombre, h:anfitrión, d:prueba, go:{id,d,l:[peers],c:[pistas],m}, c:pista que pido, car:{peer:pista concedida}, r:{i,x,v,t,f}, q:mi hora, e:{peer:[q,hora anfitrión]}, res:{id,at,o:[[peer,tiempo,vel]],w:[quién batió el récord, 1 si había una marca antes]}}
 import{limpia,PJ}from'./personajes.js';
 export const MAX=8,DIST=[10,20,30,40,50,60,70,80,90,100,200,'4x100','2x200'];
 export const LEGS={'4x100':4,'2x200':2}; // corredores por equipo
@@ -10,12 +10,16 @@ const num=(v,a,b)=>typeof v==='number'&&isFinite(v)?Math.min(b,Math.max(a,v)):nu
 const name=v=>typeof v==='string'&&v.trim().slice(0,12)||'Amigo';
 // récords que trae cada jugador: {prueba:[tiempo,nombre]}
 const marcas=o=>{const r={};if(o&&typeof o==='object')for(const d of DIST){const x=o[d];if(Array.isArray(x)&&num(x[0],.5,600)===x[0]&&typeof x[1]==='string')r[d]=[x[0],x[1].trim().slice(0,60)||'Amigo']}return r};
+const ent=v=>Number.isInteger(v)&&v>=0&&v<8?v:null;
+// pistas repartidas por el anfitrión: {jugador: pista}, sin repetir
+const reparto=o=>{const r={},u=new Set();if(o&&typeof o==='object')for(const k of Object.keys(o).slice(0,20)){const v=ent(o[k]);if(v!=null&&!u.has(v)){u.add(v);r[k]=v}}return r};
+const LIBRES=[3,4,2,5,1,6,0,7];
 const rid=()=>Math.random().toString(36).slice(2,9);
 const race=r=>r&&typeof r==='object'&&typeof r.i==='string'?{i:r.i,x:num(r.x,0,400)??0,v:num(r.v,0,25)??0,t:num(r.t,0,600)??0,f:num(r.f,.5,600)}:null;
 export class Net{
   constructor(on){this.on=on;this.room=null;this.status='conectando';this.game=null;this.nick='Jugador';this.mio={};this.seen=new Set();this.noHost=0;this.clean();
     this.ready=this.open();setInterval(()=>{this.ping();this.tick()},500)}
-  clean(){this.last=null;this.res=null;this.fin={};this.firstAt=0;this.off=null;this.sam=[];this.hid=null;this.echo={};this.ordS=''}
+  clean(){this.last=null;this.res=null;this.fin={};this.firstAt=0;this.off=null;this.sam=[];this.hid=null;this.echo={};this.ordS='';this.car={};this.carS=''}
   // hora del anfitrión: se queda con la medición de menor ida y vuelta
   ping(){if(this.game&&!this.isHost)this.game.presence({q:this.q=Math.round(clock()*10)/10}).catch(()=>{})}
   now(){return clock()+(this.isHost?0:this.off??0)}
@@ -37,15 +41,27 @@ export class Net{
     const g=await(this.p2p?this.room.join(id,!id):this.room.join(id??'s-'+rid()));
     this.game=g;this.noHost=Date.now();this.clean();
     g.onPeers(()=>this.tick(),()=>{if(this.game===g){this.game=null;this.announce();this.on('cortada')}});
-    await g.presence({n:this.nick,d,go:null,r:null,h:id?null:1,...this.mio});this.announce();this.tick();
+    await g.presence({n:this.nick,d,go:null,r:null,h:id?null:1,c:this.quiero??null,...this.mio});this.announce();this.tick();
   }
   get code(){return this.p2p&&this.game?this.game.name.slice(2).toUpperCase():''}
   leave(){const g=this.game;this.game=null;g?.leave().catch(()=>{});this.announce();this.on()}
-  members(){return(this.game?.peers()??[]).filter(p=>p.kind==='viewer').map(p=>({id:p.peer,me:p.sameTab,h:p.presence.h===1,n:name(p.presence.n),d:dist(p.presence.d),go:p.presence.go,ord:p.presence.ord,res:p.presence.res,look:limpia(p.presence.p),pj:PJ[p.presence.pj]?p.presence.pj:0,rc:p.presence.rc,q:num(p.presence.q,0,1e14),e:p.presence.e,r:race(p.presence.r)}))}
+  members(){return(this.game?.peers()??[]).filter(p=>p.kind==='viewer').map(p=>({id:p.peer,me:p.sameTab,h:p.presence.h===1,n:name(p.presence.n),d:dist(p.presence.d),go:p.presence.go,ord:p.presence.ord,res:p.presence.res,look:limpia(p.presence.p),pj:PJ[p.presence.pj]?p.presence.pj:0,rc:p.presence.rc,c:ent(p.presence.c),car:p.presence.car,q:num(p.presence.q,0,1e14),e:p.presence.e,r:race(p.presence.r)}))}
   // orden de la sala, igual en todas las pantallas: el que fijó el anfitrión y al final los recién llegados
   order(){const M=this.members(),o=M.filter(m=>m.h).sort((a,b)=>a.id<b.id?-1:1)[0]?.ord,k=m=>{const i=Array.isArray(o)?o.indexOf(m.id):-1;return i<0?1e3:i};
     return M.sort((a,b)=>k(a)-k(b)||b.h-a.h||(a.id<b.id?-1:1))}
   move(id,s){const l=this.order().map(m=>m.id),i=l.indexOf(id),j=i+s;if(!this.isHost||i<0||j<0||j>=l.length)return;[l[i],l[j]]=[l[j],l[i]];this.game.presence({ord:l}).then(()=>this.tick()).catch(()=>{})}
+  // Pistas: cada uno pide la suya (c) y el anfitrión la concede al primero que llega (car)
+  pistas(){const h=this.host;return h?reparto(h.car):{}}
+  pide(v){this.quiero=v;this.game?.presence({c:v}).then(()=>this.tick()).catch(()=>{})}
+  reparte(M){ // solo el anfitrión
+    const c={},u=new Set();
+    for(const m of M)if(m.c!=null&&this.car[m.id]===m.c&&!u.has(m.c)){c[m.id]=m.c;u.add(m.c)}
+    for(const m of M)if(m.c!=null&&c[m.id]==null&&!u.has(m.c)){c[m.id]=m.c;u.add(m.c)}
+    this.car=c;const s=JSON.stringify(c);if(s!==this.carS){this.carS=s;this.game.presence({car:c}).catch(()=>{})}
+  }
+  // pista de cada corredor (o de cada equipo: la del primero de la fila que eligió)
+  carriles(l,k){const P=this.car,g=[],u=new Set();for(let i=0;i<l.length;i+=k){const v=l.slice(i,i+k).map(id=>P[id]).find(v=>v!=null&&!u.has(v))??null;g.push(v);if(v!=null)u.add(v)}
+    const f=LIBRES.filter(v=>!u.has(v));return g.map(v=>v??f.shift())}
   get host(){return this.members().filter(m=>m.h).sort((a,b)=>a.id<b.id?-1:1)[0]}
   get isHost(){return!!this.host?.me}
   tick(){
@@ -56,6 +72,8 @@ export class Net{
       if(me&&Date.now()-this.noHost>2500&&M.every(m=>m.id>=me.id))this.game.presence({h:1,d:this.d??100}).catch(()=>{})}
     if(this.isHost!==was){this.wasHost=this.isHost;this.announce()}
     if(h?.me){const o=this.order().map(m=>m.id).join();if(o!==this.ordS&&M.length){this.ordS=o;this.game.presence({ord:o.split(',')}).catch(()=>{})}} // fija el orden de llegada
+    if(h?.me)this.reparte(this.order());else if(h){this.car=reparto(h.car);this.carS=''}
+    if(h){if(me&&this.quiero!=null&&Object.keys(this.car).some(id=>id!==me.id&&this.car[id]===this.quiero))this.pide(null)} // otro la tomó antes
     if(h&&h.id!==this.hid){this.hid=h.id;this.sam=[];this.off=null;this.qSeen=0}
     if(h?.me){let ch=false;for(const m of M)if(!m.me&&m.q!=null&&this.echo[m.id]?.[0]!==m.q){this.echo[m.id]=[m.q,Math.round(clock()*10)/10];ch=true}
       if(ch){for(const k in this.echo)if(!M.some(m=>m.id===k))delete this.echo[k];this.game.presence({e:{...this.echo}}).catch(()=>{})}}
@@ -67,7 +85,7 @@ export class Net{
       this.last={id:g.id,l,d:dist(g.d)};this.res=null;this.fin={};this.firstAt=0;this.goAt=Date.now();
       // disparo a la misma hora para todos; sin medición de reloj, desde que llegó el aviso
       const left=h.me||this.off!=null?num((num(g.g,0,1e14)??0)-this.now(),-3000,4200):wait;
-      if((l.includes(me.id)||l.length<MAX)&&left>-3000)this.on('largada',{...this.last,gun:performance.now()+left,at:Date.now(),names:Object.fromEntries(l.map((id,k)=>[id,name(nm[k])])),looks:Object.fromEntries(M.map(m=>[m.id,m.look])),me:me.id});
+      if((l.includes(me.id)||l.length<MAX)&&left>-3000)this.on('largada',{...this.last,gun:performance.now()+left,at:Date.now(),names:Object.fromEntries(l.map((id,k)=>[id,name(nm[k])])),carril:(k=>{const n=Math.ceil(l.length/k),c=Array.isArray(g.c)?g.c.map(ent):[];return c.length===n&&!c.includes(null)&&new Set(c).size===n?c:LIBRES.slice(0,n)})(LEGS[dist(g.d)]??1),looks:Object.fromEntries(M.map(m=>[m.id,m.look])),me:me.id});
     }
     const L=this.last;
     if(L){
@@ -89,7 +107,8 @@ export class Net{
   }
   get running(){return!!this.last&&!this.res}
   fire(d){const k=LEGS[d]??1,A=this.order().slice(0,MAX),M=A.slice(0,A.length-A.length%k),m=Math.round(2700+Math.random()*900);
-    this.game.presence({d,res:null,go:{id:rid(),d,l:M.map(x=>x.id),n:M.map(x=>x.n),m,g:clock()+m}}).then(()=>this.tick()).catch(()=>{})}
+    this.reparte(this.order());
+    this.game.presence({d,res:null,go:{id:rid(),d,l:M.map(x=>x.id),n:M.map(x=>x.n),c:this.carriles(M.map(x=>x.id),k),m,g:clock()+m}}).then(()=>this.tick()).catch(()=>{})}
   marcas(){return this.members().filter(m=>!m.me&&m.rc).map(m=>marcas(m.rc))}
   event(d){this.game?.presence({d}).catch(()=>{})}
   send(r){this.game?.presence({r}).catch(()=>{})}
