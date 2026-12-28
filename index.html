@@ -16,7 +16,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;background:rad
 #hud{position:fixed;inset:0;pointer-events:none}
 #recs,#clock{position:absolute;bottom:22px;font-variant-numeric:tabular-nums;font-weight:600;font-size:24px;line-height:1.35}
 #recs{left:22px}#recs p{width:max-content}#recs b{min-width:44px;text-align:center}#recs em{font-style:normal;font-size:18px;line-height:32px;padding-right:12px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#recs em:empty{display:none}#recs p{display:flex;margin:0 0 4px;background:#0e4a52;border-radius:4px;overflow:hidden}#recs b{background:var(--gold);color:#10231f;padding:0 9px}#recs p+p b{background:#d5e6e4}#recs span{padding:0 14px;min-width:84px;text-align:right}
-#clock{right:22px;text-align:right}#time{background:#c9f0ea;color:#0b2f35;font-size:40px;line-height:1.15;padding:0 16px;min-width:130px;border-radius:4px 4px 0 0}#ev2{background:#12636b;padding:0 16px;border-radius:0 0 4px 4px}#sub{white-space:pre-line;font-size:18px;font-weight:500;text-shadow:0 1px 3px #000;margin-top:4px}
+#clock{right:22px;text-align:right}#time{background:#c9f0ea;color:#0b2f35;font-size:40px;line-height:1.15;padding:0 16px;min-width:130px;border-radius:4px 4px 0 0}#ev2{background:#12636b;padding:0 16px;border-radius:0 0 4px 4px}#pos{margin-top:8px;font-weight:700;font-size:54px;line-height:1;color:#ffd21f;text-shadow:0 2px 6px #000}#pos small{font-size:18px;color:#fff;font-weight:600;margin-left:6px}#pos.sube{animation:pos .45s}#pos[hidden]{display:none}@keyframes pos{0%{transform:scale(1.35)}100%{transform:none}}@media(prefers-reduced-motion:reduce){#pos.sube{animation:none}}#sub{white-space:pre-line;font-size:18px;font-weight:500;text-shadow:0 1px 3px #000;margin-top:4px}
 #again[hidden],#menu[hidden]{display:none}#izq{position:fixed;z-index:2;left:22px;top:14px;display:flex;gap:8px;align-items:flex-start}#izq button{position:static;min-height:44px;padding:0 16px}@media(max-width:760px),(pointer:coarse){#izq{left:14px}}@media(max-width:760px){#izq{flex-direction:column}#izq b{display:none}#izq button{padding:0 14px}}
 #cam{position:fixed;z-index:2;right:138px;top:14px;min-height:44px;padding:0 14px}
 @media(max-width:760px),(pointer:coarse){#recs,#clock{bottom:auto;top:70px}#recs{left:14px;font-size:19px}@media(max-width:760px){#recs{top:122px}}#clock{right:14px}#time{font-size:32px}}
@@ -67,23 +67,28 @@ li em{font-style:normal;opacity:.8}
 @media(max-width:760px){#fiesta{padding-top:206px}#fiesta.wr b{font-size:min(15vw,96px)}#fiesta.pr b{font-size:min(11vw,64px)}}
 #card .inv{width:100%;min-height:44px;margin:0 0 12px;background:#fff;color:#1b1d4d;font-size:20px}.url{user-select:text;-webkit-user-select:text;overflow-wrap:anywhere}
 #rec{margin:12px 0 0;text-align:center}
-</style></head><body>
+</style><script>
+(()=>{const V='081897b7',quieto=()=>{const c=document.getElementById('card'),n=document.getElementById('net');return !c||document.getElementById('load')||!c.hidden&&/^Jugar online/.test(n.textContent)};
+const mira=async()=>{try{const t=await(await fetch(location.pathname+'?n='+Date.now(),{cache:'no-store'})).text(),n=t.match(/js\?v=([a-z0-9]{8})/)?.[1];
+if(!n||n===V||sessionStorage.getItem('cien-version')===n||!quieto())return;sessionStorage.setItem('cien-version',n);const u=new URL(location.href);u.searchParams.set('v',n);location.replace(u)}catch{}};
+mira();setInterval(mira,60000);document.addEventListener('visibilitychange',()=>document.hidden||mira())})();
+</script></head><body>
 <canvas id="c"></canvas><div id="load"><span id="lt">Preparando el estadio</span><div><i></i></div></div>
-<div id="hud"><div id="recs"><p><b>RM</b><span id="wr"></span><em id="wn"></em></p><p><b id="orl">TÚ</b><span id="or"></span></p></div><div id="clock"><div id="time">0.0</div><div id="ev2"></div><div id="sub"></div></div><div id="msg" role="status"></div>
+<div id="hud"><div id="recs"><p><b>RM</b><span id="wr"></span><em id="wn"></em></p><p><b id="orl">TÚ</b><span id="or"></span></p></div><div id="clock"><div id="time">0.0</div><div id="ev2"></div><div id="pos" aria-live="off" hidden></div><div id="sub"></div></div><div id="msg" role="status"></div>
 <div id="pad"><div class="k" id="kL"><svg viewBox="0 0 24 24"><path d="M3 12 13 3v6h8v6h-8v6z"/></svg></div><div id="meter"><i></i></div><div class="k" id="kR"><svg viewBox="0 0 24 24"><path d="M21 12 11 3v6H3v6h8v6z"/></svg></div></div></div>
 <div id="izq"><button id="again" hidden></button><button id="menu" hidden>Menú<b> (Esc)</b></button></div><button id="cam">Cámara: TV</button><button id="mute">Sonido: sí</button>
 <div id="fiesta" role="status" hidden></div><div id="fps"></div>
 <section id="card"><div id="ev" role="group" aria-label="Distancia en metros"></div><h1 id="ttl">100 metros</h1><div id="body"><p>Alterna las flechas izquierda y derecha. Cuanto más rápido las toques, más rápido corres.</p><p>Repetir la misma flecha o tocar las dos a la vez no suma velocidad.</p></div><div id="pi" role="group" aria-label="Pista"><span id="pit">Tu pista</span><div></div></div><div id="bo" role="group" aria-label="Bots en la carrera" hidden><span>Bots en la carrera</span><button id="bom" aria-label="Quitar un bot">−</button><output id="bon">0</output><button id="boM" aria-label="Agregar un bot">+</button></div><label id="nv">Nivel de los bots <output id="nvo"></output><input id="nvi" type="range" min="0" max="100" step="1"></label><button id="go">Correr (Espacio)</button><p id="rec"></p><button id="pjb"></button><button id="net">Jugar online con amigos</button></section><div id="tags" aria-hidden="true"></div>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 <script type="module">
-import'./js/p2p.js?v=754d109d';
+import'./js/p2p.js?v=081897b7';
 import * as THREE from 'three';
 import{EXRLoader}from'./lib/loaders/EXRLoader.js';
-import{loadModel,loadB64,dress,undress,runPose,strideLen,POSES,mix,setBib,setKit}from'./js/people.js?v=754d109d';
-import{PJ,CUERPO,PIEL,PELO,COLOR as TINTA,BASE,limpia,viste}from'./js/personajes.js?v=754d109d';
-import{fuegos}from'./js/fuegos.js?v=754d109d';
-import{buildStadium,makeTrack,LANE,SUN}from'./js/stadium.js?v=754d109d';
-import{Net,MAX,DIST,LEGS,MUERTO}from'./js/online.js?v=754d109d';
+import{loadModel,loadB64,dress,undress,runPose,strideLen,POSES,mix,setBib,setKit}from'./js/people.js?v=081897b7';
+import{PJ,CUERPO,PIEL,PELO,COLOR as TINTA,BASE,limpia,viste}from'./js/personajes.js?v=081897b7';
+import{fuegos}from'./js/fuegos.js?v=081897b7';
+import{buildStadium,makeTrack,LANE,SUN}from'./js/stadium.js?v=081897b7';
+import{Net,MAX,DIST,LEGS,MUERTO}from'./js/online.js?v=081897b7';
 const $=i=>document.getElementById(i),cv=$('c');
 for(const k of DIST){const b=document.createElement('button');b.id='p'+k;b.textContent=LEGS[k]?'Relevo '+k:k;if(LEGS[k]){b.className='rel';b.hidden=true}else b.setAttribute('aria-label',k+' metros');$('ev').append(b)}
 // ---------- Ajustes ----------
@@ -208,6 +213,21 @@ function posta(){
     r.s=f+MUERTO;if(r.me){r.s=Math.max(r.s,simT);last=null;gaps=[];$('msg').textContent='¡Prepárate!'}}
 }
 const lleva=(t,d=0)=>{let a=t[0];for(const r of t)if(simT>=r.s-d)a=r;return a};   // quién lleva el bastón
+// Puesto en vivo en las pruebas con curva: ahí la largada escalonada engaña a la vista y solo cuenta la distancia corrida
+const listo=r=>r.done||r.f||0;
+function puesto(){
+  const G=race?.teams??R.filter(r=>!r.off).map(r=>[r]),yo=G.findIndex(t=>t.includes(me));if(yo<0||me.spec||G.length<2)return null;
+  const V=G.map(t=>{const u=t.at(-1),f=race?.res?.find(o=>o.id===u.pid)?.t||listo(u);return f?1e6-f:race?.teams?lleva(t).x:u.x});
+  return[V.filter(v=>v>V[yo]+1e-6).length+1,G.length];
+}
+let posV='';
+function marcador(){
+  const p=(E===200||LEGS[E])&&(state==='run'||state==='end'||state==='foto')?puesto():null,s=p?p.join():'',h=$('pos');if(s===posV)return;
+  const sube=p&&posV&&p[0]<+posV.split(',')[0];posV=s;h.hidden=!p;if(!p)return;
+  h.textContent=p[0]+'.º';h.append(el('small','','de '+p[1]+(race?.teams?' equipos':'')));h.classList.remove('sube');if(sube){void h.offsetWidth;h.classList.add('sube')}
+}
+// lo que corrió cada integrante, con el mismo redondeo que el total del equipo
+const tramos=F=>{let s=0;return F.map(f=>{if(!f)return null;const d=(+fmt(f)-s).toFixed(2);s=+fmt(f)+MUERTO;return d})};
 function press(k,ts){
   const el=$(k==='L'?'kL':'kR');el.classList.add('on');
   if(state!=='run')return;
@@ -369,7 +389,7 @@ function card(){
   if(state==='over'&&race?.teams){
     const eq=o=>race.l.indexOf(o.id)/k|0,w=race.res[0];$('ttl').textContent=!w?.t?'Sin ganador':race.res.length>1?'Ganó el equipo '+(eq(w)+1):'Relevo en '+fmt(w.t);
     race.res.forEach((o,i)=>{const n=eq(o),t=race.teams[n],li=el('li',t.includes(me)?'me':'');li.append(el('b','',o.t?i+1:''),el('span','','Equipo '+(n+1)),el('em','',o.t?fmt(o.t):'no terminó'));ol.append(li);
-      let s=0;t.forEach((r,j)=>{const f=o.p[j],x=el('li','tr'+(r===me?' yo':''));x.append(el('span','',r.n),el('em','',f?(+fmt(f)-s).toFixed(2):'--'));if(f)s=+fmt(f)+MUERTO;ol.append(x)})});
+      const Q=tramos(t.map((r,j)=>o.p[j]));t.forEach((r,j)=>{const x=el('li','tr'+(r===me?' yo':''));x.append(el('span','',r.n),el('em','',Q[j]??'--'));ol.append(x)})});
     ol.append(el('li','nota','Tiempo de cada corredor en sus '+D/k+' m. El total suma '+MUERTO.toFixed(1)+' s por cada entrega.'));
     if(race.rec)$('rec').textContent=`Nueva mejor marca de tu equipo: ${race.rec.toFixed(2)}`;
   }else if(state==='over'&&race){
@@ -577,8 +597,8 @@ function frame(now){
 advance(now);draw(now);
   if(now-hudT>40){hudT=now;
     $('time').textContent=race?.res?.[0]?.t?fmt(race.res[0].t):me.done&&!race?.teams?fmt(me.done):(state==='run'?simT:0).toFixed(1);
-    const pos=R.filter(r=>r.x>me.x).length+1;
-    $('sub').textContent=race?.teams?(state==='run'?race.teams.map((t,k)=>{const r=lleva(t);return`Equipo ${k+1}: ${r.n}, ${Math.min(D,Math.max(0,r.x))|0} m`}).join('\n'):''):state==='run'?`${Math.min(D,me.x)|0} m · ${(me.v*3.6).toFixed(0)} km/h · ${pos}.º`:'';
+    marcador();const pos=R.filter(r=>r.x>me.x).length+1;
+    $('sub').textContent=race?.teams?(state==='run'?race.teams.map((t,k)=>{const r=lleva(t);return`Equipo ${k+1}: ${r.n}, ${Math.min(D,Math.max(0,r.x))|0} m`+(t.includes(me)?tramos(t.map(listo)).map((q,j)=>q?`\n${t[j].n}: ${q}`:'').join(''):'')}).join('\n'):''):state==='run'?`${Math.min(D,me.x)|0} m · ${(me.v*3.6).toFixed(0)} km/h${E===200?'':` · ${pos}.º`}`:'';
     document.querySelector('#meter i').style.width=(state==='run'?Math.min(1,rate()/BAR)*100:0)+'%';
     $('hud').style.visibility=$('card').hidden?'visible':'hidden';
   }

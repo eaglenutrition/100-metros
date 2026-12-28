@@ -1,7 +1,7 @@
 // Salas online sobre la capacidad "room" de la página: todo viaja como presencia (estado absoluto), nada se guarda.
 // Todos comparten el reloj del anfitrión, y solo él publica el resultado oficial (res), para que todas las pantallas muestren lo mismo.
 // Vestíbulo: cada jugador anuncia su sala. Sala: {n:nombre, h:anfitrión, d:prueba, go:{id,d,l:[peers],c:[pistas],m}, c:pista que pido, car:{peer:pista concedida}, r:{i,x,v,t,f}, q:mi hora, e:{peer:[q,hora anfitrión]}, res:{id,at,o:[[peer,tiempo,vel]],w:[quién batió el récord, 1 si había una marca antes]}}
-import{limpia,PJ}from'./personajes.js?v=754d109d';
+import{limpia,PJ}from'./personajes.js?v=081897b7';
 export const MAX=8,DIST=[10,20,30,40,50,60,70,80,90,100,200,'4x100','2x200'];
 export const LEGS={'4x100':4,'2x200':2}; // corredores por equipo
 const dist=v=>DIST.includes(v)?v:100;
