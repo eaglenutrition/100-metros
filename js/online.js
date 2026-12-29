@@ -1,7 +1,7 @@
 // Salas online sobre la capacidad "room" de la página: todo viaja como presencia (estado absoluto), nada se guarda.
 // Todos comparten el reloj del anfitrión, y solo él publica el resultado oficial (res), para que todas las pantallas muestren lo mismo.
 // Vestíbulo: cada jugador anuncia su sala. Sala: {n:nombre, h:anfitrión, d:prueba, go:{id,d,l:[peers],c:[pistas],m}, c:pista que pido, car:{peer:pista concedida}, r:{i,x,v,t,f}, q:mi hora, e:{peer:[q,hora anfitrión]}, res:{id,at,o:[[peer,tiempo,vel]],w:[quién batió el récord, 1 si había una marca antes]}}
-import{limpia,PJ}from'./personajes.js?v=c3b40e33';
+import{limpia,PJ}from'./personajes.js?v=7493e411';
 export const MAX=8,DIST=[10,20,30,40,50,60,70,80,90,100,200,'4x100','2x200'];
 export const LEGS={'4x100':4,'2x200':2}; // corredores por equipo
 const dist=v=>DIST.includes(v)?v:100;
@@ -90,7 +90,7 @@ export class Net{
     const g=h?.go;
     if(g&&typeof g.id==='string'&&!this.seen.has(g.id)&&Array.isArray(g.l)&&me){
       this.seen.add(g.id);const l=g.l.filter(x=>typeof x==='string').slice(0,MAX),nm=Array.isArray(g.n)?g.n:[],wait=num(g.m,2200,4200)??2900;
-      const bots={};(Array.isArray(g.b)?g.b:[]).forEach((x,i)=>{if(Array.isArray(x)&&l.includes('bot'+i))bots['bot'+i]=[num(x[0],1,100)??12,num(x[1],.5,100)??12]});
+      const bots={};(Array.isArray(g.b)?g.b:[]).forEach((x,i)=>{if(Array.isArray(x)&&l.includes('bot'+i))bots['bot'+i]=[num(x[0],1,100)??12,num(x[1],.5,100)??12,[-1,0,1].includes(x[2])?x[2]:0]});
       this.last={id:g.id,l,d:dist(g.d),bots};this.res=null;this.fin={};this.firstAt=0;this.goAt=Date.now();
       // disparo a la misma hora para todos; sin medición de reloj, desde que llegó el aviso
       const left=h.me||this.off!=null?num((num(g.g,0,1e14)??0)-this.now(),-3000,4200):wait;
