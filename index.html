@@ -68,7 +68,7 @@ li em{font-style:normal;opacity:.8}
 #card .inv{width:100%;min-height:44px;margin:0 0 12px;background:#fff;color:#1b1d4d;font-size:20px}.url{user-select:text;-webkit-user-select:text;overflow-wrap:anywhere}
 #rec{margin:12px 0 0;text-align:center}
 </style><script>
-(()=>{const V='081897b7',quieto=()=>{const c=document.getElementById('card'),n=document.getElementById('net');return !c||document.getElementById('load')||!c.hidden&&/^Jugar online/.test(n.textContent)};
+(()=>{const V='839fcf46',quieto=()=>{const c=document.getElementById('card'),n=document.getElementById('net');return !c||document.getElementById('load')||!c.hidden&&/^Jugar online/.test(n.textContent)};
 const mira=async()=>{try{const t=await(await fetch(location.pathname+'?n='+Date.now(),{cache:'no-store'})).text(),n=t.match(/js\?v=([a-z0-9]{8})/)?.[1];
 if(!n||n===V||sessionStorage.getItem('cien-version')===n||!quieto())return;sessionStorage.setItem('cien-version',n);const u=new URL(location.href);u.searchParams.set('v',n);location.replace(u)}catch{}};
 mira();setInterval(mira,60000);document.addEventListener('visibilitychange',()=>document.hidden||mira())})();
@@ -81,14 +81,14 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',()=>
 <section id="card"><div id="ev" role="group" aria-label="Distancia en metros"></div><h1 id="ttl">100 metros</h1><div id="body"><p>Alterna las flechas izquierda y derecha. Cuanto más rápido las toques, más rápido corres.</p><p>Repetir la misma flecha o tocar las dos a la vez no suma velocidad.</p></div><div id="pi" role="group" aria-label="Pista"><span id="pit">Tu pista</span><div></div></div><div id="bo" role="group" aria-label="Bots en la carrera" hidden><span>Bots en la carrera</span><button id="bom" aria-label="Quitar un bot">−</button><output id="bon">0</output><button id="boM" aria-label="Agregar un bot">+</button></div><label id="nv">Nivel de los bots <output id="nvo"></output><input id="nvi" type="range" min="0" max="100" step="1"></label><button id="go">Correr (Espacio)</button><p id="rec"></p><button id="pjb"></button><button id="net">Jugar online con amigos</button></section><div id="tags" aria-hidden="true"></div>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 <script type="module">
-import'./js/p2p.js?v=081897b7';
+import'./js/p2p.js?v=839fcf46';
 import * as THREE from 'three';
 import{EXRLoader}from'./lib/loaders/EXRLoader.js';
-import{loadModel,loadB64,dress,undress,runPose,strideLen,POSES,mix,setBib,setKit}from'./js/people.js?v=081897b7';
-import{PJ,CUERPO,PIEL,PELO,COLOR as TINTA,BASE,limpia,viste}from'./js/personajes.js?v=081897b7';
-import{fuegos}from'./js/fuegos.js?v=081897b7';
-import{buildStadium,makeTrack,LANE,SUN}from'./js/stadium.js?v=081897b7';
-import{Net,MAX,DIST,LEGS,MUERTO}from'./js/online.js?v=081897b7';
+import{loadModel,loadB64,dress,undress,runPose,strideLen,POSES,mix,setBib,setKit}from'./js/people.js?v=839fcf46';
+import{PJ,CUERPO,PIEL,PELO,COLOR as TINTA,BASE,limpia,viste}from'./js/personajes.js?v=839fcf46';
+import{fuegos}from'./js/fuegos.js?v=839fcf46';
+import{buildStadium,makeTrack,LANE,SUN}from'./js/stadium.js?v=839fcf46';
+import{Net,MAX,DIST,LEGS,MUERTO}from'./js/online.js?v=839fcf46';
 const $=i=>document.getElementById(i),cv=$('c');
 for(const k of DIST){const b=document.createElement('button');b.id='p'+k;b.textContent=LEGS[k]?'Relevo '+k:k;if(LEGS[k]){b.className='rel';b.hidden=true}else b.setAttribute('aria-label',k+' metros');$('ev').append(b)}
 // ---------- Ajustes ----------
@@ -130,11 +130,9 @@ let pista=lee('cien-metros-pista',3);if(!Number.isInteger(pista)||pista<0||pista
 let nivel=Math.min(100,Math.max(0,Number.isFinite(lee('cien-metros-nivel',90))?lee('cien-metros-nivel',90):90));
 // 90 = los bots de siempre; 100 ronda 9.50 y 0 ronda 15 en los 100 m
 const ritmo=(n=nivel)=>n>=90?1-(n-90)*.003:1+(90-n)*.0061;
-let tope=null;
-function motor(){ // velocidad según personaje; tope(t): lo más lejos que puede ir a los t segundos
+function motor(){ // velocidad según personaje: su tiempo es el de toques parejos a REF por segundo, no un tope
   const cap=PJ[pj][1],L=EV[E].leg??full(D),T=cap*EV[L].best/9.5,q=(cap?T:EV[E].best)-REACT;
-  VI=L/(q-TAU*(1-Math.exp(-q/TAU)));tope=null;
-  if(cap){const V=L/(T-TAU*(1-Math.exp(-T/TAU)));tope=t=>V*(t-TAU*(1-Math.exp(-t/TAU)))}
+  VI=L/(q-TAU*(1-Math.exp(-q/TAU)));
 }
 let race=null,mode='solo';   // solo | lobby | sala
 function reset(){
@@ -185,7 +183,6 @@ function step(dt){
       if(r.done)r.v*=Math.exp(-dt*roce);
       else r.v+=(speedFor(rate())-r.v)*dt/TAU;
       r.x+=r.v*dt;
-      if(tope&&!r.done){const m=r.base+tope(simT-r.s);if(r.x>m){r.x=Math.max(x0,m);r.v=(r.x-x0)/dt}}
     }else{
       const x=r.done?r.x+r.v*dt:r.base+r.at(simT-r.s);
       if(r.done)r.v*=Math.exp(-dt*(r.bot&&r.goal<D?roce:.72));else r.v=(x-r.x)/dt;

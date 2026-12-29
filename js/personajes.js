@@ -1,4 +1,4 @@
-// Personajes: el primero no tiene límite; los demás tienen un tope real en los 100 m (en segundos).
+// Personajes: cada uno con su ritmo en los 100 m (segundos a 14 toques parejos por segundo). Ninguno tiene tope.
 export const PJ=[['Rayo',0],['Guepardo',10],['Halcón',10.2],['Puma',10.4],['Galgo',10.6],['Lobo',10.8],['Zorro',11],['Liebre',11.2],['Gato',11.4],['Oso',11.6],['Panda',11.8],['Tortuga',12]];
 // Apariencia: solo índices de estas listas, así viaja liviana y segura entre jugadores
 export const CUERPO=['a','b','c'];
