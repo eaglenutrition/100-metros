@@ -31,7 +31,7 @@ function bibTex(num,name){
 }
 // cambia el nombre del dorsal sin tocar el uniforme
 export function setBib(person,num,name){
-  for(const m of person.meshes){const b=m.material.userData?.bib;if(b&&b.name!==num+name){b.value.dispose();b.value=bibTex(num,name);b.name=num+name}}
+  for(const m of person.meshes){const b=m.material.userData?.bib;if(b&&num!=null&&b.name!==num+name){b.value.dispose();b.value=bibTex(num,name);b.name=num+name}}
 }
 // cambia los colores del uniforme (cada equipo de relevos lleva el suyo)
 export function setKit(person,kit){
@@ -41,14 +41,15 @@ function suitMat(s,kit,num,name){
   const m=new THREE.MeshStandardMaterial({color:'#fff',roughness:.6,side:THREE.DoubleSide});
   const col=c=>({value:new THREE.Color(c)});
   const ck=m.userData.kit={top:col(kit.top),short:col(kit.short),trim:col(kit.trim)};
-  const bib=m.userData.bib={value:bibTex(num,name)};
+  const bib=m.userData.bib={value:num==null?new THREE.Texture():bibTex(num,name)};
   m.onBeforeCompile=sh=>{
-    Object.assign(sh.uniforms,{uS:{value:new THREE.Vector4(...s.sh,...s.d)},uH:{value:new THREE.Vector4(s.hem,s.waist,s.neck[0],s.nr)},uA:{value:new THREE.Vector2(s.arm,s.pit)},uT:ck.top,uB:ck.short,uC:ck.trim,uBib:bib,uCh:{value:s.chest[1]}});
+    Object.assign(sh.uniforms,{uS:{value:new THREE.Vector4(...s.sh,...s.d)},uH:{value:new THREE.Vector4(s.hem,s.waist,s.neck[0],s.nr)},uA:{value:new THREE.Vector2(s.arm,s.pit)},uK:{value:new THREE.Vector3(s.k??1,s.px??9,num==null?0:1)}, // escala, ancho del torso (mangas) y si lleva dorsal
+      uT:ck.top,uB:ck.short,uC:ck.trim,uBib:bib,uCh:{value:s.chest[1]}});
     sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vR;varying float vF;').replace('#include <begin_vertex>','#include <begin_vertex>\nvR=position;vF=normal.z;');
-    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vR;varying float vF;uniform vec4 uS,uH;uniform vec2 uA;uniform float uCh;uniform vec3 uT,uB,uC;uniform sampler2D uBib;')
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vR;varying float vF;uniform vec4 uS,uH;uniform vec2 uA;uniform vec3 uK;uniform float uCh;uniform vec3 uT,uB,uC;uniform sampler2D uBib;')
     .replace('#include <color_fragment>',`#include <color_fragment>
       float ax=abs(vR.x);
-      float eA=max(uA.x-((ax-uS.x)*uS.z+(vR.y-uS.y)*uS.w),uA.y-vR.y), eN=length(vec2(ax*1.05,vR.y-uH.z))-uH.w, eH=vR.y-uH.x;
+      float eA=max(uA.x-((ax-uS.x)*uS.z+(vR.y-uS.y)*uS.w),min(uA.y-vR.y,uK.y-ax)), eN=length(vec2(ax*1.05,vR.y-uH.z))-uH.w, eH=vR.y-uH.x;
       float e=min(eH,min(eA,eN)); if(e<0.) discard;
       vec3 k=vR.y<uH.y?uB:uT;
       if(vR.y>uH.y&&vR.y<uH.y+.012) k=uC;
@@ -57,8 +58,8 @@ function suitMat(s,kit,num,name){
       if(ax>.1&&vR.y<uS.y-.1) k=mix(k,uC,side);
       if(eH<.012) k*=.7;
       k*=.94+.06*sin(vR.y*2600.)*sin(vR.x*2600.);
-      vec2 b=vec2((vF>0.?vR.x:-vR.x)/.24+.5,(vR.y-(uCh+.045))/.18+.5);
-      if(ax<.12&&b.y>0.&&b.y<1.&&abs(vF)>.25) k=texture2D(uBib,b).rgb*.93;
+      vec2 b=vec2((vF>0.?vR.x:-vR.x)/(.24*uK.x)+.5,(vR.y-(uCh+.045*uK.x))/(.18*uK.x)+.5);
+      if(uK.z>.5&&ax<.12*uK.x&&b.y>0.&&b.y<1.&&abs(vF)>.25) k=texture2D(uBib,b).rgb*.93;
       diffuseColor.rgb=k;`);
   };
   return m;
