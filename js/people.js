@@ -27,12 +27,17 @@ export async function loadModel(url){
 const EQUIPO=['CÓNDOR','ANDES','PACÍFICO','PAMPA','VOLCÁN','PATAGONIA','ATLÁNTICO','DESIERTO','SELVA','AURORA','GLACIAR','TORMENTA'];
 const hashC=c=>{const h=new THREE.Color(c).getHex();return Math.imul(h,781)>>>7};
 const claro=c=>{const k=new THREE.Color(c);return k.r*.3+k.g*.6+k.b*.1>.32};
-function lamina(d){
-  const c=document.createElement('canvas');c.width=1024;c.height=768;const g=c.getContext('2d'),F=(w,t,x,y,mx,al='center')=>{g.font=w+' "Barlow Condensed","Arial Narrow",Arial';g.textAlign=al;g.fillText(t,x,y,mx)};
-  // dorsal: papel con arrugas, auspicio arriba, nombre grande y banda oscura abajo
+// el papel arrugado es lo más lento de pintar: se hacen cuatro y se reparten
+const papeles=[];let turno=0;
+function papel(){const n=turno++%4;if(papeles[n])return papeles[n];const c=papeles[n]=document.createElement('canvas');c.width=640;c.height=448;const g=c.getContext('2d');
   g.fillStyle='#f4f3ee';g.fillRect(0,0,640,448);
   // papel: pliegues largos y suaves, que nacen de los broches
   g.filter='blur(7px)';for(let i=0;i<14;i++){const e=i%4,x=e%2?620:20,y=e>1?322:20,a=Math.atan2(200-y,320-x)+(Math.random()-.5)*1.5,l=120+Math.random()*260;for(const[c,o]of[['#5a5a6a30',0],['#ffffffb0',9]]){g.strokeStyle=c;g.lineWidth=10;g.beginPath();g.moveTo(x,y+o);g.quadraticCurveTo(x+Math.cos(a)*l*.5+20*Math.random(),y+o+Math.sin(a)*l*.5,x+Math.cos(a+.25)*l,y+o+Math.sin(a+.25)*l);g.stroke()}}g.filter='none';
+  return c}
+function lamina(d){
+  const c=document.createElement('canvas');c.width=1024;c.height=768;const g=c.getContext('2d'),F=(w,t,x,y,mx,al='center')=>{g.font=w+' "Barlow Condensed","Arial Narrow",Arial';g.textAlign=al;g.fillText(t,x,y,mx)};
+  // dorsal: papel con arrugas, auspicio arriba, nombre grande y banda oscura abajo
+  g.drawImage(papel(),0,0);
   g.fillStyle='#1d55a8';F('700 128px','SPRINT',370,122,420);g.lineWidth=11;g.strokeStyle='#1d55a8';for(let i=0;i<6;i++){const a=i*Math.PI/3;g.beginPath();g.ellipse(92+Math.cos(a)*22,76+Math.sin(a)*22,20,9,a+Math.PI/2,0,7);g.stroke()}
   g.fillStyle='#101114';F('700 186px',d.name.toUpperCase(),320,290,580);
   g.fillStyle='#14161f';g.fillRect(0,340,640,108);g.fillStyle='#fff';F('600 70px','ATLETISMO 26',344,418,470);g.fillStyle='#e07b39';g.beginPath();g.arc(74,394,30,0,7);g.fill();
@@ -47,10 +52,12 @@ function lamina(d){
   g.beginPath();g.moveTo(724,456);g.lineTo(800,456);g.lineTo(800,496);g.quadraticCurveTo(796,522,762,534);g.quadraticCurveTo(728,522,724,496);g.closePath();g.fill();g.fillStyle=d.kit.short;g.beginPath();g.moveTo(732,500);g.lineTo(792,464);g.lineTo(792,488);g.lineTo(738,520);g.fill();
   const x=new THREE.CanvasTexture(c);x.colorSpace=THREE.SRGBColorSpace;x.anisotropy=8;return x;
 }
-const pinta=m=>{const u=m.userData,d=u.datos,k=d.num+d.name+d.kit.top+d.kit.short+d.kit.trim;if(d.num==null||u.bib.clave===k)return;u.bib.clave=k;u.bib.value.dispose();u.bib.value=lamina(d)};
+const pinta=m=>{const u=m.userData,d=u.datos,k=d.num+d.name+d.kit.top+d.kit.short+d.kit.trim;if(d.num==null||d.espera||u.bib.clave===k)return;u.bib.clave=k;u.bib.value.dispose();u.bib.value=lamina(d)};
 // cambia el nombre del dorsal sin tocar el uniforme
-export function setBib(person,num,name){
-  for(const m of person.meshes){const d=m.material.userData?.datos;if(d&&d.num!=null&&num!=null){d.num=num;d.name=String(name);pinta(m.material)}}
+// kit: si también cambia el uniforme, se pinta una sola vez
+export function setBib(person,num,name,kit){
+  for(const m of person.meshes){const d=m.material.userData?.datos;if(d&&d.num!=null&&num!=null){d.num=num;d.name=String(name);d.espera=false;if(!kit)pinta(m.material)}}
+  if(kit)setKit(person,kit);
 }
 // cambia los colores del uniforme (cada equipo de relevos lleva el suyo)
 export function setKit(person,kit){
@@ -64,11 +71,11 @@ const nitido=sh=>{sh.uniforms.uAlfa=alfa;sh.fragmentShader='uniform float uAlfa;
 const reposo=(sh,mas='')=>{nitido(sh);sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 ex;varying vec3 vR;varying vec3 vNR;varying vec4 vX;').replace('#include <begin_vertex>','#include <begin_vertex>\nvR=position;vNR=normal;vX=ex;'+mas)};
 // la tela real nunca es un color puro: baja un poco la saturación y el brillo
 const tela=(c,ad)=>{if(ad){const l=c.r*.3+c.g*.59+c.b*.11;c.lerp(new THREE.Color(l,l,l),.16).multiplyScalar(.9).addScalar(.006)}return c};
-function suitMat(s,kit,num,name){
+function suitMat(s,kit,num,name,espera){
   const m=new THREE.MeshStandardMaterial({color:'#fff',roughness:.72,side:THREE.DoubleSide});
   const adulto=s.mus?1:0,col=c=>({value:tela(new THREE.Color(c),adulto)});
   const ck=m.userData.kit={top:col(kit.top),short:col(kit.short),trim:col(kit.trim)};
-  m.userData.ad=adulto;m.userData.dis={value:hashC(kit.top)%4};m.userData.datos={num,name:String(name??''),kit:{...kit}};
+  m.userData.ad=adulto;m.userData.dis={value:hashC(kit.top)%4};m.userData.datos={espera,num,name:String(name??''),kit:{...kit}};
   const bib=m.userData.bib={value:new THREE.Texture()};pinta(m);
   m.onBeforeCompile=sh=>{
     Object.assign(sh.uniforms,{uS:{value:new THREE.Vector4(...s.sh,...s.d)},uH:{value:new THREE.Vector4(s.hem,s.waist,s.neck[0],s.nr)},uA:{value:new THREE.Vector2(s.arm,s.pit)},uK:{value:new THREE.Vector4(s.k??1,s.px??9,num==null?0:1,adulto)}, // escala, ancho del torso (mangas), si lleva dorsal y si es adulto
@@ -211,7 +218,7 @@ export function dress(model,o){
     hair:!real&&o.hairTex&&alpha(o.hairTex,o.hair||'#fff'),scalp:real&&o.hair&&furMat(o.hair,o.peinado??[3,1,0,2,1,3,0,2][v%8],[vin,model.extra.headTop[1]],model.extra.linea),
     shoes:new THREE.MeshStandardMaterial({map:shared('t'+(o.shoeTex||'z'),()=>tex(o.shoeTex||'img/zapatillas.jpg')),color:o.shoe||'#fff',roughness:.45}),
     outfit:o.outfit&&new THREE.MeshStandardMaterial({map:shared('t'+o.outfit,()=>tex(o.outfit)),color:o.outfitTint||'#fff',roughness:.85,side:THREE.DoubleSide}),
-    suit:o.kit&&suitMat(model.suit,o.kit,o.num,o.name)};
+    suit:o.kit&&suitMat(model.suit,o.kit,o.num,o.name,o.espera)};
   // pelo teñido: la textura solo da las sombras y el color elegido se ve tal cual
   if(M.hair&&o.hairLum){const l=o.hairLum.toFixed(4);M.hair.customProgramCacheKey=()=>'pelo'+l;M.hair.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <map_fragment>',`vec4 h=texture2D(map,vMapUv);diffuseColor.rgb*=.55+.45*min(dot(h.rgb,vec3(.33))/${l},2.);diffuseColor.a*=h.a;`)}}
   const zc=real?new THREE.Color(['#e9e9ee','#15161a','#d8ff3a','#15161a','#f4f4f4','#24252b','#ff5a3c','#15161a'][v%8]):null,media=real?new THREE.Color(...(v%3?[.011,.012,.014]:[.55,.55,.56])):null;
