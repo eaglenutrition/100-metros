@@ -1,7 +1,7 @@
 // Salas online sobre la capacidad "room" de la página: todo viaja como presencia (estado absoluto), nada se guarda.
 // Todos comparten el reloj del anfitrión, y solo él publica el resultado oficial (res), para que todas las pantallas muestren lo mismo.
 // Vestíbulo: cada jugador anuncia su sala. Sala: {n:nombre, h:anfitrión, d:prueba, go:{id,d,l:[peers],c:[pistas],m}, c:pista que pido, j2:{n,pj,p} segundo jugador del mismo compu (viaja como el corredor "<peer>~2", con c2 y r2), car:{peer:pista concedida}, r:{i,x,v,t,f}, q:mi hora, e:{peer:[q,hora anfitrión]}, res:{id,at,o:[[peer,tiempo,vel]],w:[quién batió el récord, 1 si había una marca antes]}}
-import{limpia,PJ}from'./personajes.js?v=1bfc0736';
+import{limpia,PJ}from'./personajes.js?v=7e5db1bf';
 export const MAX=8,DIST=[10,20,30,40,50,60,70,80,90,100,200,'4x100','2x200'];
 export const LEGS={'4x100':4,'2x200':2}; // corredores por equipo
 const dist=v=>DIST.includes(v)?v:100;
@@ -14,9 +14,10 @@ const ent=v=>Number.isInteger(v)&&v>=0&&v<8?v:null;
 // pistas repartidas por el anfitrión: {jugador: pista}, sin repetir
 const reparto=o=>{const r={},u=new Set();if(o&&typeof o==='object')for(const k of Object.keys(o).slice(0,20)){const v=ent(o[k]);if(v!=null&&!u.has(v)){u.add(v);r[k]=v}}return r};
 export const MUERTO=.5; // segundos quietos en cada entrega del bastón
-// Olympics: cuatro rondas, cada una con su nivel de bots; pasa la mitad de los corredores (o equipos)
-export const RONDAS=[['1/8vos de final',70,'los 1/8vos de final'],['1/4vos de final',80,'los 1/4vos de final'],['Semifinal',90,'la semifinal'],['Final',100,'la final']],pasan=n=>Math.max(1,n>>1);
-const oly=o=>o&&typeof o==='object'&&[0,1,2,3].includes(o.r)?{r:o.r,q:Array.isArray(o.q)?o.q.filter(x=>typeof x==='string').slice(0,8):null,f:o.f===1?1:0}:null;
+// Olympics: hasta seis rondas (se elige desde cuál partir), cada una con su nivel de bots; pasa la mitad de los corredores (o equipos)
+export const RONDAS=[['1/32 de final',50,'los 1/32 de final'],['1/16 de final',60,'los 1/16 de final'],['1/8vos de final',70,'los 1/8vos de final'],['1/4vos de final',80,'los 1/4vos de final'],['Semifinal',90,'la semifinal'],['Final',100,'la final']],pasan=n=>Math.max(1,n>>1),FIN=RONDAS.length-1,PARTES=3; // FIN: la final; se puede partir desde cualquiera de las primeras PARTES
+const ronda=v=>Number.isInteger(v)&&v>=0&&v<=FIN?v:null;
+const oly=o=>o&&typeof o==='object'&&ronda(o.r)!=null?{r:o.r,p:Math.min(o.r,PARTES-1,ronda(o.p)??0),q:Array.isArray(o.q)?o.q.filter(x=>typeof x==='string').slice(0,8):null,f:o.f===1?1:0}:null;
 const LIBRES=[3,4,2,5,1,6,0,7];
 const rid=()=>Math.random().toString(36).slice(2,9);
 const race=r=>r&&typeof r==='object'&&typeof r.i==='string'?{i:r.i,x:num(r.x,0,400)??0,v:num(r.v,0,25)??0,t:num(r.t,0,600)??0,f:num(r.f,.5,600)}:null;
@@ -59,7 +60,7 @@ export class Net{
   // Bots: el anfitrión elige cuántos y su nivel; llenan los cupos libres al final de la fila
   get ol(){return this.host?.ol??null}
   vivos(){const q=this.ol?.q,M=this.order();return q?M.filter(m=>q.includes(m.id)):M} // los que siguen en competencia
-  olimpia(si){if(this.isHost)this.game.presence({ol:si?{r:0,q:null,f:0}:null}).then(()=>this.tick()).catch(()=>{})}
+  olimpia(si,p=0){if(this.isHost)this.game.presence({ol:si?{r:p,p,q:null,f:0}:null}).then(()=>this.tick()).catch(()=>{})}
   get bots(){const h=this.host;if(h?.ol){const n=this.vivos().length;return n?MAX-Math.min(MAX,n):0}return h?Math.max(0,Math.min(Math.round(h.b),MAX-this.members().length)):0}
   // nivel de cada bot: el suyo si el anfitrión los puso distintos, o el general
   nivelBot(i){const h=this.host;return h?.ol?RONDAS[h.ol.r][1]:h?.bn?.[i]??h?.bl??90}
@@ -99,7 +100,7 @@ export class Net{
     if(g&&typeof g.id==='string'&&!this.seen.has(g.id)&&Array.isArray(g.l)&&me){
       this.seen.add(g.id);const l=g.l.filter(x=>typeof x==='string').slice(0,MAX),nm=Array.isArray(g.n)?g.n:[],wait=num(g.m,2200,4200)??2900;
       const bots={};(Array.isArray(g.b)?g.b:[]).forEach((x,i)=>{if(Array.isArray(x)&&l.includes('bot'+i))bots['bot'+i]=[num(x[0],1,100)??12,num(x[1],.5,100)??12,[-1,0,1].includes(x[2])?x[2]:0]});
-      this.last={id:g.id,l,d:dist(g.d),bots,o:[0,1,2,3].includes(g.o)?g.o:null};this.res=null;this.fin={};this.firstAt=0;this.goAt=Date.now();
+      this.last={id:g.id,l,d:dist(g.d),bots,o:ronda(g.o)};this.res=null;this.fin={};this.firstAt=0;this.goAt=Date.now();
       // disparo a la misma hora para todos; sin medición de reloj, desde que llegó el aviso
       const left=h.me||this.off!=null?num((num(g.g,0,1e14)??0)-this.now(),-3000,4200):wait;
       if(left>-3000)this.on('largada',{...this.last,gun:performance.now()+left,at:Date.now(),names:Object.fromEntries(l.map((id,k)=>[id,name(nm[k])])),carril:(k=>{const n=Math.ceil(l.length/k),c=Array.isArray(g.c)?g.c.map(ent):[];return c.length===n&&!c.includes(null)&&new Set(c).size===n?c:LIBRES.slice(0,n)})(LEGS[dist(g.d)]??1),looks:Object.fromEntries(M.map(m=>[m.id,m.look])),me:me.id,me2:M.find(m=>m.me&&m.j===2)?.id??null});
@@ -125,7 +126,7 @@ export class Net{
         if(all||late){const o=T.map(t=>{const id=t[k-1];return[id,llega(t),this.fin[id]?.[1]??(B(id)?10:0),...(k>1?[pasos(t)]:[])]}).sort((a,b)=>(a[1]??1e9)-(b[1]??1e9));
           const puro=o.find(x=>x[1]&&T.find(t=>t[k-1]===x[0]).every(id=>B(id)==null)); // los récords los rompen los jugadores, no los bots
           // en Olympics el mismo aviso trae quiénes siguen, así todas las pantallas cambian de ronda juntas
-          const sig={};if(L.o!=null&&h.ol){const q=o.slice(0,pasan(T.length)).filter(x=>x[1]).flatMap(x=>T.find(t=>t[k-1]===x[0])).filter(id=>B(id)==null),f=L.o===3||!q.length;sig.ol={r:f?L.o:L.o+1,q,f:f?1:0}}
+          const sig={};if(L.o!=null&&h.ol){const q=o.slice(0,pasan(T.length)).filter(x=>x[1]).flatMap(x=>T.find(t=>t[k-1]===x[0])).filter(id=>B(id)==null),f=L.o===FIN||!q.length;sig.ol={r:f?L.o:L.o+1,p:h.ol.p,q,f:f?1:0}}
           this.game.presence({...sig,res:{id:L.id,at:clock()+1300,o,w:this.juez?.(L.d,puro)??null}}).then(()=>this.tick()).catch(()=>{})}
       }
     }
