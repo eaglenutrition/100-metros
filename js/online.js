@@ -1,7 +1,7 @@
 // Salas online sobre la capacidad "room" de la página: todo viaja como presencia (estado absoluto), nada se guarda.
 // Todos comparten el reloj del anfitrión, y solo él publica el resultado oficial (res), para que todas las pantallas muestren lo mismo.
 // Vestíbulo: cada jugador anuncia su sala. Sala: {n:nombre, h:anfitrión, d:prueba, go:{id,d,l:[peers],c:[pistas],m}, c:pista que pido, j2:{n,pj,p} segundo jugador del mismo compu (viaja como el corredor "<peer>~2", con c2 y r2), car:{peer:pista concedida}, r:{i,x,v,t,f}, q:mi hora, e:{peer:[q,hora anfitrión]}, res:{id,at,o:[[peer,tiempo,vel]],w:[quién batió el récord, 1 si había una marca antes]}}
-import{limpia,PJ}from'./personajes.js?v=7e5db1bf';
+import{limpia,PJ}from'./personajes.js?v=12ef991b';
 export const MAX=8,DIST=[10,20,30,40,50,60,70,80,90,100,200,'4x100','2x200'];
 export const LEGS={'4x100':4,'2x200':2}; // corredores por equipo
 const dist=v=>DIST.includes(v)?v:100;
@@ -51,7 +51,7 @@ export class Net{
   get lista(){return !this.p2p||!this.game||!this.isHost||this.game.lista}
   get code(){return this.p2p&&this.game?this.game.name.slice(2).toUpperCase():''}
   leave(){const g=this.game;this.game=null;g?.leave().catch(()=>{});this.announce();this.on()}
-  members(){return(this.game?.peers()??[]).filter(p=>p.kind==='viewer').flatMap(p=>{const m=({id:p.peer,me:p.sameTab,h:p.presence.h===1,n:name(p.presence.n),d:dist(p.presence.d),go:p.presence.go,ord:p.presence.ord,res:p.presence.res,look:limpia(p.presence.p),pj:PJ[p.presence.pj]?p.presence.pj:0,rc:p.presence.rc,c:ent(p.presence.c),b:num(p.presence.b,0,MAX-1)??0,bl:num(p.presence.bl,0,100)??90,bn:Array.isArray(p.presence.bn)?p.presence.bn.slice(0,MAX-1).map(v=>num(v,0,100)):null,ol:oly(p.presence.ol),car:p.presence.car,q:num(p.presence.q,0,1e14),e:p.presence.e,r:race(p.presence.r)}),b=p.presence.j2;
+  members(){return(this.game?.peers()??[]).filter(p=>p.kind==='viewer').flatMap(p=>{const m=({id:p.peer,me:p.sameTab,h:p.presence.h===1,n:name(p.presence.n),d:dist(p.presence.d),go:p.presence.go,ord:p.presence.ord,res:p.presence.res,look:limpia(p.presence.p),pj:PJ[p.presence.pj]?p.presence.pj:0,rc:p.presence.rc,rp:p.presence.rp,c:ent(p.presence.c),b:num(p.presence.b,0,MAX-1)??0,bl:num(p.presence.bl,0,100)??90,bn:Array.isArray(p.presence.bn)?p.presence.bn.slice(0,MAX-1).map(v=>num(v,0,100)):null,ol:oly(p.presence.ol),car:p.presence.car,q:num(p.presence.q,0,1e14),e:p.presence.e,r:race(p.presence.r)}),b=p.presence.j2;
     // dos personas en el mismo compu: la segunda es un corredor más, sin poderes de anfitrión
     return b&&typeof b==='object'?[m,{id:m.id+'~2',me:m.me,j:2,h:false,n:name(b.n),d:m.d,look:limpia(b.p),pj:PJ[b.pj]?b.pj:0,c:ent(p.presence.c2),b:0,ol:null,q:null,r:race(p.presence.r2)}]:[m]})}
   // orden de la sala, igual en todas las pantallas: el que fijó el anfitrión y al final los recién llegados
@@ -103,7 +103,7 @@ export class Net{
       this.last={id:g.id,l,d:dist(g.d),bots,o:ronda(g.o)};this.res=null;this.fin={};this.firstAt=0;this.goAt=Date.now();
       // disparo a la misma hora para todos; sin medición de reloj, desde que llegó el aviso
       const left=h.me||this.off!=null?num((num(g.g,0,1e14)??0)-this.now(),-3000,4200):wait;
-      if(left>-3000)this.on('largada',{...this.last,gun:performance.now()+left,at:Date.now(),names:Object.fromEntries(l.map((id,k)=>[id,name(nm[k])])),carril:(k=>{const n=Math.ceil(l.length/k),c=Array.isArray(g.c)?g.c.map(ent):[];return c.length===n&&!c.includes(null)&&new Set(c).size===n?c:LIBRES.slice(0,n)})(LEGS[dist(g.d)]??1),looks:Object.fromEntries(M.map(m=>[m.id,m.look])),me:me.id,me2:M.find(m=>m.me&&m.j===2)?.id??null});
+      if(left>-3000)this.on('largada',{...this.last,gun:performance.now()+left,at:Date.now(),names:Object.fromEntries(l.map((id,k)=>[id,name(nm[k])])),carril:(k=>{const n=Math.ceil(l.length/k),c=Array.isArray(g.c)?g.c.map(ent):[];return c.length===n&&!c.includes(null)&&new Set(c).size===n?c:LIBRES.slice(0,n)})(LEGS[dist(g.d)]??1),looks:Object.fromEntries(M.map(m=>[m.id,m.look])),pjs:(this.pjs=Object.fromEntries(M.map(m=>[m.id,m.pj]))),me:me.id,me2:M.find(m=>m.me&&m.j===2)?.id??null});
     }
     const L=this.last;
     if(L){
@@ -111,7 +111,7 @@ export class Net{
       const rs=h?.res;
       if(rs&&rs.id===L.id&&!this.res&&Array.isArray(rs.o)){
         const o=rs.o.filter(x=>Array.isArray(x)&&L.l.includes(x[0])).slice(0,MAX).map(x=>({id:x[0],t:num(x[1],.5,600),v:num(x[2],0,25)??9,p:(Array.isArray(x[3])?x[3]:[]).slice(0,4).map(v=>num(v,.5,600)??0)}));
-        const w=Array.isArray(rs.w)&&L.l.includes(rs.w[0])?{id:rs.w[0],epico:rs.w[1]===1}:null;this.res={id:L.id,o,w};this.on('oficial',{...this.res,wait:num((num(rs.at,0,1e14)??0)-this.now(),0,2500)??0});
+        const w=Array.isArray(rs.w)&&L.l.includes(rs.w[0])?{id:rs.w[0],epico:rs.w[1]===1}:null;const wp=(Array.isArray(rs.wp)?rs.wp:[]).slice(0,MAX).filter(id=>L.l.includes(id)&&!L.bots[id]);this.res={id:L.id,o,w,wp};this.on('oficial',{...this.res,wait:num((num(rs.at,0,1e14)??0)-this.now(),0,2500)??0});
       }else if(h?.me&&!this.res&&rs?.id!==L.id){
         // en relevos manda el último corredor de cada equipo; sin uno de sus integrantes, el equipo no termina
         const k=LEGS[L.d]??1,T=[];for(let i=0;i+k<=L.l.length;i+=k)T.push(L.l.slice(i,i+k));
@@ -127,7 +127,7 @@ export class Net{
           const puro=o.find(x=>x[1]&&T.find(t=>t[k-1]===x[0]).every(id=>B(id)==null)); // los récords los rompen los jugadores, no los bots
           // en Olympics el mismo aviso trae quiénes siguen, así todas las pantallas cambian de ronda juntas
           const sig={};if(L.o!=null&&h.ol){const q=o.slice(0,pasan(T.length)).filter(x=>x[1]).flatMap(x=>T.find(t=>t[k-1]===x[0])).filter(id=>B(id)==null),f=L.o===FIN||!q.length;sig.ol={r:f?L.o:L.o+1,p:h.ol.p,q,f:f?1:0}}
-          this.game.presence({...sig,res:{id:L.id,at:clock()+1300,o,w:this.juez?.(L.d,puro)??null}}).then(()=>this.tick()).catch(()=>{})}
+          this.game.presence({...sig,res:{id:L.id,at:clock()+1300,o,w:this.juez?.(L.d,puro)??null,wp:k>1?[]:this.juezP?.(L.d,o.filter(x=>B(x[0])==null),this.pjs??{})??[]}}).then(()=>this.tick()).catch(()=>{})}
       }
     }
     this.on();
@@ -136,6 +136,8 @@ export class Net{
   fire(d){const k=LEGS[d]??1,A=this.fila(),M=A.slice(0,A.length-A.length%k),m=Math.round(2700+Math.random()*900);
     this.reparte(this.vivos());
     this.game.presence({d,res:null,go:{id:rid(),d,o:this.ol?.r??null,l:M.map(x=>x.id),n:M.map((x,j)=>x.bot?this.apodo?.(j):x.n),b:this.tiempos?.(d,M.filter(x=>x.bot).map((_,i)=>this.nivelBot(i)))??[],c:this.carriles(M.map(x=>x.id),k),m,g:clock()+m}}).then(()=>this.tick()).catch(()=>{})}
+  // [prueba, personaje, tiempo, nombre] de los demás
+  marcasP(){return this.members().filter(m=>!m.me&&Array.isArray(m.rp)&&Array.isArray(m.rp[1])).flatMap(m=>{const d=dist(m.rp[0]);return m.rp[1].slice(0,PJ.length).filter(x=>Array.isArray(x)&&Number.isInteger(x[0])&&PJ[x[0]]&&num(x[1],.5,600)!=null).map(x=>[d,x[0],num(x[1],.5,600),name(x[2])])})}
   marcas(){return this.members().filter(m=>!m.me&&m.rc).map(m=>marcas(m.rc))}
   event(d){this.game?.presence({d}).catch(()=>{})}
   send(o){this.game?.presence(o).catch(()=>{})}
