@@ -69,7 +69,7 @@ li em{font-style:normal;opacity:.8}
 @media(prefers-reduced-motion:reduce){#fiesta *,#fiesta::before{animation:none!important}#fiesta.wr::before{opacity:0}}
 @media(max-width:760px){#fiesta{padding-top:206px}#fiesta.wr b{font-size:min(15vw,96px)}#fiesta.pr b{font-size:min(11vw,64px)}}
 #card .inv{width:100%;min-height:44px;margin:0 0 12px;background:#fff;color:#1b1d4d;font-size:20px}.url{user-select:text;-webkit-user-select:text;overflow-wrap:anywhere}
-#oly{width:100%;min-height:50px;margin:0 0 14px;background:var(--gold);color:#1b1d4d;font-size:21px}#oly[hidden]{display:none}#oly:disabled{opacity:.45;cursor:default}.rondas{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:5px;margin:0 0 12px}.partida{margin:0 0 12px}.partida div{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:4px}.partida button{min-height:44px;background:#0004;font-size:19px}.partida button[aria-pressed=true]{background:var(--gold);color:#1b1d4d}.rondas div{padding:6px 2px;border-radius:8px;background:#0004;text-align:center;font-weight:600;font-size:17px;line-height:1.15}.rondas small{display:block;font-weight:500;font-size:14px;opacity:.85}.rondas .ya{background:#fff;color:#1b1d4d}.rondas .hecha{background:#12636b}
+#oly{width:100%;min-height:50px;margin:0 0 14px;background:var(--gold);color:#1b1d4d;font-size:21px}#oly[hidden]{display:none}#oly:disabled{opacity:.45;cursor:default}.rondas{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:5px;margin:0 0 12px}.partida{margin:0 0 12px}.partida div:not(:last-child){margin-bottom:10px}.partida div{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:4px}.partida button{min-height:44px;background:#0004;font-size:19px}.partida button[aria-pressed=true]{background:var(--gold);color:#1b1d4d}.rondas div{padding:6px 2px;border-radius:8px;background:#0004;text-align:center;font-weight:600;font-size:17px;line-height:1.15}.rondas small{display:block;font-weight:500;font-size:14px;opacity:.85}.rondas .ya{background:#fff;color:#1b1d4d}.rondas .hecha{background:#12636b}
 #rec{margin:12px 0 0;text-align:center}
 #his{width:100%;min-height:50px;margin:0 0 14px;background:#e0262d;font-size:21px}#his[hidden]{display:none}#nuevo{width:100%;min-height:44px;margin:0 0 12px;background:#0004}
 li i{font-style:normal;font-size:15px;opacity:.75;margin-left:6px}li u{text-decoration:none;width:14px;height:14px;border-radius:50%;flex:none}li.corte{border-top:2px dashed #fff6;margin-top:4px;padding-top:7px}
@@ -79,7 +79,7 @@ li i{font-style:normal;font-size:15px;opacity:.75;margin-left:6px}li u{text-deco
 #cine button{position:absolute;right:14px;top:calc(8.5vh + 12px);min-height:44px;padding:0 16px;pointer-events:auto}
 body.cine #cam,body.cine #mute,body.cine #izq,body.cine #hud{visibility:hidden!important}
 </style><script>
-(()=>{const V='12ef991b',quieto=()=>{const c=document.getElementById('card'),n=document.getElementById('net');return !c||document.getElementById('load')||!c.hidden&&/^Jugar online/.test(n.textContent)};
+(()=>{const V='56e02588',quieto=()=>{const c=document.getElementById('card'),n=document.getElementById('net');return !c||document.getElementById('load')||!c.hidden&&/^Jugar online/.test(n.textContent)};
 const mira=async()=>{try{const t=await(await fetch(location.pathname+'?n='+Date.now(),{cache:'no-store'})).text(),n=t.match(/js\?v=([a-z0-9]{8})/)?.[1];
 if(!n||n===V||sessionStorage.getItem('cien-version')===n||!quieto())return;sessionStorage.setItem('cien-version',n);const u=new URL(location.href);u.searchParams.set('v',n);location.replace(u)}catch{}};
 mira();setInterval(mira,60000);document.addEventListener('visibilitychange',()=>document.hidden||mira())})();
@@ -93,15 +93,15 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',()=>
 <section id="card"><button id="his">Modo historia</button><button id="oly" hidden>Olympics</button><div id="ev" role="group" aria-label="Distancia en metros"></div><h1 id="ttl">100 metros</h1><div id="body"><p>Alterna las flechas izquierda y derecha. Cuanto más rápido las toques, más rápido corres.</p><p>Repetir la misma flecha o tocar las dos a la vez no suma velocidad.</p></div><button id="dosb" aria-pressed="false">2 jugadores en este compu</button><div id="pi" role="group" aria-label="Pista"><span id="pit">Tu pista</span><div></div></div><div id="j2" hidden><label class="f">Nombre del jugador 2<input id="n2" maxlength="12" autocomplete="off" placeholder="Jugador 2"></label><div id="pib" role="group" aria-label="Pista del jugador 2"><span id="pit2"></span><div></div></div></div><div id="bo" role="group" aria-label="Bots en la carrera" hidden><span>Bots en la carrera</span><button id="bom" aria-label="Quitar un bot">−</button><output id="bon">0</output><button id="boM" aria-label="Agregar un bot">+</button></div><label id="nv">Nivel de los bots <output id="nvo"></output><input id="nvi" type="range" min="0" max="100" step="1"></label><div id="nbm" role="group" aria-label="Cambiar todos los bots a la vez" hidden><span>Todos</span></div><div id="nb" role="group" aria-label="Nivel de cada bot" hidden></div><button id="nbt"></button><button id="go">Correr (Espacio)</button><p id="rec"></p><button id="pjb"></button><button id="pjb2" hidden></button><button id="net">Jugar online con amigos</button></section><div id="cine" hidden><i></i><p role="status"></p><button>Saltar</button></div><div id="tags" aria-hidden="true"></div>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 <script type="module">
-import'./js/p2p.js?v=12ef991b';
+import'./js/p2p.js?v=56e02588';
 import * as THREE from 'three';
 import{EXRLoader}from'./lib/loaders/EXRLoader.js';
-import{alfa,loadModel,loadB64,dress,undress,runPose,strideLen,POSES,mix,setBib,setKit}from'./js/people.js?v=12ef991b';
-import{PJ,CUERPO,PIEL,PELO,COLOR as TINTA,BASE,limpia,viste}from'./js/personajes.js?v=12ef991b';
-import{fuegos}from'./js/fuegos.js?v=12ef991b';
-import{buildStadium,makeTrack,LANE,SUN}from'./js/stadium.js?v=12ef991b';
-import{REF as MARCA,PASO,LEO,campo,tabla,tiemposFinal,patio,cinematicas,podio,LUGARES,medalla}from'./js/historia.js?v=12ef991b';
-import{Net,MAX,DIST,LEGS,MUERTO,RONDAS,pasan,FIN,PARTES}from'./js/online.js?v=12ef991b';
+import{alfa,loadModel,loadB64,dress,undress,runPose,strideLen,POSES,mix,setBib,setKit}from'./js/people.js?v=56e02588';
+import{PJ,CUERPO,PIEL,PELO,COLOR as TINTA,BASE,limpia,viste}from'./js/personajes.js?v=56e02588';
+import{fuegos}from'./js/fuegos.js?v=56e02588';
+import{buildStadium,makeTrack,LANE,SUN}from'./js/stadium.js?v=56e02588';
+import{REF as MARCA,PASO,LEO,campo,tabla,tiemposFinal,patio,cinematicas,podio,LUGARES,medalla}from'./js/historia.js?v=56e02588';
+import{Net,MAX,DIST,LEGS,MUERTO,RONDAS,pasan,FIN,PARTES,DIF,nivelR}from'./js/online.js?v=56e02588';
 const $=i=>document.getElementById(i),cv=$('c');
 for(const k of DIST){const b=document.createElement('button');b.id='p'+k;b.textContent=LEGS[k]?'Relevo '+k:k;if(LEGS[k]){b.className='rel';b.hidden=true}else b.setAttribute('aria-label',k+' metros');$('ev').append(b)}
 // ---------- Ajustes ----------
@@ -153,7 +153,7 @@ let nivel=Math.min(100,Math.max(0,Number.isFinite(lee('cien-metros-nivel',90))?l
 // un nivel para todos, o uno para cada bot
 let varios=lee('cien-metros-varios',false)===true,niveles=lee('cien-metros-niveles',null);
 niveles=Array.isArray(niveles)&&niveles.length===7&&niveles.every(v=>Number.isFinite(v)&&v>=0&&v<=100)?niveles:null;if(!niveles)varios=false;
-const nivelDe=i=>OL?RONDAS[OL.r][1]:varios?niveles[i]:nivel;
+const nivelDe=i=>OL?nivelR(OL.r,OL.g):varios?niveles[i]:nivel;
 // 90 = los bots de siempre; 100 ronda 9.50 y 0 ronda 15 en los 100 m
 const ritmo=(n=nivel)=>n>=90?1-(n-90)*.003:1+(90-n)*.0061;
 function motor(pj){ // velocidad según personaje: su tiempo es el de toques parejos a REF por segundo, no un tope
@@ -164,7 +164,8 @@ function motor(pj){ // velocidad según personaje: su tiempo es el de toques par
 let H=null;                                 // modo historia: {g, fase, c (competencia), linea, carril...}
 let OL=null;                                // Olympics contra bots: {r: ronda, prev: resultado recién corrido, fin}
 let parte=lee('cien-metros-olympics-parte',0);if(!Number.isInteger(parte)||parte<0||parte>=PARTES)parte=0; // ronda en que parte Olympics
-const nuevoOL=()=>({r:parte,p:parte});
+let dif=lee('cien-metros-olympics-dificultad',2);if(!DIF[dif]||typeof dif!=='number')dif=2; // dificultad de Olympics: índice en DIF
+const nuevoOL=()=>({r:parte,p:parte,g:dif}),tituloO=g=>'Olympics '+DIF[g][0].toLowerCase();
 let race=null,mode='solo';   // solo | lobby | sala | pj | historia
 function reset(){
   const k=race?LEGS[E]??1:1,J={}; // J: puesto en R de cada jugador de este compu
@@ -306,7 +307,7 @@ function finish(r){
     $('msg').textContent='';$('ttl').textContent=mundial?'¡Récord! '+fmt(t):epico?'¡Récord de '+PJ[gp.i][0]+'! '+fmt(gp.r.done):duo?(pos===1?'¡Ganó '+g.n+'!':g.n+', '+pos+'.º'):pos===1?'¡Ganaste!':pos+'.º puesto';
     const ol=el('ol');list.forEach((o,i)=>{const li=el('li',o.r.me?'me':'');li.append(el('b','',o.t<1e9?i+1:''),el('span','',o.r.n),fmt(o.t));ol.append(li)});$('body').replaceChildren(ol);
     $('go').textContent='Otra vez (Espacio)';record();if(rec&&!mundial&&!(epico&&gp.r===u))$('rec').textContent=`Nueva mejor marca ${duo?'de '+u.n:'tuya'} en ${label(E)}: ${fmt(u.done)}`;$('card').hidden=false;readyAt=performance.now()+300;state='over';fin();
-    if(ord){const d=mios.map(r=>({j:r.j,n:r.n,pu:r.done<1e9?lugar(r):9})),v=d.filter(q=>q.pu<=pasan(8)).map(q=>q.j);OL={r:OL.r,p:OL.p,v,prev:{r:OL.r,l:list.map(o=>({n:o.r.n,t:o.t,me:o.r.me})),pu,d}};if(!v.length||OL.r===FIN)OL.fin=true;else OL.r++;card()}
+    if(ord){const d=mios.map(r=>({j:r.j,n:r.n,pu:r.done<1e9?lugar(r):9})),v=d.filter(q=>q.pu<=pasan(8)).map(q=>q.j);OL={r:OL.r,p:OL.p,g:OL.g,v,prev:{r:OL.r,l:list.map(o=>({n:o.r.n,t:o.t,me:o.r.me})),pu,d}};if(!v.length||OL.r===FIN)OL.fin=true;else OL.r++;card()}
   },gran?7000:propia||med?3300:1900);
 }
 // ---------- Celebraciones: World Record! (a todo dar) y Personal Record! (más sencilla) ----------
@@ -450,20 +451,20 @@ function pistas(wait){ // online, las que ya tomó otro quedan deshabilitadas
 // una vez corrida la primera ronda, la prueba queda fija hasta terminar
 const enOly=()=>{const o=mode==='solo'?OL:mode==='sala'?net.ol:null;return !!o&&(mode==='solo'?o.r>o.p&&!o.fin:!!o.q&&!o.f)};
 const corre=r=>RONDAS[r][2].replace(' de final','');
-function rondas(r,fin,desde){const d=el('div','rondas');RONDAS.forEach(([n,v],i)=>{if(i<desde)return;const x=el('div',i===r&&!fin?'ya':i<r||fin&&i<=r?'hecha':'',n.replace(' de final',''));x.append(el('small','','nivel '+v));d.append(x)});return d}
-function partida(fn){ // desde qué ronda se empieza
-  const d=el('div','partida'),g=el('div');d.setAttribute('role','group');d.setAttribute('aria-label','Partir desde');d.append(el('span','','Partir desde'),g);
-  for(let i=0;i<PARTES;i++){const y=el('button','',RONDAS[i][0].replace(' de final',''));y.id='pa'+i;y.setAttribute('aria-pressed',i===parte);y.onclick=()=>{parte=i;guarda('cien-metros-olympics-parte',i);fn();$('pa'+i)?.blur()};g.append(y)}return d}
+function rondas(r,fin,desde,g){const d=el('div','rondas');RONDAS.forEach(([n],i)=>{if(i<desde)return;const x=el('div',i===r&&!fin?'ya':i<r||fin&&i<=r?'hecha':'',n.replace(' de final',''));x.append(el('small','','nivel '+nivelR(i,g)));d.append(x)});return d}
+function partida(r,g,fn){ // dificultad de los bots y ronda en que se empieza
+  const d=el('div','partida'),fila=(t,id,N,k,f)=>{const c=el('div');c.setAttribute('role','group');c.setAttribute('aria-label',t);N.forEach((n,i)=>{const y=el('button','',n);y.id=id+i;y.setAttribute('aria-pressed',i===k);y.onclick=()=>{f(i);guarda('cien-metros-olympics-parte',parte);guarda('cien-metros-olympics-dificultad',dif);fn();$(id+i)?.blur()};c.append(y)});d.append(el('span','',t),c)};
+  fila('Dificultad','df',DIF.map(x=>x[0]),g,i=>{dif=i;parte=r});fila('Partir desde','pa',RONDAS.slice(0,PARTES).map(x=>x[0].replace(' de final','')),r,i=>{parte=i;dif=g});return d}
 function cartaO(){ // Olympics contra bots
   const b=$('body'),p=OL.prev;b.textContent='';$('go').disabled=false;
-  if(!p){$('ttl').textContent='Olympics';b.append(partida(()=>{OL=nuevoOL();card()}),rondas(OL.r,false,OL.p),el('p','',`${label(E)}, ${RONDAS[OL.r][2]}. ${OL.r<FIN?'Pasan los '+pasan(8)+' primeros.':'Los 3 primeros ganan medalla.'}`));$('go').textContent='Correr '+corre(OL.r)+' (Espacio)';return}
+  if(!p){$('ttl').textContent=tituloO(OL.g);b.append(partida(OL.p,OL.g,()=>{OL=nuevoOL();card()}),rondas(OL.r,false,OL.p,OL.g),el('p','',`${label(E)}, ${RONDAS[OL.r][2]}. ${OL.r<FIN?'Pasan los '+pasan(8)+' primeros.':'Los 3 primeros ganan medalla.'}`));$('go').textContent='Correr '+corre(OL.r)+' (Espacio)';return}
   const f=p.r===FIN,ok=p.pu<=pasan(8);$('ttl').textContent=f?(p.pu<=3?['¡Medalla de oro!','¡Medalla de plata!','¡Medalla de bronce!'][p.pu-1]:p.pu+'.º en la final'):ok?'¡Clasificaste!':'Quedaste fuera';
   if(p.d?.length>1)$('ttl').textContent=f?'Final de '+label(E):OL.fin?'Quedaron fuera':OL.v.length>1?'¡Clasificaron los dos!':'Pasa '+p.d.find(q=>OL.v.includes(q.j)).n;
-  b.append(rondas(OL.r,OL.fin,OL.p));const ol=el('ol');p.l.forEach((o,i)=>{const li=el('li',(o.me?'me':'')+(!f&&i===pasan(8)?' corte':''));li.append(el('b','',i+1),el('span','',o.n),el('em','',fmt(o.t)));ol.append(li)});
-  b.append(el('p','',p.d?.length>1?p.d.map(q=>q.pu>8?q.n+' no terminó':q.n+(f&&q.pu<=3?' ganó medalla de '+['oro','plata','bronce'][q.pu-1]:' salió '+q.pu+'.º'+(f?'':q.pu<=pasan(8)?' y pasa':' y queda fuera'))).join('. ')+'.':f?'Terminó la final de '+label(E)+'.':ok?`${p.pu}.º en ${RONDAS[p.r][2]}. Ahora los bots suben a nivel ${RONDAS[OL.r][1]}.`:`${p.pu}.º en ${RONDAS[p.r][2]}. Pasaban los ${pasan(8)} primeros.`),ol);
+  b.append(rondas(OL.r,OL.fin,OL.p,OL.g));const ol=el('ol');p.l.forEach((o,i)=>{const li=el('li',(o.me?'me':'')+(!f&&i===pasan(8)?' corte':''));li.append(el('b','',i+1),el('span','',o.n),el('em','',fmt(o.t)));ol.append(li)});
+  b.append(el('p','',p.d?.length>1?p.d.map(q=>q.pu>8?q.n+' no terminó':q.n+(f&&q.pu<=3?' ganó medalla de '+['oro','plata','bronce'][q.pu-1]:' salió '+q.pu+'.º'+(f?'':q.pu<=pasan(8)?' y pasa':' y queda fuera'))).join('. ')+'.':f?'Terminó la final de '+label(E)+', en '+DIF[OL.g][0].toLowerCase()+'.':ok?`${p.pu}.º en ${RONDAS[p.r][2]}. Ahora los bots suben a nivel ${nivelR(OL.r,OL.g)}.`:`${p.pu}.º en ${RONDAS[p.r][2]}. Pasaban los ${pasan(8)} primeros.`),ol);
   $('go').textContent=OL.fin?'Empezar otra vez (Espacio)':'Correr '+corre(OL.r)+' (Espacio)';
 }
-$('oly').onclick=()=>{$('oly').blur();if(!people.length)return;if(mode==='sala'){net.olimpia(!net.ol,parte);if(state==='over')choose(E);firma='';card();return}OL=OL?null:nuevoOL();choose(E);card()};
+$('oly').onclick=()=>{$('oly').blur();if(!people.length)return;if(mode==='sala'){net.olimpia(!net.ol,parte,dif);if(state==='over')choose(E);firma='';card();return}OL=OL?null:nuevoOL();choose(E);card()};
 function card(){
   $('his').hidden=mode!=='solo'||!!OL;$('oly').hidden=true;if(mode==='historia')return cartaH();$('net').textContent='';
   $('ev').hidden=mode==='lobby'||mode==='pj';for(const k in LEGS)$('p'+k).hidden=mode!=='sala';$('rec').hidden=mode==='lobby'||mode==='pj';
@@ -497,7 +498,7 @@ function card(){
   let av=null;const suyo=race?[race.me,race.me2].filter(Boolean):[],avisoO=L=>{if(race.o==null)return;const c=pasan(race.res.length),f=race.o===FIN,R1=RONDAS[race.o][2],yo=race.teams?'Tu equipo':'',uno=([i,n])=>{const t=race.res[i].t;
       if(n)return n+(f?(t&&i<3?' ganó medalla de '+['oro','plata','bronce'][i]:' terminó '+(i+1)+'.º en la final'):t&&i<c?' pasa a '+RONDAS[race.o+1][2]:' quedó fuera')+'.';
       return f?(t&&i<3?(yo?'Tu equipo ganó medalla de ':'Ganaste medalla de ')+['oro','plata','bronce'][i]+'.':(yo||'Terminaste')+' '+(yo?'terminó ':'')+(i+1)+'.º en la final.'):t&&i<c?(yo?yo+' pasa a ':'¡Pasas a ')+RONDAS[race.o+1][2]+(yo?'.':'!'):(yo?yo+' quedó':'Quedaste')+' fuera. Puedes mirar el resto.'};
-    b.append(rondas(f||O?.f?race.o:race.o+1,f||!!O?.f,O?.p??0));av=el('p','av',!f&&O?.f?'Nadie de la sala pasó de '+R1+'.':!L.length?'Miras esta competencia. '+(f?'':'Pasaron los '+c+' primeros.'):L.map(uno).join(' '));
+    b.append(rondas(f||O?.f?race.o:race.o+1,f||!!O?.f,O?.p??0,O?.g??2));av=el('p','av',!f&&O?.f?'Nadie de la sala pasó de '+R1+'.':!L.length?'Miras esta competencia. '+(f?'':'Pasaron los '+c+' primeros.'):L.map(uno).join(' '));
     if(!f){const E2=[...ol.children].filter(l=>!l.matches('.tr,.nota'));E2[c]?.classList.add('corte')}};
   if(state==='over'&&race?.teams){
     const eq=o=>race.l.indexOf(o.id)/k|0,w=race.res[0];$('ttl').textContent=!w?.t?'Sin ganador':race.res.length>1?'Ganó el equipo '+(eq(w)+1):'Relevo en '+fmt(w.t);
@@ -512,7 +513,7 @@ function card(){
     if(race.rec)$('rec').textContent=`Nueva mejor marca ${race.me2?'de '+race.names[race.me]:'tuya'} en ${label(E)}: ${best.toFixed(2)}`;
     avisoO(race.res.map((o,i)=>[i,race.me2?race.names[o.id]:'',o.id]).filter(q=>suyo.includes(q[2])));
   }else{
-    $('ttl').textContent=O?'Olympics':h?'Sala de '+(h.me?net.nick:h.n):'Sala';
+    $('ttl').textContent=O?tituloO(O.g):h?'Sala de '+(h.me?net.nick:h.n):'Sala';
     const n=M.length-M.length%k; // equipos completos
     M.forEach((m,i)=>{
       if(k>1&&(i%k===0&&i<n||i===n))ol.append(el('li','eq',i<n?'Equipo '+(i/k+1):falta?'Equipo 1':'Miran esta carrera'));
@@ -521,7 +522,7 @@ function card(){
       if(k>1&&host&&!wait)for(const[s,t,q]of[[-1,'▲','Subir a '],[1,'▼','Bajar a ']]){const y=el('button','mv',t);y.setAttribute('aria-label',q+m.n);y.disabled=i+s<0||i+s>=H;y.onclick=()=>{firma='';net.move(m.id,s)};li.append(y)}
       ol.append(li)});
     if(O){const F=net.order().filter(m=>!M.includes(m)&&!M.some(x=>x.id===m.id));if(F.length){ol.append(el('li','eq','Miran esta ronda'));for(const m of F){const li=el('li',m.me?'me':'');li.append(el('b','',''),el('span','',m.j===2&&m.me?m.n+' (A y D)':m.me?net.nick+' (tú)':m.n),el('em','',m.h?'anfitrión':''));ol.append(li)}}
-      const g=M.length/k;if(host&&!wait&&!O.q&&!O.f)b.append(partida(()=>{firma='';net.olimpia(true,parte)}));b.append(rondas(O.r,!!O.f,O.p),el('p','av',O.r<FIN?(k>1?`Pasa${pasan(g)>1?'n los '+pasan(g)+' primeros equipos':' el equipo ganador'}.`:`Pasan los ${pasan(g)} primeros.`):'Los 3 primeros ganan medalla.'))}
+      const g=M.length/k;if(host&&!wait&&!O.q&&!O.f)b.append(partida(O.p,O.g,()=>{firma='';net.olimpia(true,parte,dif)}));b.append(rondas(O.r,!!O.f,O.p,O.g),el('p','av',O.r<FIN?(k>1?`Pasa${pasan(g)>1?'n los '+pasan(g)+' primeros equipos':' el equipo ganador'}.`:`Pasan los ${pasan(g)} primeros.`):'Los 3 primeros ganan medalla.'))}
     if(k>1)ol.append(el('li','nota',host?'Ordena quién corre primero con las flechas.':'El anfitrión ordena quién corre primero.'));
   }
   if(state==='over'&&race?.mundial)$('rec').textContent=`¡Récord en ${label(E)}! ${race.mundial.t}, ${race.mundial.n}`;
@@ -547,7 +548,7 @@ function mainBtn(){
   if($('go').disabled||!people.length)return;
   if(mode==='pj'){back(antes);return}
   if(mode==='historia'){H?.sigue?.();return}
-  if(mode==='lobby'){if($('cod')?.value.trim())$('unir').click();else enter()}else if(mode==='sala'){audio();if(net.ol?.f){net.olimpia(true,parte);choose(E);card()}else net.fire(E)}else if(OL?.fin){OL=nuevoOL();choose(E);card()}else start();
+  if(mode==='lobby'){if($('cod')?.value.trim())$('unir').click();else enter()}else if(mode==='sala'){audio();if(net.ol?.f){net.olimpia(true,net.ol.p,net.ol.g);choose(E);card()}else net.fire(E)}else if(OL?.fin){OL=nuevoOL();choose(E);card()}else start();
 }
 $('pjb').onclick=()=>{$('pjb').blur();if(mode==='pj'){LKde(cual)[PJde(cual)]=null;guardaPj();card()}else if(people.length){cual=1;antes=mode;back('pj')}};
 $('pjb2').onclick=()=>{$('pjb2').blur();if(people.length){cual=2;antes=mode;back('pj')}};
@@ -911,7 +912,7 @@ const touches=new Map();
 addEventListener('pointerdown',e=>{if(cine){if(!e.target.closest('button')&&performance.now()-cine.t0>250)otraToma();return}if(!$('card').hidden||e.target.closest('button'))return;e.preventDefault();const x=e.clientX/innerWidth,duo=mios.length>1,k=[(duo?x*2%1:x)<.5?'L':'R',duo?x<.5?2:1:mios[0]?.j??1];touches.set(e.pointerId,k);press(k[0],e.timeStamp,k[1])});
 for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{const k=touches.get(e.pointerId);if(k){touches.delete(e.pointerId);release(...k)}});
 $('go').onclick=mainBtn;
-for(const k of DIST)$('p'+k).onclick=()=>{if(people.length&&!enOly()&&(E!==k||state==='over')){if(OL)OL=nuevoOL();if(mode==='sala'&&net.ol?.f)net.olimpia(true,parte);choose(k);if(OL)card();if(mode==='sala'){net.event(k);card()}}$('p'+k).blur()};
+for(const k of DIST)$('p'+k).onclick=()=>{if(people.length&&!enOly()&&(E!==k||state==='over')){if(OL)OL=nuevoOL();if(mode==='sala'&&net.ol?.f)net.olimpia(true,net.ol.p,net.ol.g);choose(k);if(OL)card();if(mode==='sala'){net.event(k);card()}}$('p'+k).blur()};
 $('cam').onclick=()=>{setCam();$('cam').blur()};if(!tv)$('cam').textContent='Cámara: detrás';
 $('menu').onclick=()=>{$('menu').blur();if(!race&&people.length&&$('card').hidden)back('solo')};
 $('again').onclick=()=>{$('again').blur();if(race){guardaSala('');net.leave();back('lobby')}else if(people.length)start()};
