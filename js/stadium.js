@@ -25,6 +25,10 @@ export function makeTrack(dist,a,B=122){ // a, B: dónde empieza y termina la re
   const seg=[];const add=(x0,len,n)=>{for(let i=0;i<n;i++)seg.push(x0+len*i/n)};add(0,L,14);add(L,H,64);add(L+H,L,14);add(2*L+H,H,64);seg.push(TOTAL-1e-6);
   return{dist,a,B,L,TOTAL,path,at,seg};
 }
+// Varias vueltas (relevos de 400): la primera va por el carril de cada uno, con salida escalonada. Después todos miden
+// por la cuerda (30 cm), donde la vuelta son 400 m justos, y cada entrega queda en la línea de meta
+export const CUERDA=.296;
+export function vueltas(base,dist){const n=dist/400;return{...base,dist,at:(d,o,ref=o,out={})=>{const l=Math.max(0,Math.min(n-1,Math.floor(d/400)));return base.at(d-l*400,o,l?CUERDA:ref,out)}}}
 const memo={},once=(k,f)=>memo[k]??=f();
 // banda extruida entre (o1,y1) y (o2,y2)
 let TK;

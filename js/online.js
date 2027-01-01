@@ -1,9 +1,9 @@
 // Salas online sobre la capacidad "room" de la página: todo viaja como presencia (estado absoluto), nada se guarda.
 // Todos comparten el reloj del anfitrión, y solo él publica el resultado oficial (res), para que todas las pantallas muestren lo mismo.
 // Vestíbulo: cada jugador anuncia su sala. Sala: {n:nombre, h:anfitrión, d:prueba, go:{id,d,l:[peers],c:[pistas],m}, c:pista que pido, j2:{n,pj,p} segundo jugador del mismo compu (viaja como el corredor "<peer>~2", con c2 y r2), car:{peer:pista concedida}, r:{i,x,v,t,f}, q:mi hora, e:{peer:[q,hora anfitrión]}, res:{id,at,o:[[peer,tiempo,vel]],w:[quién batió el récord, 1 si había una marca antes]}}
-import{limpia,PJ}from'./personajes.js?v=c9042c86';
-export const MAX=8,DIST=[10,20,30,40,50,60,70,80,90,100,200,300,400,'4x100','2x200','3x133','5x80'];
-export const LEGS={'4x100':4,'2x200':2,'3x133':3,'5x80':5}; // corredores por equipo; 3x133 son tramos de 133.33 m
+import{limpia,PJ}from'./personajes.js?v=70258e8c';
+export const MAX=8,DIST=[10,20,30,40,50,60,70,80,90,100,200,300,400,'4x100','2x200','3x133','5x80','2x400','3x400','4x400'];
+export const LEGS={'4x100':4,'2x200':2,'3x133':3,'5x80':5,'2x400':2,'3x400':3,'4x400':4}; // corredores por equipo; 3x133 son tramos de 133.33 m
 export const EQ=4;                                          // equipos por relevo, como máximo
 const cupo=d=>LEGS[d]?LEGS[d]*EQ:MAX,TOPE=5*EQ;             // corredores que caben en la prueba; los cupos que faltan los llenan bots
 const equipo=v=>Number.isInteger(v)&&v>=0&&v<EQ?v:null;
@@ -23,7 +23,7 @@ const ronda=v=>Number.isInteger(v)&&v>=0&&v<=FIN?v:null;
 const oly=o=>o&&typeof o==='object'&&ronda(o.r)!=null?{r:o.r,p:Math.min(o.r,PARTES-1,ronda(o.p)??0),g:DIF[o.g]&&typeof o.g==='number'?o.g:2,q:Array.isArray(o.q)?o.q.filter(x=>typeof x==='string').slice(0,TOPE):null,f:o.f===1?1:0}:null;
 const LIBRES=[3,4,2,5,1,6,0,7];
 const rid=()=>Math.random().toString(36).slice(2,9);
-const race=r=>r&&typeof r==='object'&&typeof r.i==='string'?{i:r.i,x:num(r.x,0,430)??0,v:num(r.v,0,25)??0,t:num(r.t,0,600)??0,f:num(r.f,.5,600)}:null;
+const race=r=>r&&typeof r==='object'&&typeof r.i==='string'?{i:r.i,x:num(r.x,0,1700)??0,v:num(r.v,0,25)??0,t:num(r.t,0,600)??0,f:num(r.f,.5,600)}:null;
 export class Net{
   constructor(on){this.on=on;this.room=null;this.status='conectando';this.game=null;this.nick='Jugador';this.mio={};this.seen=new Set();this.noHost=0;this.clean();
     this.ready=this.open();setInterval(()=>{this.ping();this.tick()},500)}
@@ -132,7 +132,7 @@ export class Net{
         const w=Array.isArray(rs.w)&&L.l.includes(rs.w[0])?{id:rs.w[0],epico:rs.w[1]===1}:null;const wp=(Array.isArray(rs.wp)?rs.wp:[]).slice(0,MAX).filter(id=>L.l.includes(id)&&!L.bots[id]);this.res={id:L.id,o,w,wp};this.on('oficial',{...this.res,wait:num((num(rs.at,0,1e14)??0)-this.now(),0,2500)??0});
       }else if(h?.me&&!this.res&&rs?.id!==L.id){
         // en relevos manda el último corredor de cada equipo; sin uno de sus integrantes, el equipo no termina
-        const k=LEGS[L.d]??1,T=[];for(let i=0;i+k<=L.l.length;i+=k)T.push(L.l.slice(i,i+k));
+        const k=LEGS[L.d]??1,largo=/x400$/.test(L.d),T=[];for(let i=0;i+k<=L.l.length;i+=k)T.push(L.l.slice(i,i+k));
         const B=id=>L.bots[id]?.[1];
         // el tiempo de un bot se sabe de antemano, apenas llega el compañero que va antes que él
         const llega=t=>{if(B(t[k-1])==null)return this.fin[t[k-1]]?.[0]??null;let s=0,f=null;for(const id of t){f=B(id)!=null?s+B(id):this.fin[id]?.[0];if(f==null)return null;s=f+MUERTO}return f};
@@ -140,8 +140,10 @@ export class Net{
         const pasos=t=>{const r=[];let s=0;for(const id of t){const f=B(id)!=null?s+B(id):this.fin[id]?.[0];if(f==null)break;r.push(+f.toFixed(4));s=f+MUERTO}return r};
         const va=(Date.now()-this.goAt)/1000-3;
         const all=T.every(t=>llega(t)!=null||t.some(id=>B(id)==null&&!this.fin[id]&&!M.some(m=>m.id===id))),fst=T.some(t=>{const f=llega(t);return f!=null&&(B(t[k-1])==null||va>f)});if(!fst)this.firstAt=0;else this.firstAt||=Date.now();
-        const late=this.firstAt&&Date.now()-this.firstAt>(k>1||L.d>200?60000:30000)||Date.now()-this.goAt>(k>1||L.d>200?240000:120000);
-        if(all||late){const o=T.map(t=>{const id=t[k-1];return[id,llega(t),this.fin[id]?.[1]??(B(id)?10:0),...(k>1?[pasos(t)]:[])]}).sort((a,b)=>(a[1]??1e9)-(b[1]??1e9));
+        const late=this.firstAt&&Date.now()-this.firstAt>(largo?180000:k>1||L.d>200?60000:30000)||Date.now()-this.goAt>(largo?600000:k>1||L.d>200?240000:120000);
+        // en relevos los bots que faltan corren de verdad: se espera al último equipo, o 20 s desde el primero
+        const TT=k>1?T.map(llega).filter(t=>t!=null):[],corrio=!TT.length||va>=Math.min(Math.max(...TT),Math.min(...TT)+20);
+        if(all&&corrio||late){const o=T.map(t=>{const id=t[k-1];return[id,llega(t),this.fin[id]?.[1]??(B(id)?10:0),...(k>1?[pasos(t)]:[])]}).sort((a,b)=>(a[1]??1e9)-(b[1]??1e9));
           const puro=o.find(x=>x[1]&&T.find(t=>t[k-1]===x[0]).every(id=>B(id)==null)); // los récords los rompen los jugadores, no los bots
           // en Olympics el mismo aviso trae quiénes siguen, así todas las pantallas cambian de ronda juntas
           const sig={};if(L.o!=null&&h.ol){const q=o.slice(0,pasan(T.length)).filter(x=>x[1]).flatMap(x=>T.find(t=>t[k-1]===x[0])).filter(id=>B(id)==null),f=L.o===FIN||!q.length;sig.ol={r:f?L.o:L.o+1,p:h.ol.p,g:h.ol.g,q,f:f?1:0}}

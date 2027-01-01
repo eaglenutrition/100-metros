@@ -52,7 +52,7 @@ li.me{background:var(--gold);color:#1b1d4d;border-radius:6px;font-weight:600}
 @media(max-width:760px){#card.ver{top:auto;bottom:14px;max-height:54%}}
 .op{margin:0 0 12px}.op div{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.op button{width:40px;height:40px;border:2px solid #fff5}.op button[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:1px}
 #pjb,#pjb2,#net{width:100%;min-height:44px;margin-top:12px;background:#0004;font-size:20px}
-#ev[hidden],#ev button[hidden]{display:none}#ev .rel{grid-column:span 6}#p70,#p80,#p90,#p100{grid-column:span 3!important}#p200,#p300,#p400{grid-column:span 4!important}li{align-items:center}li.eq{font-weight:600;color:var(--gold);padding-top:8px}li.nota{opacity:.85}li.tr{padding-top:3px;padding-bottom:3px;padding-left:38px}li.tr span{opacity:.9}li.tr.yo{color:var(--gold);font-weight:600}li.tr.yo span{opacity:1}.mv{width:40px;height:40px;font-size:16px;background:#0004}.mv:disabled{opacity:.3}li.me .mv{color:#1b1d4d;background:#0002}#ev button:disabled{cursor:default}#ev button:disabled[aria-pressed=false]{opacity:.45}
+#ev[hidden],#ev button[hidden]{display:none}#relt{grid-column:1/-1;margin-top:4px}#relt[hidden]{display:none}#ev .rel{grid-column:span 3}#ev .rel:nth-last-child(-n+3){grid-column:span 4}#p70,#p80,#p90,#p100{grid-column:span 3!important}#p200,#p300,#p400{grid-column:span 4!important}li{align-items:center}li.eq{font-weight:600;color:var(--gold);padding-top:8px}li.nota{opacity:.85}li.tr{padding-top:3px;padding-bottom:3px;padding-left:38px}li.tr span{opacity:.9}li.tr.yo{color:var(--gold);font-weight:600}li.tr.yo span{opacity:1}.mv{width:40px;height:40px;font-size:16px;background:#0004}.mv:disabled{opacity:.3}li.me .mv{color:#1b1d4d;background:#0002}#ev button:disabled{cursor:default}#ev button:disabled[aria-pressed=false]{opacity:.45}
 .f{display:block;margin-bottom:14px}.f input{display:block;width:100%;height:44px;margin-top:4px;border:0;border-radius:9px;padding:0 12px;background:#fff;color:#1b1d4d;font:600 20px "Barlow Condensed","Arial Narrow",sans-serif;user-select:text;-webkit-user-select:text}.f input:focus-visible{outline:3px solid var(--gold)}
 .s{display:flex;align-items:center;gap:10px;margin-bottom:8px;padding:4px 4px 4px 12px;background:#0003;border-radius:9px}.s span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.s input{flex:1;height:44px;border:0;background:none;color:#fff;font:600 20px "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;user-select:text;-webkit-user-select:text}.s input::placeholder{color:#cfd2ff;text-transform:none}
 .cod strong{font-size:28px;letter-spacing:.08em;color:var(--gold);user-select:text;-webkit-user-select:text}
@@ -79,7 +79,7 @@ li i{font-style:normal;font-size:15px;opacity:.75;margin-left:6px}li u{text-deco
 #cine button{position:absolute;right:14px;top:calc(8.5vh + 12px);min-height:44px;padding:0 16px;pointer-events:auto}
 body.cine #cam,body.cine #mute,body.cine #izq,body.cine #hud{visibility:hidden!important}
 </style><script>
-(()=>{const V='c9042c86',quieto=()=>{const c=document.getElementById('card'),n=document.getElementById('net');return !c||document.getElementById('load')||!c.hidden&&/^Jugar online/.test(n.textContent)};
+(()=>{const V='70258e8c',quieto=()=>{const c=document.getElementById('card'),n=document.getElementById('net');return !c||document.getElementById('load')||!c.hidden&&/^Jugar online/.test(n.textContent)};
 const mira=async()=>{try{const t=await(await fetch(location.pathname+'?n='+Date.now(),{cache:'no-store'})).text(),n=t.match(/js\?v=([a-z0-9]{8})/)?.[1];
 if(!n||n===V||sessionStorage.getItem('cien-version')===n||!quieto())return;sessionStorage.setItem('cien-version',n);const u=new URL(location.href);u.searchParams.set('v',n);location.replace(u)}catch{}};
 mira();setInterval(mira,60000);document.addEventListener('visibilitychange',()=>document.hidden||mira())})();
@@ -93,18 +93,18 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',()=>
 <section id="card"><button id="his">Modo historia</button><button id="oly" hidden>Olympics</button><div id="ev" role="group" aria-label="Distancia en metros"></div><h1 id="ttl">100 metros</h1><div id="eqa" class="equipo" role="group" aria-label="Equipo" hidden><span></span><div></div></div><div id="eqb" class="equipo" role="group" aria-label="Equipo del jugador 2" hidden><span></span><div></div></div><div id="body"><p>Alterna las flechas izquierda y derecha. Cuanto más rápido las toques, más rápido corres.</p><p>Repetir la misma flecha o tocar las dos a la vez no suma velocidad.</p></div><button id="dosb" aria-pressed="false">2 jugadores en este compu</button><div id="pi" role="group" aria-label="Pista"><span id="pit">Tu pista</span><div></div></div><div id="j2" hidden><label class="f">Nombre del jugador 2<input id="n2" maxlength="12" autocomplete="off" placeholder="Jugador 2"></label><div id="pib" role="group" aria-label="Pista del jugador 2"><span id="pit2"></span><div></div></div></div><div id="bo" role="group" aria-label="Bots en la carrera" hidden><span>Bots en la carrera</span><button id="bom" aria-label="Quitar un bot">−</button><output id="bon">0</output><button id="boM" aria-label="Agregar un bot">+</button></div><label id="nv">Nivel de los bots <output id="nvo"></output><input id="nvi" type="range" min="0" max="100" step="1"></label><div id="nbm" role="group" aria-label="Cambiar todos los bots a la vez" hidden><span>Todos</span></div><div id="nb" role="group" aria-label="Nivel de cada bot" hidden></div><button id="nbt"></button><button id="go">Correr (Espacio)</button><p id="rec"></p><button id="pjb"></button><button id="pjb2" hidden></button><button id="net">Jugar online con amigos</button></section><div id="cine" hidden><i></i><p role="status"></p><button>Saltar</button></div><div id="tags" aria-hidden="true"></div>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 <script type="module">
-import'./js/p2p.js?v=c9042c86';
+import'./js/p2p.js?v=70258e8c';
 import * as THREE from 'three';
 import{EXRLoader}from'./lib/loaders/EXRLoader.js';
-import{alfa,loadModel,loadB64,dress,undress,runPose,strideLen,POSES,mix,setBib}from'./js/people.js?v=c9042c86';
-import{PJ,CUERPO,PIEL,PELO,COLOR as TINTA,BASE,limpia,viste}from'./js/personajes.js?v=c9042c86';
-import{fuegos}from'./js/fuegos.js?v=c9042c86';
-import{buildStadium,makeTrack,LANE,SUN}from'./js/stadium.js?v=c9042c86';
-import{REF as MARCA,PASO,LEO,campo,tabla,tiemposFinal,patio,cinematicas,podio,LUGARES,medalla}from'./js/historia.js?v=c9042c86';
-import{Net,MAX,EQ,DIST,LEGS,MUERTO,RONDAS,pasan,FIN,PARTES,DIF,nivelR}from'./js/online.js?v=c9042c86';
+import{alfa,loadModel,loadB64,dress,undress,runPose,strideLen,POSES,mix,setBib}from'./js/people.js?v=70258e8c';
+import{PJ,CUERPO,PIEL,PELO,COLOR as TINTA,BASE,limpia,viste}from'./js/personajes.js?v=70258e8c';
+import{fuegos}from'./js/fuegos.js?v=70258e8c';
+import{buildStadium,makeTrack,LANE,SUN,vueltas}from'./js/stadium.js?v=70258e8c';
+import{REF as MARCA,PASO,LEO,campo,tabla,tiemposFinal,patio,cinematicas,podio,LUGARES,medalla}from'./js/historia.js?v=70258e8c';
+import{Net,MAX,EQ,DIST,LEGS,MUERTO,RONDAS,pasan,FIN,PARTES,DIF,nivelR}from'./js/online.js?v=70258e8c';
 const $=i=>document.getElementById(i),cv=$('c');
 const posta1=d=>d==='3x133'?'3x133.33':d; // nombre del relevo como se lee
-for(const k of DIST){const b=document.createElement('button');b.id='p'+k;b.textContent=LEGS[k]?'Relevo '+posta1(k):k;if(LEGS[k]){b.className='rel';b.hidden=true}else b.setAttribute('aria-label',k+' metros');$('ev').append(b)}
+for(const k of DIST){const b=document.createElement('button');b.id='p'+k;b.textContent=LEGS[k]?posta1(k):k;if(LEGS[k]){if(!$('relt')){const s=document.createElement('span');s.id='relt';s.textContent='Relevos';s.hidden=true;$('ev').append(s)}b.className='rel';b.hidden=true;b.setAttribute('aria-label','Relevo '+posta1(k))}else b.setAttribute('aria-label',k+' metros');$('ev').append(b)}
 // ---------- Ajustes ----------
 const EV={                                  // best: tiempo con toques parejos a REF por segundo (no es un tope)
   100:{best:9.5,rival:[9.79,9.79,9.81,9.82,9.85,9.88,9.91],jit:.1,wr:'9.58',or:'9.63',a:-50,key:'cien-metros-record-v2'},
@@ -118,7 +118,10 @@ for(const[d,n]of[['4x100',100],['2x200',200]])EV[d]={...EV[n],leg:n,dist:400,a:1
 // inventados por nosotros: tres tramos de 133.33 m (ritmo entre el de 100 y el de 200) y cinco de 80 m
 {const t=1/3,m=(a,b)=>a+(b-a)*t,A=EV[100],B=EV[200];EV['3x133']={...EV['4x100'],best:m(A.best,B.best),rival:A.rival.map((v,i)=>m(v,B.rival[i])),jit:m(A.jit,B.jit),leg:400/3,wr:'',or:'',key:'cien-metros-record-3x133'};
 EV['5x80']={...EV['4x100'],leg:80,wr:'',or:'',key:'cien-metros-record-5x80'}}
-const full=d=>d>100?d:100,label=d=>EV[d].leg?'relevo '+posta1(d):d+' m';
+// relevos de 400: una vuelta por corredor
+for(const n of[2,3,4])EV[n+'x400']={...EV[400],leg:400,dist:400*n,wr:n===4?'174.29':'',or:'',key:'cien-metros-record-'+n+'x400'};
+const full=d=>d>400?400:d>100?d:100,enX=d=>{const l=D>400?Math.max(0,Math.min(D/400-1,Math.floor(d/400))):0;return D>400?d-l*400-300:100-D+d}, // enX: metros sobre la recta (la meta es 100), contando las vueltas
+ label=d=>EV[d].leg?'relevo '+posta1(d):d+' m';
 const REACT=.12, TAU=1.25;                 // reacción ideal y aceleración
 let D=100,E=100;                    // D: metros, E: prueba
 const REF=14, BAR=18;                      // toques por segundo de referencia; barra llena
@@ -189,7 +192,7 @@ function reset(){
     if(k>1)race.teams=Array.from({length:race.l.length/k},()=>[]);
     R.forEach((r,i)=>{const j=SEATS.indexOf(i),id=race.l[j];r.T=Infinity;if(!id){r.off=true;r.spec=r.me;if(!r.me)r.x=-999;return}
       r.pid=id;r.n=race.names[id];
-      if(k>1){r.team=j/k|0;r.leg=j%k;r.lane=race.carril[r.team];r.base=r.x=r.leg*D/k;r.goal=r.leg===k-1?D:r.base+D/k;r.s=r.leg?Infinity:0;race.teams[r.team][r.leg]=r}
+      if(k>1){r.team=j/k|0;r.leg=j%k;r.lane=r.c0=race.carril[r.team];r.base=r.x=r.leg*D/k;r.goal=r.leg===k-1?D:r.base+D/k;r.s=r.leg?Infinity:0;race.teams[r.team][r.leg]=r}
       else r.lane=race.carril[j];
       const B=race.bots[id];if(B){r.bot=true;r.at=botDe(E,B[0],B[2]).at;r.T=B[1]}
       else if(!r.me){r.id=id;r.tx=r.base;r.tv=r.tt=0}});
@@ -254,7 +257,8 @@ function advance(now){
   if(race&&now-sentAt>50){const o={};for(const r of mios)if(!r.done||!r.sf){r.sf=!!r.done;o[r.j===2?'r2':'r']={i:race.id,x:+Math.min(r.x,D+30).toFixed(3),v:+r.v.toFixed(3),t:+simT.toFixed(3),f:r.done||null}}
     if(o.r||o.r2){sentAt=now;net.send(o)}}
 }
-const fmt=t=>t===Infinity?'no terminó':(Math.ceil(t*100-1e-4)/100).toFixed(2);
+const cent=t=>t===Infinity?NaN:Math.ceil(t*100-1e-4)/100,reloj=(t,n)=>{const q=10**n,c=Math.round(t*q),m=Math.floor(c/q/60);return m?m+':'+((c-m*60*q)/q).toFixed(n).padStart(n+3,'0'):(c/q).toFixed(n)}; // cent: a la centésima, para comparar
+const fmt=t=>t===Infinity?'no terminó':reloj(cent(t),2);
 // Relevos: el siguiente sale medio segundo después de que el anterior llega a la línea de entrega.
 // Ese tiempo muerto cuenta en el reloj y de paso absorbe el retraso de internet.
 function posta(){
@@ -278,7 +282,7 @@ function marcador(){
   h.textContent=p[0]+'.º';h.append(el('small','','de '+p[1]+(race?.teams?' equipos':'')));h.classList.remove('sube');if(sube){void h.offsetWidth;h.classList.add('sube')}
 }
 // lo que corrió cada integrante, con el mismo redondeo que el total del equipo
-const tramos=F=>{let s=0;return F.map(f=>{if(!f)return null;const d=(+fmt(f)-s).toFixed(2);s=+fmt(f)+MUERTO;return d})};
+const tramos=F=>{let s=0;return F.map(f=>{if(!f)return null;const d=fmt(+cent(f)-s);s=+cent(f)+MUERTO;return d})};
 const tecla=(k,j)=>$((k==='L'?'kL':'kR')+(j===2?'2':''));
 function press(k,ts,j=1){
   tecla(k,j).classList.add('on');
@@ -299,12 +303,12 @@ function finish(r){
   const duo=mios.length>1;
   if(!listos()){const s=r.n+': '+fmt(r.done);$('msg').textContent=s;noise(.6,.25,2500);later(()=>{if($('msg').textContent===s)$('msg').textContent=''},1500);return}
   // g: el más rápido de los de este compu; u: el jugador 1, dueño de la mejor marca personal
-  state='end';endAt=performance.now();const g=primero(),u=juega(1),t=g.done,rec=!!u&&u.done<1e9&&(!best||+fmt(u.done)<best),habia=!!best,antesWR=!!REC[E];
-  if(rec){best=+fmt(u.done);try{localStorage.setItem(EV[E].key,best)}catch{}}
+  state='end';endAt=performance.now();const g=primero(),u=juega(1),t=g.done,rec=!!u&&u.done<1e9&&(!best||+cent(u.done)<best),habia=!!best,antesWR=!!REC[E];
+  if(rec){best=+cent(u.done);try{localStorage.setItem(EV[E].key,best)}catch{}}
   if(race){race.rec=rec;race.pr=rec&&habia}
   // récord del personaje: se celebra si ya había una marca que romper
-  let gp=null;if(!race)for(const r of [...mios].sort((a,b)=>a.done-b.done)){const i=PJde(r.j),habiaP=!!RP[E+':'+i];if(r.done<1e9&&marcaP(E,i,+fmt(r.done),r.j===2?r.n:'',r.j!==2)&&habiaP)gp??={r,i}}
-  const mundial=!race&&marca(E,+fmt(t),g.j===2?g.n:'',g.j!==2),epico=mundial&&antesWR||!!gp&&!mundial,propia=!race&&!epico&&rec&&habia;recs();
+  let gp=null;if(!race)for(const r of [...mios].sort((a,b)=>a.done-b.done)){const i=PJde(r.j),habiaP=!!RP[E+':'+i];if(r.done<1e9&&marcaP(E,i,+cent(r.done),r.j===2?r.n:'',r.j!==2)&&habiaP)gp??={r,i}}
+  const mundial=!race&&marca(E,+cent(t),g.j===2?g.n:'',g.j!==2),epico=mundial&&antesWR||!!gp&&!mundial,propia=!race&&!epico&&rec&&habia;recs();
   const list=race?[]:R.map(r=>({r,t:r.me?r.done:r.T})).sort((a,b)=>a.t-b.t),lugar=r=>list.findIndex(o=>o.r===r)+1;
   const ord=!race&&!!OL,pu=ord?lugar(g):0,med=ord&&OL.r===FIN&&pu<=3?pu:0,gran=epico||med===1,f=epico&&!mundial?gp.r:epico||med?g:u,rP=epico&&gp&&gp.r===f?'Récord de '+PJ[gp.i][0]:'';
   if(epico||propia||med)later(()=>{$('msg').textContent='';fiesta(gran?'wr':'pr',fmt(f.done),[duo?f.n:'',rP,med&&(epico||propia&&u===g)?(epico?TITULO[med]:'Personal Record!'):''].filter(Boolean).join(', '),epico||!med?'':TITULO[med])},700);
@@ -390,14 +394,14 @@ const mia=t=>!!t&&t.some(r=>r.me); // equipo con alguien de este compu
 // Resultado oficial: la foto y la tabla salen solo de los datos de la sala, no de lo que predijo cada pantalla
 function foto(o,wr,wp){
   timers.forEach(clearTimeout);timers=[];race.res=o;
-  for(const q of o)if(q.t){const t=race.teams?.find(t=>t.at(-1).pid===q.id);const n=t?t.map(r=>r.n).join(', '):race.names[q.id];if(t?t.some(r=>r.bot):race.bots[q.id])continue;marca(E,+fmt(q.t),n,t?mia(t):q.id===race.me);
+  for(const q of o)if(q.t){const t=race.teams?.find(t=>t.at(-1).pid===q.id);const n=t?t.map(r=>r.n).join(', '):race.names[q.id];if(t?t.some(r=>r.bot):race.bots[q.id])continue;marca(E,+cent(q.t),n,t?mia(t):q.id===race.me);
     if(wr?.id===q.id)race.mundial={n,t:fmt(q.t),epico:wr.epico}} // el anfitrión decide si hubo récord, igual para todos
   // récord por personaje: cada pantalla guarda la marca, pero qué se celebra lo dice el anfitrión
-  if(!race.teams){for(const q of o)if(q.t&&!race.bots[q.id])marcaP(E,race.pjs[q.id]??0,+fmt(q.t),race.names[q.id],q.id===race.me);const q=o.find(q=>q.t&&wp?.includes(q.id));if(q&&!race.mundial?.epico)race.mundial={n:race.names[q.id]+', récord de '+PJ[race.pjs[q.id]??0][0],t:fmt(q.t),epico:true}}
+  if(!race.teams){for(const q of o)if(q.t&&!race.bots[q.id])marcaP(E,race.pjs[q.id]??0,+cent(q.t),race.names[q.id],q.id===race.me);const q=o.find(q=>q.t&&wp?.includes(q.id));if(q&&!race.mundial?.epico)race.mundial={n:race.names[q.id]+', récord de '+PJ[race.pjs[q.id]??0][0],t:fmt(q.t),epico:true}}
   state='foto';endAt=performance.now();$('card').hidden=true;$('msg').textContent='Foto finish';
   const t0=o[0]?.t;
   if(race.teams&&t0){const eq=q=>race.teams.find(t=>t.at(-1).pid===q.id),q=o.find(q=>q.t&&mia(eq(q))),t=q&&eq(q),w=q?.t;
-    if(w&&!t.some(r=>r.bot)&&(!best||+fmt(w)<best)){race.pr=!!best;best=+fmt(w);race.rec=best;recs();try{localStorage.setItem(EV[E].key,best)}catch{}}}
+    if(w&&!t.some(r=>r.bot)&&(!best||+cent(w)<best)){race.pr=!!best;best=+cent(w);race.rec=best;recs();try{localStorage.setItem(EV[E].key,best)}catch{}}}
   for(const r of R){if(r.off)continue;const k=o.findIndex(q=>q.id===r.pid),q=o[k];r.pos=k;r.T=q?.t??Infinity;
     if(!q?.t||!t0){r.off=true;if(r.tag)r.tag.style.visibility='hidden';continue}
     r.done=q.t;r.v=Math.max(q.v,5);r.x=D-r.v*(q.t-t0);r.ph=.1+r.lane*.23}
@@ -407,7 +411,7 @@ function foto(o,wr,wp){
     $('msg').textContent='';const g1=race.mundial,wrE=g1?.epico;
     // final de Olympics: el oro de un jugador se celebra en todas las pantallas; plata y bronce, en la suya
     const gr=q=>race.teams?race.teams.find(t=>t.at(-1).pid===q.id):[R.find(r=>r.pid===q.id)],G=race.o===FIN?o.filter(q=>q.t).map(gr):[],oro=G[0]?.some(r=>!r.bot)?G[0].map(r=>r.n):null,med=G.findIndex((t,i)=>i<3&&mia(t))+1,de=race.teams?'Tu equipo':med?G[med-1][0].n:juega(1)?.n;
-    if(wrE)fiesta('wr',g1.t,g1.n);else if(oro)fiesta('wr',fmt(o[0].t),oro.join(', '),TITULO[1]);else if(med)fiesta('pr',fmt(o[med-1].t),de,TITULO[med]);else if(race.pr)fiesta('pr',best.toFixed(2),race.teams?'Tu equipo':juega(1)?.n);
+    if(wrE)fiesta('wr',g1.t,g1.n);else if(oro)fiesta('wr',fmt(o[0].t),oro.join(', '),TITULO[1]);else if(med)fiesta('pr',fmt(o[med-1].t),de,TITULO[med]);else if(race.pr)fiesta('pr',fmt(best),race.teams?'Tu equipo':juega(1)?.n);
     later(()=>{fin();readyAt=performance.now()+300;$('card').hidden=false;card()},wrE||oro?6200:med||race.pr?2300:0)},2800);
 }
 const BUSCA={espera:'Todavía no aparece. Revisa el código y pide a quien creó la sala que vuelva al juego y lo deje abierto en pantalla. Entras solo apenas vuelva.',bloqueo:'Encontramos la sala, pero la red de uno de los dos bloquea la conexión. Prueben con el mismo wifi o cambien entre wifi y datos. Seguimos intentando.',red:'No hay conexión con el servidor de salas. Seguimos intentando.'};
@@ -490,7 +494,7 @@ function cartaO(){ // Olympics contra bots
 $('oly').onclick=()=>{$('oly').blur();if(!people.length)return;if(mode==='sala'){net.olimpia(!net.ol,parte,dif);if(state==='over')choose(E);firma='';card();return}OL=OL?null:nuevoOL();choose(E);card()};
 function card(){
   $('his').hidden=mode!=='solo'||!!OL;$('oly').hidden=true;if(mode==='historia')return cartaH();$('net').textContent='';
-  $('ev').hidden=mode==='lobby'||mode==='pj';for(const k in LEGS)$('p'+k).hidden=mode!=='sala';$('rec').hidden=mode==='lobby'||mode==='pj';
+  $('ev').hidden=mode==='lobby'||mode==='pj';for(const k in LEGS)$('p'+k).hidden=mode!=='sala';$('relt').hidden=mode!=='sala';$('rec').hidden=mode==='lobby'||mode==='pj';
   $('net').textContent=mode==='solo'?'Jugar online con amigos':mode==='lobby'?'Volver':'Salir de la sala';
   $('eqa').hidden=$('eqb').hidden=$('pi').hidden=$('bo').hidden=$('oly').hidden=$('nb').hidden=$('nbm').hidden=$('nbt').hidden=true;$('card').classList.toggle('ver',mode==='pj');$('nv').hidden=mode!=='solo'||!!OL;$('go').hidden=false;$('net').hidden=mode==='pj';$('pjb').hidden=false;$('dosb').hidden=$('j2').hidden=$('pjb2').hidden=true;$('pjb').textContent=mode==='pj'?'Quitar mis cambios':textoPj(1);$('pjb2').textContent=textoPj(2);
   if(mode==='pj')return elige();
@@ -528,12 +532,12 @@ function card(){
     race.res.forEach((o,i)=>{const n=eq(o),t=race.teams[n],li=el('li',mia(t)?'me':'');li.append(el('b','',o.t?i+1:''),el('span','','Equipo '+(n+1)),el('em','',o.t?fmt(o.t):'no terminó'));ol.append(li);
       const Q=tramos(t.map((r,j)=>o.p[j]));t.forEach((r,j)=>{const x=el('li','tr'+(r.me?' yo':''));x.append(el('span','',r.n),el('em','',Q[j]??'--'));ol.append(x)})});
     ol.append(el('li','nota','Tiempo de cada corredor en sus '+(+(D/k).toFixed(2))+' m. El total suma '+MUERTO.toFixed(1)+' s por cada entrega.'));
-    if(race.rec)$('rec').textContent=`Nueva mejor marca de tu equipo: ${race.rec.toFixed(2)}`;
+    if(race.rec)$('rec').textContent=`Nueva mejor marca de tu equipo: ${fmt(race.rec)}`;
     const L=race.res.map((o,i)=>[i,'Equipo '+(eq(o)+1),mia(race.teams[eq(o)])]).filter(q=>q[2]);avisoO(L.length>1?L:L.map(q=>[q[0]]));
   }else if(state==='over'&&race){
     const w=race.res[0];$('ttl').textContent=w?.t?'Ganó '+race.names[w.id]:'Sin ganador';
     race.res.forEach((o,i)=>{const li=el('li',suyo.includes(o.id)?'me':'');li.append(el('b','',o.t?i+1:''),el('span','',race.names[o.id]),el('em','',o.t?fmt(o.t):'no terminó'));ol.append(li)});
-    if(race.rec)$('rec').textContent=`Nueva mejor marca ${race.me2?'de '+race.names[race.me]:'tuya'} en ${label(E)}: ${best.toFixed(2)}`;
+    if(race.rec)$('rec').textContent=`Nueva mejor marca ${race.me2?'de '+race.names[race.me]:'tuya'} en ${label(E)}: ${fmt(best)}`;
     avisoO(race.res.map((o,i)=>[i,race.me2?race.names[o.id]:'',o.id]).filter(q=>suyo.includes(q[2])));
   }else{
     $('ttl').textContent=O?tituloO(O.g):h?'Sala de '+(h.me?net.nick:h.n):'Sala';
@@ -554,7 +558,9 @@ function card(){
     if(!net.lista)b.append(el('p','av','Reconectando la sala. En un momento tus amigos podrán entrar.'));
     else if(host)b.append(el('p','av','Si sales a otra app para mandar el código, vuelve al juego: tus amigos entran cuando está abierto en pantalla.'));
     if(location.protocol!=='file:'){const cel=navigator.share&&matchMedia('(pointer:coarse)').matches,y=el('button','inv',cel?'Invitar amigos':'Copiar enlace para invitar');y.onclick=async()=>{const u=location.origin+location.pathname+'?sala='+net.code;if(cel)try{return await navigator.share({title:'100 metros',text:'Corre conmigo. Sala '+net.code,url:u})}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(u);y.textContent='Enlace copiado'}catch{y.replaceWith(el('p','url',u))}};b.append(y)}}
-  state==='over'?b.prepend(...(av?[av,ol]:[ol])):b.append(ol); // al terminar, primero los tiempos
+  // después de una posta se vuelve a la sala para cambiar equipos, orden y bots
+  let otra=null;if(state==='over'&&k>1&&!O?.f&&!wait&&(host||!O?.q)){otra=el('button','inv',O?.q?'Cambiar el orden':host?'Cambiar equipos y orden':'Cambiar de equipo');otra.id='orden';otra.onclick=()=>{choose(E);card();$('card').scrollTop=0}}
+  state==='over'?b.prepend(...[otra,av,ol].filter(Boolean)):b.append(ol); // al terminar, primero los tiempos
   const ok=host&&(M.length>1&&!falta||O?.f)&&!wait;$('go').disabled=!ok;
   $('go').textContent=falta&&!O?.f?`Falta${falta>1?'n':''} ${falta} jugador${falta>1?'es':''}${host?' o bots':''}`:M.length<2&&!O?.f?host?'Invita amigos o suma bots':'Esperando amigos':wait?'Esperando que terminen':host?(O?(O.f?'Empezar otro Olympics (Espacio)':'Correr '+corre(O.r)+' (Espacio)'):state==='over'?'Otra carrera (Espacio)':'Largar (Espacio)'):'Esperando a '+(h?.n??'el anfitrión');
 }
@@ -580,10 +586,10 @@ $('nvi').value=nivel;$('nvo').textContent=nivel;$('nvi').oninput=()=>{nivel=+$('
 $('net').onclick=()=>{
   $('net').blur();note='';
   if(mode==='historia'){back('solo');return}
-  if(mode==='solo'){OL=null;if(!net){let n='';try{n=localStorage.getItem('cien-metros-nombre')||''}catch{}net=new Net(online);net.juez=(d,o)=>{const t=o?.[1]&&+fmt(o[1]);return t&&!(REC[d]?.t<=t)?[o[0],REC[d]?1:0]:null};net.juezP=(d,o,P)=>LEGS[d]?[]:o.filter(x=>x[1]&&RP[d+':'+(P[x[0]]??0)]&&mejorP(d,P[x[0]]??0,+fmt(x[1]))).map(x=>x[0]);net.apodo=(j,m)=>nomBot(m,j);net.tiempos=(d,N)=>{const V=[...EV[d].rival].sort(()=>Math.random()-.5);const Q=tipos(N.length);return N.map((_,i)=>V[i%V.length]).map((t,i)=>{const T=+((t+Math.random()*EV[d].jit)*ritmo(N[i])).toFixed(3);return[T,+botDe(d,T).T.toFixed(4),Q[i]]})};if(n)net.rename(n);comparte()}back('lobby')}
+  if(mode==='solo'){OL=null;if(!net){let n='';try{n=localStorage.getItem('cien-metros-nombre')||''}catch{}net=new Net(online);net.juez=(d,o)=>{const t=o?.[1]&&+cent(o[1]);return t&&!(REC[d]?.t<=t)?[o[0],REC[d]?1:0]:null};net.juezP=(d,o,P)=>LEGS[d]?[]:o.filter(x=>x[1]&&RP[d+':'+(P[x[0]]??0)]&&mejorP(d,P[x[0]]??0,+cent(x[1]))).map(x=>x[0]);net.apodo=(j,m)=>nomBot(m,j);net.tiempos=(d,N)=>{const V=[...EV[d].rival].sort(()=>Math.random()-.5);const Q=tipos(N.length);return N.map((_,i)=>V[i%V.length]).map((t,i)=>{const T=+((t+Math.random()*EV[d].jit)*ritmo(N[i])).toFixed(3);return[T,+botDe(d,T).T.toFixed(4),Q[i]]})};if(n)net.rename(n);comparte()}back('lobby')}
   else if(mode==='lobby'){net.room?.cancela?.();back('solo')}else{guardaSala('');net.leave();back('lobby')}
 };
-const record=()=>$('rec').textContent=best?`${LEGS[E]?'Mejor marca de tu equipo':'Tu mejor marca'} en ${label(E)}: ${best.toFixed(2)}`:'';
+const record=()=>$('rec').textContent=best?`${LEGS[E]?'Mejor marca de tu equipo':'Tu mejor marca'} en ${label(E)}: ${fmt(best)}`:'';
 const INTRO=$('body').innerHTML,intro=()=>{if(dos&&!H){const p=$('body').firstElementChild;p.id='intro';p.textContent=`${nombre(1)} corre con las flechas y ${nombre(2)} con A y D. Cuanto más rápido alternen, más rápido corren.`}},tracks={},stads={};
 function choose(d){ // cambia de prueba
   firma='';E=d;D=EV[d].dist??d;
@@ -593,9 +599,9 @@ function choose(d){ // cambia de prueba
   timers.forEach(clearTimeout);timers=[];fin();state='menu';race=null;if(net)comparte();reset();if(H){best=HG.m[H.g]??null;recs()}if(people.length||H){bibs();tags()}
   if(!scene)return;
   if(LEGS[d]&&fabrica.length)for(let i=8;i<LEGS[d]*EQ;i++)fabrica[i]??=nace(i); // listos antes de largar, sin tirón
-  const f=H?'cole':full(D);tk=tracks[D]??=makeTrack(D,EV[d].a,EV[d].b);if(!stads[f]){stads[f]=H?buildStadium(tracks[100]??=makeTrack(100,-50),true):f===100?buildStadium(makeTrack(100,15.6,EV[d].b),false,tracks[100]??=makeTrack(100,EV[d].a,EV[d].b)):buildStadium(tracks[f]??=makeTrack(f,EV[d].a,EV[d].b));scene.add(stads[f].group)}
+  const f=H?'cole':full(D);tk=tracks[D]??=D>400?vueltas(tracks[400]??=makeTrack(400,EV[d].a,EV[d].b),D):makeTrack(D,EV[d].a,EV[d].b);if(!stads[f]){stads[f]=H?buildStadium(tracks[100]??=makeTrack(100,-50),true):f===100?buildStadium(makeTrack(100,15.6,EV[d].b),false,tracks[100]??=makeTrack(100,EV[d].a,EV[d].b)):buildStadium(tracks[f]??=makeTrack(f,EV[d].a,EV[d].b));scene.add(stads[f].group)}
   for(const k in stads)stads[k].group.visible=k===String(f);
-  stad=stads[f];stad.start(D);setLevel(level);seat();place(performance.now(),true);
+  stad=stads[f];stad.start(Math.min(D,400));setLevel(level);seat();place(performance.now(),true);
 }
 // ---------- Modo historia ----------
 // Leo parte en 5th grade: con correr su serie pasa a 6th. En 6th necesita clasificar a la final y ganar medalla.
@@ -627,7 +633,7 @@ function nueva(){ // sortea una competencia: 64 corredores en 8 series
 function pon(f){H.fase=f;$('card').hidden=false;readyAt=performance.now()+350;card()}
 const pista0=()=>{MED.forEach(m=>m.removeFromParent());if(PO)PO.visible=false;choose(60)};
 function metaH(){
-  state='end';endAt=performance.now();const t=+fmt(me.done),g=H.g,rec=!(HG.m[g]<=t);if(rec){HG.m[g]=best=t;salvaH();recs()}H.rec=rec;
+  state='end';endAt=performance.now();const t=+cent(me.done),g=H.g,rec=!(HG.m[g]<=t);if(rec){HG.m[g]=best=t;salvaH();recs()}H.rec=rec;
   $('msg').textContent=fmt(me.done);noise(.9,.25,2500);
   const esp=Math.min(3.2,Math.max(1.7,Math.max(...R.map(r=>r.me?0:r.T))-me.done+.4)); // deja llegar a los demás
   later(()=>{$('msg').textContent='';state='over';
@@ -670,20 +676,20 @@ function cartaH(){
     go.textContent='Correr la serie (Espacio)';H.sigue=()=>{H.fase='carrera';$('ev2').textContent='60 m, serie '+(H.c.serie+1);start()};
   }else if(H.fase==='serie'){
     const L=[...H.linea].sort((x,y)=>x.t-y.t),k=L.findIndex(c=>c.yo)+1;$('ttl').textContent=k===1?'¡Ganaste la serie!':k+'.º en tu serie';
-    lista(L,(c,i)=>fila(c,i+1,fmt(c.t)));if(H.rec)$('rec').textContent=`Nueva mejor marca en ${G}: ${best.toFixed(2)}`;
+    lista(L,(c,i)=>fila(c,i+1,fmt(c.t)));if(H.rec)$('rec').textContent=`Nueva mejor marca en ${G}: ${fmt(best)}`;
     go.textContent='Ver clasificación (Espacio)';H.sigue=()=>pon('clasif');
   }else if(H.fase==='clasif'){
     $('ttl').textContent=H.pasa?'¡A la final!':'Sin final';
-    p(H.pasa?`Hiciste el ${H.lugar>1?H.lugar+'.º ':''}mejor tiempo de los 64 corredores.`:`Quedaste ${H.lugar}.º de 64. Te faltaron ${(+fmt(H.c.yo.t)-+fmt(H.tab[7].t)).toFixed(2)} s para entrar entre los 8 mejores.`);
+    p(H.pasa?`Hiciste el ${H.lugar>1?H.lugar+'.º ':''}mejor tiempo de los 64 corredores.`:`Quedaste ${H.lugar}.º de 64. Te faltaron ${(+cent(H.c.yo.t)-+cent(H.tab[7].t)).toFixed(2)} s para entrar entre los 8 mejores.`);
     const o=lista(H.tab.slice(0,8),(c,i)=>fila(c,i+1,fmt(c.t)));if(!H.pasa){const li=fila(H.c.yo,H.lugar,fmt(H.c.yo.t));li.classList.add('corte');o.append(li)}
     go.textContent=H.pasa?'Correr la final (Espacio)':'Ver la final (Espacio)';H.sigue=finalH;
   }else if(H.fase==='resFinal'){
     const k=H.puesto,m=k&&k<4;$('ttl').textContent=k===1?'¡Campeón!':m?'¡Medalla de '+MEDALLA[k-1]+'!':k?k+'.º en la final':'Final de 60 m';
     if(!k)p(H.g===5?`Ganó ${H.res[0].n} con ${fmt(H.res[0].T)}. ${HG.n} la miró desde la grada, y ya piensa en el próximo año.`:`Ganó ${H.res[0].n} con ${fmt(H.res[0].T)}. Para pasar a 7th grade tienes que clasificar y ganar una medalla.`);
-    else if(!m&&H.g===6)p(`Te faltaron ${Math.max(.01,+fmt(H.c.yo.T)-+fmt(H.res[2].T)).toFixed(2)} s para la medalla que te lleva a 7th grade.`);
+    else if(!m&&H.g===6)p(`Te faltaron ${Math.max(.01,+cent(H.c.yo.T)-+cent(H.res[2].T)).toFixed(2)} s para la medalla que te lleva a 7th grade.`);
     else if(!m)p(`Una final en 5th grade, contra corredores de 6th. ${HG.n} quiere más.`);
     lista(H.res,(c,i)=>fila(c,i+1,fmt(c.T),i));
-    if(k&&H.rec)$('rec').textContent=`Nueva mejor marca en ${G}: ${best.toFixed(2)}`;
+    if(k&&H.rec)$('rec').textContent=`Nueva mejor marca en ${G}: ${fmt(best)}`;
     go.textContent=(m?'Subir al podio':H.g===5?'Ir a 6th grade':'Volver a competir')+' (Espacio)';H.sigue=m?premia:avanza;
   }else{
     $('ttl').textContent='¡A 7th grade!';p(`${HG.n} ganó su medalla en los 60 metros y pasó a 7th grade.`);p('La historia continuará.');
@@ -791,12 +797,12 @@ function frameShot(now,mx,dt,snap,rem){
     if(w){cz=((race?.teams?3.5:w.lane)+.5)*LANE;mx=w.x}
     else{let hi=-1e9,lo=1e9;for(const r of !race?mios:race.teams&&state!=='foto'?race.teams.map(t=>lleva(t)):R)if(!r.off&&!r.left){const x=Math.min(r.x+r.v*rem,race?.teams&&r.goal<D?r.goal:D+4);hi=Math.max(hi,x);lo=Math.min(lo,x)}
       if(state==='foto'){hi=D+1;gapF=Math.min(24,D-lo)}else gapF+=(Math.min(24,hi-lo)-gapF)*(1-Math.exp(-dt*3));
-      gap=gapF;mx=hi-gap/2;cz=3.5*LANE;
+      gap=gapF;mx=hi-gap/2;cz=(3.5-1.5*baja(mx))*LANE;
       // relevos con equipos muy separados: no caben todos, así que la cámara acompaña a quien corre desde este compu
-      const yo=race?.teams&&state==='run'&&hi-lo>30?mios.find(r=>simT>=r.s-MUERTO&&!r.done):null;if(yo)lejR=yo;lejF+=((yo?1:0)-lejF)*(1-Math.exp(-dt*3));
+      const yo=race?.teams&&state==='run'&&hi-lo>30?mios.find(r=>simT>=r.s-MUERTO&&!r.done):null;if(yo)lejR=yo;{const q=yo?1:0;lejF=state==='foto'||lejR&&Math.abs(lejR.x-mx)>40?q:lejF+(q-lejF)*(1-Math.exp(-dt*3))} // muy lejos: corte directo, no un barrido largo
       if(lejF>.01&&lejR){mx+=(lejR.x+lejR.v*rem+2-mx)*lejF;gap+=(4-gap)*lejF}}}
   camF=mx;
-  const wide=cam.aspect>1,far=(wide?1:1.5)*(1+gap/30),s=me.v/12,x=100-D+mx,m=tk.at(mx,cz,cz,pc),since=now-endAt,ended=state==='end'||state==='over';
+  const wide=cam.aspect>1,far=(wide?1:1.5)*(1+gap/30),s=me.v/12,x=enX(mx),m=tk.at(mx,cz,cz,pc),since=now-endAt,ended=state==='end'||state==='over';
   let id,fov=wide?36:50,near=.1,k=6;
   if(state==='menu'&&mode==='pj'){id='pj';wp.set(wide?4.3:4.8,1.25,.9);wt.set(0,wide?.95:-.15,0);fov=wide?28:47}
   else if(state==='menu'){id='menu';const a=now/9000;wp.set(6.2+Math.sin(a)*.6,1.35,Math.max(-5.2,-.7-cz)+Math.cos(a)*.5);wt.set(wide?-1.5:-.6,1,wide?-1.1:-1)}
@@ -818,6 +824,9 @@ function frameShot(now,mx,dt,snap,rem){
   if(Math.abs(cam.fov-fov)>1e-4||cam.near!==near){cam.fov=fov;cam.near=near;cam.updateProjectionMatrix()}
 }
 function setCam(){tv=!tv;$('cam').textContent='Cámara: '+(tv?'TV':'detrás');try{localStorage.setItem('cien-metros-camara',tv?'tv':'detras')}catch{}}
+// 0: cada uno en su carril; 1: ya bajaron a los de adentro (100 a 180 m después de la primera entrega)
+const baja=x=>{if(D<=400)return 0;const t=Math.max(0,Math.min(1,(x-500)/80));return t*t*(3-2*t)};
+const lugarC=r=>{const g=race?.teams;if(!g||r.team==null)return r.lane;const l=g.map(t=>t[0].c0);return l.filter(v=>v<r.c0).length};
 const pp={},pc={},loc=(v,p,dx,y,dz)=>{const c=Math.cos(p.t),n=Math.sin(p.t);return v.set(p.x+dx*c+dz*n,y,p.z-dx*n+dz*c)};
 let lastP=0;
 const BAT=[];
@@ -832,7 +841,7 @@ function place(now,snap){
   // resto entre el último paso de física y este cuadro: sin esto el avance salta de a 5 cm
   const rem=pre||race?.res?0:Math.max(-.01,Math.min(.02,(now-zero)/1000-simT)),mx=me.x+me.v*rem,fx=race||mios.length>1&&state!=='menu'?camF:mx;
   R.forEach((r,i)=>{
-    const q=people[i];if(!q)return;const x=r.x+r.v*rem,o=(r.lane+.5)*LANE+(race?.teams&&!race.res?(r.leg?.26*Math.max(0,1-(x-r.base)/12):0)-(r.goal<D?.3*Math.min(1,Math.max(0,(x-r.goal+8)/8)):0):0);if(r.off){q.root.visible=false;return}
+    const q=people[i];if(!q)return;const x=r.x+r.v*rem,o=(D>400&&state!=='over'?r.lane+(lugarC(r)-r.lane)*baja(x):r.lane)*LANE+.5*LANE+(race?.teams&&!race.res?(r.leg?.26*Math.max(0,1-(x-r.base)/12):0)-(r.goal<D?.3*Math.min(1,Math.max(0,(x-r.goal+8)/8)):0):0);if(r.off){q.root.visible=false;return}
     if(!(q.root.visible=Math.abs(x-fx)<60))return;
     const p=tk.at(x-(r.leg?0:.72*out*(r.z?r.z*.8:1)),o,o,pp),ph=r.ph;r.ph+=r.v*rem/zan(r);
     q.root.position.set(p.x,0,p.z);q.root.rotation.y=p.yaw;q.root.rotation.z=-p.bend*Math.atan(r.v*r.v/(9.8*(36.5+o)))*.75;
@@ -841,13 +850,13 @@ function place(now,snap){
   });
   const up=state==='set'||(state==='run'&&simT<1.2);if(crewPose!==up){crewPose=up;crew[0].pose(up?POSES.aim:POSES.stand)}
   crew.forEach((q,i)=>q.root.visible=i?fx>D-45:fx<25);
-  baston();stad.cajas(D!==400||state==='menu'||state==='marks'||state==='set'||state==='run'&&camF<60); // en la vuelta, la largada queda junto a la meta
+  baston();stad.cajas(D<400||state==='menu'||state==='marks'||state==='set'||state==='run'&&camF<60); // en la vuelta, la largada queda junto a la meta
   frameShot(now,mx,dt,snap,rem);chispas(now);
   if(H&&cut==='llegada')people.forEach((q,i)=>{if(i!==ME&&q.root.position.distanceTo(cam.position)<3.4)q.root.visible=false}); // que nadie tape al protagonista
   if(race||mios.length>1){cam.updateMatrixWorld();R.forEach((r,i)=>{if(!r.tag)return;const q=people[i].root,v=look.set(q.position.x,state==='set'||state==='marks'?1.5:2.08,q.position.z).project(cam),on=q.visible&&state!=='marks'&&state!=='menu'&&$('card').hidden&&fie?.k!=='wr'&&v.z<1&&Math.abs(v.x)<1&&Math.abs(v.y)<1;
     r.tag.style.visibility=on?'visible':'hidden';if(on)r.tag.style.transform=`translate(-50%,-100%) translate(${((v.x+1)/2*innerWidth).toFixed(1)}px,${((1-v.y)/2*innerHeight).toFixed(1)}px)`})}
   loc(sun.target.position,pc,3,0,.8);sun.position.copy(sun.target.position).addScaledVector(SUN,40);
-  stad.update(now/1000,100-D+camF-5,cam.position.x,state==='menu'?.1:state==='run'?.35+me.x/D*.6:state==='end'||state==='over'||state==='foto'?.95:.05,race?.res?.[0]?.t?fmt(race.res[0].t):listos()&&!race?.teams?fmt(primero().done):(state==='run'?simT:0).toFixed(2),scene.fog);
+  stad.update(now/1000,enX(camF)-5,cam.position.x,state==='menu'?.1:state==='run'?.35+me.x/D*.6:state==='end'||state==='over'||state==='foto'?.95:.05,race?.res?.[0]?.t?fmt(race.res[0].t):listos()&&!race?.teams?fmt(primero().done):reloj(state==='run'?simT:0,2),scene.fog);
 }
 // ---------- Lente: fondo desenfocado, grano y color de transmisión ----------
 let lente=null;
@@ -911,7 +920,7 @@ let hudT=0;
 function frame(now){
 advance(now);draw(now);
   if(now-hudT>40){hudT=now;
-    $('time').textContent=race?.res?.[0]?.t?fmt(race.res[0].t):listos()&&!race?.teams?fmt(primero().done):(state==='run'?simT:0).toFixed(1);
+    $('time').textContent=race?.res?.[0]?.t?fmt(race.res[0].t):listos()&&!race?.teams?fmt(primero().done):reloj(state==='run'?simT:0,1);
     marcador();const pos=q=>E>=200?'':` · ${R.filter(r=>(r.me&&r.done?1e6-r.done:r.x)>(q.done?1e6-q.done:q.x)).length+1}.º`;
     $('sub').textContent=race?.teams?(state==='run'?race.teams.map((t,k)=>{const r=lleva(t);return`Equipo ${k+1}: ${r.n}, ${Math.min(D,Math.max(0,r.x))|0} m`+(mia(t)?tramos(t.map(listo)).map((q,j)=>q?`\n${t[j].n}: ${q}`:'').join(''):'')}).join('\n'):''):me.spec?(state==='run'?'Mirando la carrera':''):state==='run'?mios.map(q=>(mios.length>1?q.n+': ':'')+(q.done?fmt(q.done):`${Math.min(D,q.x)|0} m · ${(q.v*3.6).toFixed(0)} km/h${pos(q)}`)).join('\n'):'';
     for(const j of[1,2])$(j===2?'meter2':'meter').firstElementChild.style.width=(state==='run'?Math.min(1,rate(juega(j))/BAR)*100:0)+'%';
