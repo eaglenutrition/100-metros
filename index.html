@@ -45,7 +45,7 @@ li.me{background:var(--gold);color:#1b1d4d;border-radius:6px;font-weight:600}
 #go{position:sticky;bottom:0;box-shadow:0 0 0 8px var(--blue),0 24px 0 0 var(--blue);width:100%;min-height:54px;background:var(--gold);color:#1b1d4d;font-size:24px}
 #ev{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin-bottom:16px}#ev button{grid-column:span 2;padding:0;min-height:44px;font-size:20px;background:#0004}#ev button[aria-pressed=true]{background:#fff;color:#1b1d4d}
 #go~*{position:relative}#go:disabled{background:#262b72;color:#cfd2ff;cursor:default}
-#pi,#pib{margin:0 0 14px}.equipo{margin:0 0 14px}.equipo[hidden]{display:none}.equipo div{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:4px}.equipo button{min-height:44px;padding:0;font-size:20px;background:#0004}.equipo button[aria-pressed=true]{background:var(--gold);color:#1b1d4d}#eqb button[aria-pressed=true]{background:#5fe3ff;color:#0b2f35}.equipo button:disabled{opacity:.35;cursor:default}#pi[hidden],#pib[hidden],#dosb[hidden],#j2[hidden],#pjb2[hidden]{display:none}#dosb{width:100%;min-height:44px;margin:0 0 12px;background:#0004;font-size:19px}#dosb[aria-pressed=true]{background:#fff;color:#1b1d4d}#dosb:disabled{opacity:.45;cursor:default}#j2 .f{margin-bottom:10px}#pi div,#pib div{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-top:4px}#pi button,#pib button{min-height:44px;padding:0;font-size:20px;background:#0004}#pi button[aria-pressed=true]{background:var(--gold);color:#1b1d4d}#pib button[aria-pressed=true]{background:#5fe3ff;color:#0b2f35}#pi button:disabled,#pib button:disabled{opacity:.35;text-decoration:line-through;cursor:default}
+#pi,#pib{margin:0 0 14px}.equipo{margin:0 0 14px}.equipo[hidden]{display:none}.equipo div{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:4px}.equipo button{min-height:44px;padding:0;font-size:20px;background:#0004}.equipo button[aria-pressed=true]{background:var(--gold);color:#1b1d4d}#eqb button[aria-pressed=true]{background:#5fe3ff;color:#0b2f35}.equipo button:disabled{opacity:.35;cursor:default}#pi[hidden],#pib[hidden],#dosb[hidden],#j2[hidden],#n1f[hidden],#pjb2[hidden]{display:none}#dosb{width:100%;min-height:44px;margin:0 0 12px;background:#0004;font-size:19px}#dosb[aria-pressed=true]{background:#fff;color:#1b1d4d}#dosb:disabled{opacity:.45;cursor:default}#j2 .f{margin-bottom:10px}#pi div,#pib div{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-top:4px}#pi button,#pib button{min-height:44px;padding:0;font-size:20px;background:#0004}#pi button[aria-pressed=true]{background:var(--gold);color:#1b1d4d}#pib button[aria-pressed=true]{background:#5fe3ff;color:#0b2f35}#pi button:disabled,#pib button:disabled{opacity:.35;text-decoration:line-through;cursor:default}
 #bo{display:flex;align-items:center;gap:8px;margin:0 0 14px}#bo[hidden]{display:none}#bo span{flex:1}#bo output{min-width:24px;text-align:center;font-weight:600;font-size:22px}#bo button{width:48px;min-height:44px;font-size:24px;background:#0004}#bo button:disabled{opacity:.35;cursor:default}
 #nv{display:block;margin:0 0 14px}#nv[hidden],#go[hidden],#net[hidden],#pjb[hidden]{display:none}#nb{margin:0 0 10px}#nb[hidden],#nbt[hidden],#nbm[hidden]{display:none}#nbm{display:flex;align-items:center;gap:6px;margin:0 0 8px}#nbm span{flex:1}#nbm button{min-width:52px;min-height:44px;padding:0 6px;font-size:18px;background:#0004}#nbm button:disabled{opacity:.35;cursor:default}#nb label{display:grid;grid-template-columns:76px 1fr 38px;gap:10px;align-items:center}#nb.ancho label{grid-template-columns:118px 1fr 38px}#nb input{width:100%;height:36px;margin:0;accent-color:var(--gold);touch-action:none}#nb output{text-align:right;font-weight:600;font-size:20px;color:var(--gold)}#nbt{width:100%;min-height:44px;margin:0 0 14px;background:#0004;font-size:18px}#nbt:disabled{opacity:.45;cursor:default}#nvo{float:right;font-weight:600;font-size:22px;line-height:1.1;color:var(--gold)}#nvi{display:block;width:100%;height:32px;margin:0;accent-color:var(--gold);touch-action:none}
 .pj{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}.pj button{min-height:48px;line-height:1.1;background:#0004}.pj small{display:block;font-size:15px;opacity:.85}.pj .rmp{color:var(--gold);opacity:1}.pj button[aria-pressed=true] .rmp{color:#7a4a00}.pj button[aria-pressed=true]{background:#fff;color:#1b1d4d}
@@ -79,7 +79,7 @@ li i{font-style:normal;font-size:15px;opacity:.75;margin-left:6px}li u{text-deco
 #cine button{position:absolute;right:14px;top:calc(8.5vh + 12px);min-height:44px;padding:0 16px;pointer-events:auto}
 body.cine #cam,body.cine #mute,body.cine #izq,body.cine #hud{visibility:hidden!important}
 </style><script>
-(()=>{const V='70258e8c',quieto=()=>{const c=document.getElementById('card'),n=document.getElementById('net');return !c||document.getElementById('load')||!c.hidden&&/^Jugar online/.test(n.textContent)};
+(()=>{const V='771251ab',quieto=()=>{const c=document.getElementById('card'),n=document.getElementById('net');return !c||document.getElementById('load')||!c.hidden&&/^Jugar online/.test(n.textContent)};
 const mira=async()=>{try{const t=await(await fetch(location.pathname+'?n='+Date.now(),{cache:'no-store'})).text(),n=t.match(/js\?v=([a-z0-9]{8})/)?.[1];
 if(!n||n===V||sessionStorage.getItem('cien-version')===n||!quieto())return;sessionStorage.setItem('cien-version',n);const u=new URL(location.href);u.searchParams.set('v',n);location.replace(u)}catch{}};
 mira();setInterval(mira,60000);document.addEventListener('visibilitychange',()=>document.hidden||mira())})();
@@ -90,18 +90,19 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',()=>
 <div id="pad" class="pad"><b></b><div class="k" id="kL"><svg viewBox="0 0 24 24"><path d="M3 12 13 3v6h8v6h-8v6z"/></svg></div><div class="meter" id="meter"><i></i></div><div class="k" id="kR"><svg viewBox="0 0 24 24"><path d="M21 12 11 3v6H3v6h8v6z"/></svg></div></div></div>
 <div id="izq"><button id="again" hidden></button><button id="menu" hidden>Menú<b> (Esc)</b></button></div><button id="cam">Cámara: TV</button><button id="mute">Sonido: sí</button>
 <div id="fiesta" role="status" hidden></div><div id="fps"></div>
-<section id="card"><button id="his">Modo historia</button><button id="oly" hidden>Olympics</button><div id="ev" role="group" aria-label="Distancia en metros"></div><h1 id="ttl">100 metros</h1><div id="eqa" class="equipo" role="group" aria-label="Equipo" hidden><span></span><div></div></div><div id="eqb" class="equipo" role="group" aria-label="Equipo del jugador 2" hidden><span></span><div></div></div><div id="body"><p>Alterna las flechas izquierda y derecha. Cuanto más rápido las toques, más rápido corres.</p><p>Repetir la misma flecha o tocar las dos a la vez no suma velocidad.</p></div><button id="dosb" aria-pressed="false">2 jugadores en este compu</button><div id="pi" role="group" aria-label="Pista"><span id="pit">Tu pista</span><div></div></div><div id="j2" hidden><label class="f">Nombre del jugador 2<input id="n2" maxlength="12" autocomplete="off" placeholder="Jugador 2"></label><div id="pib" role="group" aria-label="Pista del jugador 2"><span id="pit2"></span><div></div></div></div><div id="bo" role="group" aria-label="Bots en la carrera" hidden><span>Bots en la carrera</span><button id="bom" aria-label="Quitar un bot">−</button><output id="bon">0</output><button id="boM" aria-label="Agregar un bot">+</button></div><label id="nv">Nivel de los bots <output id="nvo"></output><input id="nvi" type="range" min="0" max="100" step="1"></label><div id="nbm" role="group" aria-label="Cambiar todos los bots a la vez" hidden><span>Todos</span></div><div id="nb" role="group" aria-label="Nivel de cada bot" hidden></div><button id="nbt"></button><button id="go">Correr (Espacio)</button><p id="rec"></p><button id="pjb"></button><button id="pjb2" hidden></button><button id="net">Jugar online con amigos</button></section><div id="cine" hidden><i></i><p role="status"></p><button>Saltar</button></div><div id="tags" aria-hidden="true"></div>
+<section id="card"><button id="his">Modo historia</button><button id="oly" hidden>Olympics</button><div id="ev" role="group" aria-label="Distancia en metros"></div><h1 id="ttl">100 metros</h1><div id="eqa" class="equipo" role="group" aria-label="Equipo" hidden><span></span><div></div></div><div id="eqb" class="equipo" role="group" aria-label="Equipo del jugador 2" hidden><span></span><div></div></div><div id="body"><p>Alterna las flechas izquierda y derecha. Cuanto más rápido las toques, más rápido corres.</p><p>Repetir la misma flecha o tocar las dos a la vez no suma velocidad.</p></div><button id="dosb" aria-pressed="false">2 jugadores en este compu</button><div id="pi" role="group" aria-label="Pista"><span id="pit">Tu pista</span><div></div></div><label class="f" id="n1f">Tu nombre, sale en los récords<input id="n1" maxlength="12" autocomplete="off" placeholder="Jugador"></label><div id="j2" hidden><label class="f">Nombre del jugador 2<input id="n2" maxlength="12" autocomplete="off" placeholder="Jugador 2"></label><div id="pib" role="group" aria-label="Pista del jugador 2"><span id="pit2"></span><div></div></div></div><div id="bo" role="group" aria-label="Bots en la carrera" hidden><span>Bots en la carrera</span><button id="bom" aria-label="Quitar un bot">−</button><output id="bon">0</output><button id="boM" aria-label="Agregar un bot">+</button></div><label id="nv">Nivel de los bots <output id="nvo"></output><input id="nvi" type="range" min="0" max="100" step="1"></label><div id="nbm" role="group" aria-label="Cambiar todos los bots a la vez" hidden><span>Todos</span></div><div id="nb" role="group" aria-label="Nivel de cada bot" hidden></div><button id="nbt"></button><button id="go">Correr (Espacio)</button><p id="rec"></p><button id="pjb"></button><button id="pjb2" hidden></button><button id="net">Jugar online con amigos</button></section><div id="cine" hidden><i></i><p role="status"></p><button>Saltar</button></div><div id="tags" aria-hidden="true"></div>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 <script type="module">
-import'./js/p2p.js?v=70258e8c';
+import'./js/p2p.js?v=771251ab';
 import * as THREE from 'three';
 import{EXRLoader}from'./lib/loaders/EXRLoader.js';
-import{alfa,loadModel,loadB64,dress,undress,runPose,strideLen,POSES,mix,setBib}from'./js/people.js?v=70258e8c';
-import{PJ,CUERPO,PIEL,PELO,COLOR as TINTA,BASE,limpia,viste}from'./js/personajes.js?v=70258e8c';
-import{fuegos}from'./js/fuegos.js?v=70258e8c';
-import{buildStadium,makeTrack,LANE,SUN,vueltas}from'./js/stadium.js?v=70258e8c';
-import{REF as MARCA,PASO,LEO,campo,tabla,tiemposFinal,patio,cinematicas,podio,LUGARES,medalla}from'./js/historia.js?v=70258e8c';
-import{Net,MAX,EQ,DIST,LEGS,MUERTO,RONDAS,pasan,FIN,PARTES,DIF,nivelR}from'./js/online.js?v=70258e8c';
+import{alfa,loadModel,loadB64,dress,undress,runPose,strideLen,POSES,mix,setBib}from'./js/people.js?v=771251ab';
+import{PJ,CUERPO,PIEL,PELO,COLOR as TINTA,BASE,limpia,viste}from'./js/personajes.js?v=771251ab';
+import{fuegos}from'./js/fuegos.js?v=771251ab';
+import{buildStadium,makeTrack,LANE,SUN,vueltas}from'./js/stadium.js?v=771251ab';
+import{REF as MARCA,PASO,LEO,campo,tabla,tiemposFinal,patio,cinematicas,podio,LUGARES,medalla}from'./js/historia.js?v=771251ab';
+import{nube}from'./js/nube.js?v=771251ab';
+import{Net,MAX,EQ,DIST,LEGS,MUERTO,RONDAS,pasan,FIN,PARTES,DIF,nivelR}from'./js/online.js?v=771251ab';
 const $=i=>document.getElementById(i),cv=$('c');
 const posta1=d=>d==='3x133'?'3x133.33':d; // nombre del relevo como se lee
 for(const k of DIST){const b=document.createElement('button');b.id='p'+k;b.textContent=LEGS[k]?posta1(k):k;if(LEGS[k]){if(!$('relt')){const s=document.createElement('span');s.id='relt';s.textContent='Relevos';s.hidden=true;$('ev').append(s)}b.className='rel';b.hidden=true;b.setAttribute('aria-label','Relevo '+posta1(k))}else b.setAttribute('aria-label',k+' metros');$('ev').append(b)}
@@ -344,23 +345,37 @@ function chispas(now){
 }
 // ---------- Online ----------
 // Récord de cada prueba: parte de la marca mundial real si existe, y desde ahí lo rompen los jugadores.
-// Se guarda en este navegador y se comparte con todos los que entran a la misma sala.
+// Se guarda en este navegador, en la base común (mundo) y se comparte con todos los que entran a la misma sala.
 const REC={};for(const d of DIST){const w=+EV[d].wr;if(w)REC[d]={t:w,n:'',r:1};const g=lee('cien-metros-marcas',{})[d];if(g&&g.t>0&&!(REC[d]?.t<=g.t))REC[d]={t:+g.t,n:String(g.n??''),y:g.y};
   let b=0;try{b=+localStorage.getItem(EV[d].key)}catch{}if(b>0&&!(REC[d]?.t<=b))REC[d]={t:b,n:'',y:1}}
 const quien=d=>REC[d]?.y?(LEGS[d]?'Tu equipo':'Tú'):REC[d]?.n??'';
 function marca(d,t,n,y){
   if(!(t>0)||REC[d]?.t<=t)return false;
-  REC[d]={t,n,y:y?1:0};guarda('cien-metros-marcas',Object.fromEntries(Object.entries(REC).filter(([,r])=>!r.r)));comparte();recs();return true;
+  REC[d]={t,n,y:y?1:0};guarda('cien-metros-marcas',Object.fromEntries(Object.entries(REC).filter(([,r])=>!r.r)));comparte();recs();pronto();return true;
 }
 // Récord mundial de cada personaje en cada prueba individual: lo ponen y lo rompen los jugadores
 const RP={};{const g=lee('cien-metros-marcas-personaje',{});for(const d of DIST)if(!LEGS[d])for(const i in PJ){const r=g?.[d+':'+i];if(r&&r.t>0)RP[d+':'+i]={t:+r.t,n:String(r.n??''),y:r.y?1:0}}}
 const mejorP=(d,i,t)=>!LEGS[d]&&t>0&&t<1e9&&!(RP[d+':'+i]?.t<=t);
-function marcaP(d,i,t,n,y){if(!PJ[i]||!mejorP(d,i,t))return false;RP[d+':'+i]={t,n,y:y?1:0};guarda('cien-metros-marcas-personaje',RP);comparte();recs();return true}
+function marcaP(d,i,t,n,y){if(!PJ[i]||!mejorP(d,i,t))return false;RP[d+':'+i]={t,n,y:y?1:0};guarda('cien-metros-marcas-personaje',RP);comparte();recs();pronto();return true}
 const compP=()=>PJ.map((_,i)=>[i,RP[E+':'+i]]).filter(([,r])=>r).map(([i,r])=>[i,r.t,r.n||net.nick]);
 const comparte=()=>net?.soy({rp:[E,compP()],pj,p:lookOnline(),j2:dos?{n:nombre(2),pj:pj2,p:lookOnline(2)}:null,rc:Object.fromEntries(Object.entries(REC).filter(([,r])=>!r.r).map(([d,r])=>[d,[r.t,r.n||net.nick]]))});
 function recs(){$('wr').textContent=REC[E]?fmt(REC[E].t):'--';$('wn').textContent=quien(E);$('recs').firstElementChild.style.display=H?'none':'';$('or').textContent=best?fmt(best):'--';$('orl').textContent=LEGS[E]?'EQ':'TÚ';
   const V=H||LEGS[E]?[]:dos&&pj2!==pj?[pj,pj2]:[pj];for(const k of[0,1]){const i=V[k],r=RP[E+':'+i],f=$('rp'+(k+1));f.parentElement.hidden=i==null;if(i==null)continue;f.textContent='RM '+PJ[i][0];$('rt'+(k+1)).textContent=r?fmt(r.t):'--';$('rn'+(k+1)).textContent=r?r.y?'Tú':r.n:''}}
 let net=null,skel='',note='';
+// Récords de todos los jugadores: trae los mejores y sube los de este navegador que los superen
+const yoN=()=>texto('cien-metros-nombre')||'Jugador',subidos=new Set();let yendo=false,cita=0,otra=false;
+const pronto=()=>{if(yendo){otra=true;return}if(!cita)cita=setTimeout(()=>{cita=0;mundo()},800)};
+async function mundo(){
+  if(!nube.hay||yendo||document.activeElement?.matches('.f input'))return;yendo=true;otra=false;
+  try{const x=await nube.lee();if(!x)return;
+    const ok=(d,r)=>r&&typeof r.t==='number'&&r.t>(EV[d].dist??+d)/14&&r.t<1000?{t:r.t,n:(typeof r.n==='string'&&r.n.trim()||'Jugador').slice(0,80)}:null,S=[];
+    const ve=(c,k,d,mio,pon)=>{const r=ok(d,x[c]?.[k]);if(r)pon(r);const m=mio(),q=`${c}/${k}`;if(!m||m.r||!ok(d,m))return;const n=(m.y&&(!m.n||m.n==='Jugador')?yoN():m.n||'Jugador').slice(0,80),s=q+m.t+n;if((!(r?.t<=m.t)||m.y&&r.t===m.t&&r.n==='Jugador'&&n!==r.n)&&!subidos.has(s)){subidos.add(s);S.push([q,m.t,n])}};
+    for(const d of DIST){ve('general',d,d,()=>REC[d],r=>marca(d,r.t,r.n));if(!LEGS[d])for(const i in PJ)ve('personaje',d+'_'+i,d,()=>RP[d+':'+i],r=>marcaP(d,+i,r.t,r.n))}
+    otra=false; // lo que acaba de llegar no hay que volver a subirlo
+    await Promise.all(S.map(async s=>{if(!await nube.sube(...s))setTimeout(()=>subidos.delete(s.join('')),3e5)}));
+  }finally{yendo=false;if(otra)pronto()}
+}
+setInterval(()=>{if(!document.hidden&&!racing())mundo()},3e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!racing())mundo()});
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 let fabrica=[],molde={};
 // Más de 8 corredores solo en relevos: los modelos extra se crean una vez y se guardan
@@ -443,6 +458,8 @@ function equipos(wait){ // relevos: cada jugador elige con quién corre; quien n
 }
 $('dosb').onclick=()=>{$('dosb').blur();if(!people.length)return;dos=!dos;guarda('cien-metros-dos',dos);separa();cual=1;
   if(net){if(!dos){net.pide(null,2);net.pideEq(null,2)}comparte()}if(mode==='solo'){if(OL)OL=nuevoOL();choose(E)}firma='';card()};
+$('n1').oninput=()=>{const n=$('n1').value.trim().slice(0,12);try{localStorage.setItem('cien-metros-nombre',n)}catch{}net?.rename(n||'Jugador');if(dos&&$('intro'))intro()};
+$('n1').onchange=()=>setTimeout(pronto);
 $('n2').value=n2;$('n2').oninput=()=>{n2=$('n2').value.trim().slice(0,12);try{localStorage.setItem('cien-metros-nombre-2',n2)}catch{}const r=juega(2);if(r&&!race&&state==='menu'){r.n=nombre(2);bibs();$('pad2').firstElementChild.textContent=r.n;tags();if($('intro'))intro()}comparte();$('pjb2').textContent=textoPj(2)};
 const textoPj=j=>(dos?'Personaje de '+nombre(j)+': ':'Personaje: ')+PJ[PJde(j)][0];
 let arriba=null;
@@ -468,7 +485,7 @@ $('nbt').onclick=()=>{$('nbt').blur();varios=!varios;niveles??=Array(19).fill(ni
 $('bom').onclick=()=>{$('bom').blur();masBots(-1)};$('boM').onclick=()=>{$('boM').blur();masBots(1)};
 function pistas(wait){ // online, las que ya tomó otro quedan deshabilitadas
   const s=mode==='sala',P=s?net.pistas():{},yo=s?net.members().find(m=>m.me)?.id:null,ve=mode==='solo'||s;$('pi').hidden=!ve;
-  $('dosb').hidden=!ve;$('dosb').disabled=!!wait||enOly();$('dosb').setAttribute('aria-pressed',dos);$('dosb').textContent=dos?'2 jugadores en este compu: sí':'2 jugadores en este compu';$('j2').hidden=$('pjb2').hidden=!ve||!dos;
+  $('n1f').hidden=mode!=='solo';if(document.activeElement!==$('n1'))$('n1').value=texto('cien-metros-nombre');$('dosb').hidden=!ve;$('dosb').disabled=!!wait||enOly();$('dosb').setAttribute('aria-pressed',dos);$('dosb').textContent=dos?'2 jugadores en este compu: sí':'2 jugadores en este compu';$('j2').hidden=$('pjb2').hidden=!ve||!dos;
   const nota=s&&LEGS[E]?' (el equipo usa la del primero que eligió)':'';
   for(const j of dos?[1,2]:[1]){
     const q=s?(j===2?net.quiero2:net.quiero)??null:j===2?pista2:pista,id=yo+(j===2?'~2':'');
@@ -496,7 +513,7 @@ function card(){
   $('his').hidden=mode!=='solo'||!!OL;$('oly').hidden=true;if(mode==='historia')return cartaH();$('net').textContent='';
   $('ev').hidden=mode==='lobby'||mode==='pj';for(const k in LEGS)$('p'+k).hidden=mode!=='sala';$('relt').hidden=mode!=='sala';$('rec').hidden=mode==='lobby'||mode==='pj';
   $('net').textContent=mode==='solo'?'Jugar online con amigos':mode==='lobby'?'Volver':'Salir de la sala';
-  $('eqa').hidden=$('eqb').hidden=$('pi').hidden=$('bo').hidden=$('oly').hidden=$('nb').hidden=$('nbm').hidden=$('nbt').hidden=true;$('card').classList.toggle('ver',mode==='pj');$('nv').hidden=mode!=='solo'||!!OL;$('go').hidden=false;$('net').hidden=mode==='pj';$('pjb').hidden=false;$('dosb').hidden=$('j2').hidden=$('pjb2').hidden=true;$('pjb').textContent=mode==='pj'?'Quitar mis cambios':textoPj(1);$('pjb2').textContent=textoPj(2);
+  $('eqa').hidden=$('eqb').hidden=$('pi').hidden=$('bo').hidden=$('oly').hidden=$('nb').hidden=$('nbm').hidden=$('nbt').hidden=true;$('card').classList.toggle('ver',mode==='pj');$('nv').hidden=mode!=='solo'||!!OL;$('go').hidden=false;$('net').hidden=mode==='pj';$('pjb').hidden=false;$('n1f').hidden=$('dosb').hidden=$('j2').hidden=$('pjb2').hidden=true;$('pjb').textContent=mode==='pj'?'Quitar mis cambios':textoPj(1);$('pjb2').textContent=textoPj(2);
   if(mode==='pj')return elige();
   const host=mode!=='sala'||net.isHost,wait=mode==='sala'&&net.running;
   pistas(wait);equipos(wait);bots(host,wait);for(const k of DIST)$('p'+k).disabled=!host||wait||enOly();if(mode==='solo'){firma='';if(OL)cartaO();return}
@@ -656,7 +673,7 @@ function avanza(){ // después de la final
 }
 function premia(){H.tres=H.res.slice(0,3).map(c=>H.linea.indexOf(c));ruedaH('podio',avanza)}
 function cartaH(){
-  const b=$('body'),go=$('go'),yo=c=>c.yo?'me':'';b.textContent='';$('rec').textContent='';$('rec').hidden=false;for(const k of['ev','pi','bo','nv','nb','nbt','pjb','dosb','j2','pjb2'])$(k).hidden=true;$('card').classList.remove('ver');
+  const b=$('body'),go=$('go'),yo=c=>c.yo?'me':'';b.textContent='';$('rec').textContent='';$('rec').hidden=false;for(const k of['ev','pi','bo','nv','nb','nbt','pjb','dosb','n1f','j2','pjb2'])$(k).hidden=true;$('card').classList.remove('ver');
   go.hidden=false;go.disabled=false;$('net').hidden=false;$('net').textContent='Salir de la historia';
   const p=t=>b.append(el('p','av',t)),lista=(L,f)=>{const o=el('ol');L.forEach((c,i)=>o.append(f(c,i)));b.append(o);return o};
   const fila=(c,n,t,k)=>{const li=el('li',yo(c));li.append(el('b','',n));const s=el('span','',c.n);s.append(el('i','',c.g+'th'));li.append(s);if(k!=null&&k<3){const u=el('u');u.style.background=['#ffcf3a','#d9dee6','#d08a55'][k];u.title='Medalla de '+MEDALLA[k];li.append(u)}li.append(el('em','',t));return li};
@@ -956,5 +973,5 @@ $('again').onclick=()=>{$('again').blur();if(race){guardaSala('');net.leave();ba
 $('mute').onclick=()=>{snd=!snd;$('mute').textContent='Sonido: '+(snd?'sí':'no');$('mute').blur()};
 addEventListener('resize',resize);
 choose(100);
-init().then(()=>{card();if(invita.length===6&&globalThis.claude){history.replaceState(null,'',location.pathname);$('net').click()}else if(guardada()&&globalThis.claude){const c=guardada();$('net').click();net.ready.then(()=>net.p2p&&enter('s-'+c,true))}requestAnimationFrame(frame)}).catch(e=>{console.error(e);$('lt').textContent='No se pudo cargar el 3D. Activa la aceleración gráfica del navegador y recarga.'});
+init().then(()=>{card();mundo();if(invita.length===6&&globalThis.claude){history.replaceState(null,'',location.pathname);$('net').click()}else if(guardada()&&globalThis.claude){const c=guardada();$('net').click();net.ready.then(()=>net.p2p&&enter('s-'+c,true))}requestAnimationFrame(frame)}).catch(e=>{console.error(e);$('lt').textContent='No se pudo cargar el 3D. Activa la aceleración gráfica del navegador y recarga.'});
 </script></body></html>

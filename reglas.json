@@ -1,0 +1,69 @@
+{
+  "rules": {
+    "v1": {
+      "tabla": {
+        ".read": true,
+        "nombres": {
+          "$k": {
+            ".write": "!data.exists() && newData.exists()",
+            ".validate": "$k.matches(/^[a-z0-9_-]+$/) && newData.child('n').isString() && newData.child('n').val().length >= 1 && newData.child('n').val().length <= 14"
+          }
+        },
+        "tiempos": {
+          "$k": {
+            ".write": "newData.exists() && (!data.exists() || newData.child('t').val() < data.child('t').val() || (newData.child('t').val() === data.child('t').val() && data.child('g').val() === false && newData.child('g').val() === true))",
+            ".validate": "$k.matches(/^[a-z0-9]+~[a-z0-9_-]+$/) && newData.child('t').isNumber() && newData.child('t').val() > 3000 && newData.child('t').val() < 600000 && newData.child('g').isBoolean() && newData.child('j').isString() && newData.child('j').val().length < 90000"
+          }
+        },
+        "pistas": {
+          "$k": {
+            ".write": "!data.exists() && newData.exists()",
+            ".validate": "$k.matches(/^[a-z0-9]+$/) && newData.child('j').isString() && newData.child('j').val().length < 8000"
+          }
+        }
+      },
+      "sala": {
+        ".read": true,
+        "$k": {
+          ".write": true,
+          ".validate": "$k.matches(/^[a-z0-9]+$/) && newData.child('e').isString() && newData.child('e').val().length < 6000 && newData.child('t').val() === now"
+        }
+      }
+    },
+    "cienmetros": {
+      "v1": {
+        ".read": true,
+        "general": {
+          "$k": {
+            ".write": "newData.exists() && (!data.exists() || newData.child('t').val() < data.child('t').val() || (newData.child('t').val() === data.child('t').val() && data.child('n').val() === 'Jugador'))",
+            ".validate": "newData.child('t').isNumber() && newData.child('t').val() < 1000 && newData.child('n').isString() && newData.child('n').val().length >= 1 && newData.child('n').val().length <= 80 && ($k === '10' && newData.child('t').val() > 0.71 || $k === '20' && newData.child('t').val() > 1.43 || $k === '30' && newData.child('t').val() > 2.14 || $k === '40' && newData.child('t').val() > 2.86 || $k === '50' && newData.child('t').val() > 3.57 || $k === '60' && newData.child('t').val() > 4.29 || $k === '70' && newData.child('t').val() > 5.00 || $k === '80' && newData.child('t').val() > 5.71 || $k === '90' && newData.child('t').val() > 6.43 || $k === '100' && newData.child('t').val() > 7.14 || $k === '200' && newData.child('t').val() > 14.29 || $k === '300' && newData.child('t').val() > 21.43 || $k === '400' && newData.child('t').val() > 28.57 || $k.matches(/^(4x100|2x200|3x133|5x80)$/) && newData.child('t').val() > 28.57 || $k.matches(/^2x400$/) && newData.child('t').val() > 57.14 || $k.matches(/^3x400$/) && newData.child('t').val() > 85.71 || $k.matches(/^4x400$/) && newData.child('t').val() > 114.29)",
+            "t": {
+              ".validate": true
+            },
+            "n": {
+              ".validate": true
+            },
+            "$x": {
+              ".validate": false
+            }
+          }
+        },
+        "personaje": {
+          "$k": {
+            ".write": "newData.exists() && (!data.exists() || newData.child('t').val() < data.child('t').val() || (newData.child('t').val() === data.child('t').val() && data.child('n').val() === 'Jugador'))",
+            ".validate": "newData.child('t').isNumber() && newData.child('t').val() < 1000 && newData.child('n').isString() && newData.child('n').val().length >= 1 && newData.child('n').val().length <= 80 && ($k.matches(/^10_([0-9]|1[01])$/) && newData.child('t').val() > 0.71 || $k.matches(/^20_([0-9]|1[01])$/) && newData.child('t').val() > 1.43 || $k.matches(/^30_([0-9]|1[01])$/) && newData.child('t').val() > 2.14 || $k.matches(/^40_([0-9]|1[01])$/) && newData.child('t').val() > 2.86 || $k.matches(/^50_([0-9]|1[01])$/) && newData.child('t').val() > 3.57 || $k.matches(/^60_([0-9]|1[01])$/) && newData.child('t').val() > 4.29 || $k.matches(/^70_([0-9]|1[01])$/) && newData.child('t').val() > 5.00 || $k.matches(/^80_([0-9]|1[01])$/) && newData.child('t').val() > 5.71 || $k.matches(/^90_([0-9]|1[01])$/) && newData.child('t').val() > 6.43 || $k.matches(/^100_([0-9]|1[01])$/) && newData.child('t').val() > 7.14 || $k.matches(/^200_([0-9]|1[01])$/) && newData.child('t').val() > 14.29 || $k.matches(/^300_([0-9]|1[01])$/) && newData.child('t').val() > 21.43 || $k.matches(/^400_([0-9]|1[01])$/) && newData.child('t').val() > 28.57)",
+            "t": {
+              ".validate": true
+            },
+            "n": {
+              ".validate": true
+            },
+            "$x": {
+              ".validate": false
+            }
+          }
+        }
+      }
+    }
+  }
+}
