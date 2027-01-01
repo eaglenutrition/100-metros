@@ -43,7 +43,7 @@ li{display:flex;gap:12px;padding:3px 8px}li b{width:18px}li span{flex:1}
 li.me{background:var(--gold);color:#1b1d4d;border-radius:6px;font-weight:600}
 @media(max-height:760px){#body>p+p:not(.cod,.av){display:none}}
 #go{position:sticky;bottom:0;box-shadow:0 0 0 8px var(--blue),0 24px 0 0 var(--blue);width:100%;min-height:54px;background:var(--gold);color:#1b1d4d;font-size:24px}
-#ev{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:16px}#ev button{min-height:44px;font-size:20px;background:#0004}#ev button[aria-pressed=true]{background:#fff;color:#1b1d4d}
+#ev{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin-bottom:16px}#ev button{grid-column:span 2;padding:0;min-height:44px;font-size:20px;background:#0004}#ev button[aria-pressed=true]{background:#fff;color:#1b1d4d}
 #go~*{position:relative}#go:disabled{background:#262b72;color:#cfd2ff;cursor:default}
 #pi,#pib{margin:0 0 14px}.equipo{margin:0 0 14px}.equipo[hidden]{display:none}.equipo div{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:4px}.equipo button{min-height:44px;padding:0;font-size:20px;background:#0004}.equipo button[aria-pressed=true]{background:var(--gold);color:#1b1d4d}#eqb button[aria-pressed=true]{background:#5fe3ff;color:#0b2f35}.equipo button:disabled{opacity:.35;cursor:default}#pi[hidden],#pib[hidden],#dosb[hidden],#j2[hidden],#pjb2[hidden]{display:none}#dosb{width:100%;min-height:44px;margin:0 0 12px;background:#0004;font-size:19px}#dosb[aria-pressed=true]{background:#fff;color:#1b1d4d}#dosb:disabled{opacity:.45;cursor:default}#j2 .f{margin-bottom:10px}#pi div,#pib div{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-top:4px}#pi button,#pib button{min-height:44px;padding:0;font-size:20px;background:#0004}#pi button[aria-pressed=true]{background:var(--gold);color:#1b1d4d}#pib button[aria-pressed=true]{background:#5fe3ff;color:#0b2f35}#pi button:disabled,#pib button:disabled{opacity:.35;text-decoration:line-through;cursor:default}
 #bo{display:flex;align-items:center;gap:8px;margin:0 0 14px}#bo[hidden]{display:none}#bo span{flex:1}#bo output{min-width:24px;text-align:center;font-weight:600;font-size:22px}#bo button{width:48px;min-height:44px;font-size:24px;background:#0004}#bo button:disabled{opacity:.35;cursor:default}
@@ -52,7 +52,7 @@ li.me{background:var(--gold);color:#1b1d4d;border-radius:6px;font-weight:600}
 @media(max-width:760px){#card.ver{top:auto;bottom:14px;max-height:54%}}
 .op{margin:0 0 12px}.op div{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.op button{width:40px;height:40px;border:2px solid #fff5}.op button[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:1px}
 #pjb,#pjb2,#net{width:100%;min-height:44px;margin-top:12px;background:#0004;font-size:20px}
-#ev[hidden],#ev button[hidden]{display:none}#ev .rel{grid-column:span 3}li{align-items:center}li.eq{font-weight:600;color:var(--gold);padding-top:8px}li.nota{opacity:.85}li.tr{padding-top:3px;padding-bottom:3px;padding-left:38px}li.tr span{opacity:.9}li.tr.yo{color:var(--gold);font-weight:600}li.tr.yo span{opacity:1}.mv{width:40px;height:40px;font-size:16px;background:#0004}.mv:disabled{opacity:.3}li.me .mv{color:#1b1d4d;background:#0002}#ev button:disabled{cursor:default}#ev button:disabled[aria-pressed=false]{opacity:.45}
+#ev[hidden],#ev button[hidden]{display:none}#ev .rel{grid-column:span 6}#p70,#p80,#p90,#p100{grid-column:span 3!important}#p200,#p300,#p400{grid-column:span 4!important}li{align-items:center}li.eq{font-weight:600;color:var(--gold);padding-top:8px}li.nota{opacity:.85}li.tr{padding-top:3px;padding-bottom:3px;padding-left:38px}li.tr span{opacity:.9}li.tr.yo{color:var(--gold);font-weight:600}li.tr.yo span{opacity:1}.mv{width:40px;height:40px;font-size:16px;background:#0004}.mv:disabled{opacity:.3}li.me .mv{color:#1b1d4d;background:#0002}#ev button:disabled{cursor:default}#ev button:disabled[aria-pressed=false]{opacity:.45}
 .f{display:block;margin-bottom:14px}.f input{display:block;width:100%;height:44px;margin-top:4px;border:0;border-radius:9px;padding:0 12px;background:#fff;color:#1b1d4d;font:600 20px "Barlow Condensed","Arial Narrow",sans-serif;user-select:text;-webkit-user-select:text}.f input:focus-visible{outline:3px solid var(--gold)}
 .s{display:flex;align-items:center;gap:10px;margin-bottom:8px;padding:4px 4px 4px 12px;background:#0003;border-radius:9px}.s span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.s input{flex:1;height:44px;border:0;background:none;color:#fff;font:600 20px "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;user-select:text;-webkit-user-select:text}.s input::placeholder{color:#cfd2ff;text-transform:none}
 .cod strong{font-size:28px;letter-spacing:.08em;color:var(--gold);user-select:text;-webkit-user-select:text}
@@ -79,7 +79,7 @@ li i{font-style:normal;font-size:15px;opacity:.75;margin-left:6px}li u{text-deco
 #cine button{position:absolute;right:14px;top:calc(8.5vh + 12px);min-height:44px;padding:0 16px;pointer-events:auto}
 body.cine #cam,body.cine #mute,body.cine #izq,body.cine #hud{visibility:hidden!important}
 </style><script>
-(()=>{const V='ddaa8861',quieto=()=>{const c=document.getElementById('card'),n=document.getElementById('net');return !c||document.getElementById('load')||!c.hidden&&/^Jugar online/.test(n.textContent)};
+(()=>{const V='c9042c86',quieto=()=>{const c=document.getElementById('card'),n=document.getElementById('net');return !c||document.getElementById('load')||!c.hidden&&/^Jugar online/.test(n.textContent)};
 const mira=async()=>{try{const t=await(await fetch(location.pathname+'?n='+Date.now(),{cache:'no-store'})).text(),n=t.match(/js\?v=([a-z0-9]{8})/)?.[1];
 if(!n||n===V||sessionStorage.getItem('cien-version')===n||!quieto())return;sessionStorage.setItem('cien-version',n);const u=new URL(location.href);u.searchParams.set('v',n);location.replace(u)}catch{}};
 mira();setInterval(mira,60000);document.addEventListener('visibilitychange',()=>document.hidden||mira())})();
@@ -93,15 +93,15 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',()=>
 <section id="card"><button id="his">Modo historia</button><button id="oly" hidden>Olympics</button><div id="ev" role="group" aria-label="Distancia en metros"></div><h1 id="ttl">100 metros</h1><div id="eqa" class="equipo" role="group" aria-label="Equipo" hidden><span></span><div></div></div><div id="eqb" class="equipo" role="group" aria-label="Equipo del jugador 2" hidden><span></span><div></div></div><div id="body"><p>Alterna las flechas izquierda y derecha. Cuanto más rápido las toques, más rápido corres.</p><p>Repetir la misma flecha o tocar las dos a la vez no suma velocidad.</p></div><button id="dosb" aria-pressed="false">2 jugadores en este compu</button><div id="pi" role="group" aria-label="Pista"><span id="pit">Tu pista</span><div></div></div><div id="j2" hidden><label class="f">Nombre del jugador 2<input id="n2" maxlength="12" autocomplete="off" placeholder="Jugador 2"></label><div id="pib" role="group" aria-label="Pista del jugador 2"><span id="pit2"></span><div></div></div></div><div id="bo" role="group" aria-label="Bots en la carrera" hidden><span>Bots en la carrera</span><button id="bom" aria-label="Quitar un bot">−</button><output id="bon">0</output><button id="boM" aria-label="Agregar un bot">+</button></div><label id="nv">Nivel de los bots <output id="nvo"></output><input id="nvi" type="range" min="0" max="100" step="1"></label><div id="nbm" role="group" aria-label="Cambiar todos los bots a la vez" hidden><span>Todos</span></div><div id="nb" role="group" aria-label="Nivel de cada bot" hidden></div><button id="nbt"></button><button id="go">Correr (Espacio)</button><p id="rec"></p><button id="pjb"></button><button id="pjb2" hidden></button><button id="net">Jugar online con amigos</button></section><div id="cine" hidden><i></i><p role="status"></p><button>Saltar</button></div><div id="tags" aria-hidden="true"></div>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 <script type="module">
-import'./js/p2p.js?v=ddaa8861';
+import'./js/p2p.js?v=c9042c86';
 import * as THREE from 'three';
 import{EXRLoader}from'./lib/loaders/EXRLoader.js';
-import{alfa,loadModel,loadB64,dress,undress,runPose,strideLen,POSES,mix,setBib}from'./js/people.js?v=ddaa8861';
-import{PJ,CUERPO,PIEL,PELO,COLOR as TINTA,BASE,limpia,viste}from'./js/personajes.js?v=ddaa8861';
-import{fuegos}from'./js/fuegos.js?v=ddaa8861';
-import{buildStadium,makeTrack,LANE,SUN}from'./js/stadium.js?v=ddaa8861';
-import{REF as MARCA,PASO,LEO,campo,tabla,tiemposFinal,patio,cinematicas,podio,LUGARES,medalla}from'./js/historia.js?v=ddaa8861';
-import{Net,MAX,EQ,DIST,LEGS,MUERTO,RONDAS,pasan,FIN,PARTES,DIF,nivelR}from'./js/online.js?v=ddaa8861';
+import{alfa,loadModel,loadB64,dress,undress,runPose,strideLen,POSES,mix,setBib}from'./js/people.js?v=c9042c86';
+import{PJ,CUERPO,PIEL,PELO,COLOR as TINTA,BASE,limpia,viste}from'./js/personajes.js?v=c9042c86';
+import{fuegos}from'./js/fuegos.js?v=c9042c86';
+import{buildStadium,makeTrack,LANE,SUN}from'./js/stadium.js?v=c9042c86';
+import{REF as MARCA,PASO,LEO,campo,tabla,tiemposFinal,patio,cinematicas,podio,LUGARES,medalla}from'./js/historia.js?v=c9042c86';
+import{Net,MAX,EQ,DIST,LEGS,MUERTO,RONDAS,pasan,FIN,PARTES,DIF,nivelR}from'./js/online.js?v=c9042c86';
 const $=i=>document.getElementById(i),cv=$('c');
 const posta1=d=>d==='3x133'?'3x133.33':d; // nombre del relevo como se lee
 for(const k of DIST){const b=document.createElement('button');b.id='p'+k;b.textContent=LEGS[k]?'Relevo '+posta1(k):k;if(LEGS[k]){b.className='rel';b.hidden=true}else b.setAttribute('aria-label',k+' metros');$('ev').append(b)}
@@ -111,6 +111,8 @@ const EV={                                  // best: tiempo con toques parejos a
   200:{best:18.9,rival:[19.46,19.62,19.70,19.99,20.02,20.07,20.26],jit:.16,wr:'19.19',or:'19.30',a:15.6,key:'cien-metros-record-200-v2'}};
 // de 10 a 90 m: misma recta y mismos corredores que los 100, con la largada más cerca de la meta
 for(let d=10;d<100;d+=10)EV[d]={...EV[100],wr:'',or:'',key:'cien-metros-record-'+d};
+// 300 y 400 m: mismos rivales que los 200, llevados al ritmo de cada prueba; óvalo de 400 m, con la largada en la curva
+for(const[d,best,wr,or]of[[300,30.5,'30.69',''],[400,43,'43.03','43.03']])EV[d]={best,rival:EV[200].rival.map(t=>+(t*best/18.9).toFixed(2)),jit:.16*best/18.9,wr,or,a:15.6,b:100,key:'cien-metros-record-'+d};
 // relevos (solo online): una vuelta a la pista, con el mismo ritmo de los 100 o los 200
 for(const[d,n]of[['4x100',100],['2x200',200]])EV[d]={...EV[n],leg:n,dist:400,a:15.6,b:100,wr:n===100?'36.84':'',or:n===100?'36.84':'',key:'cien-metros-record-'+d};
 // inventados por nosotros: tres tramos de 133.33 m (ritmo entre el de 100 y el de 200) y cinco de 80 m
@@ -270,7 +272,7 @@ function puesto(me){
 }
 let posV='';
 function marcador(){
-  const p=(E===200||LEGS[E])&&(state==='run'||state==='end'||state==='foto')?puesto(mios[0]):null,o=p&&mios[1]&&mios[1].team===mios[0].team&&race?.teams?null:p&&puesto(mios[1]),s=p?p.join()+(o?';'+o:''):'',h=$('pos');if(s===posV)return;
+  const p=(E>=200||LEGS[E])&&(state==='run'||state==='end'||state==='foto')?puesto(mios[0]):null,o=p&&mios[1]&&mios[1].team===mios[0].team&&race?.teams?null:p&&puesto(mios[1]),s=p?p.join()+(o?';'+o:''):'',h=$('pos');if(s===posV)return;
   const sube=p&&posV&&p[0]<+posV.split(',')[0];posV=s;h.hidden=!p;if(!p)return;
   if(o){h.textContent='';[p,o].forEach((q,i)=>{const d=el('div');d.append(el('small','',mios[i].n+' '),q[0]+'.º');h.append(d)});h.lastChild.append(el('small','','de '+p[1]+(race?.teams?' equipos':'')));return}
   h.textContent=p[0]+'.º';h.append(el('small','','de '+p[1]+(race?.teams?' equipos':'')));h.classList.remove('sube');if(sube){void h.offsetWidth;h.classList.add('sube')}
@@ -910,7 +912,7 @@ function frame(now){
 advance(now);draw(now);
   if(now-hudT>40){hudT=now;
     $('time').textContent=race?.res?.[0]?.t?fmt(race.res[0].t):listos()&&!race?.teams?fmt(primero().done):(state==='run'?simT:0).toFixed(1);
-    marcador();const pos=q=>E===200?'':` · ${R.filter(r=>(r.me&&r.done?1e6-r.done:r.x)>(q.done?1e6-q.done:q.x)).length+1}.º`;
+    marcador();const pos=q=>E>=200?'':` · ${R.filter(r=>(r.me&&r.done?1e6-r.done:r.x)>(q.done?1e6-q.done:q.x)).length+1}.º`;
     $('sub').textContent=race?.teams?(state==='run'?race.teams.map((t,k)=>{const r=lleva(t);return`Equipo ${k+1}: ${r.n}, ${Math.min(D,Math.max(0,r.x))|0} m`+(mia(t)?tramos(t.map(listo)).map((q,j)=>q?`\n${t[j].n}: ${q}`:'').join(''):'')}).join('\n'):''):me.spec?(state==='run'?'Mirando la carrera':''):state==='run'?mios.map(q=>(mios.length>1?q.n+': ':'')+(q.done?fmt(q.done):`${Math.min(D,q.x)|0} m · ${(q.v*3.6).toFixed(0)} km/h${pos(q)}`)).join('\n'):'';
     for(const j of[1,2])$(j===2?'meter2':'meter').firstElementChild.style.width=(state==='run'?Math.min(1,rate(juega(j))/BAR)*100:0)+'%';
     $('hud').style.visibility=$('card').hidden&&!cine?'visible':'hidden';

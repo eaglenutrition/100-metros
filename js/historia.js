@@ -1,8 +1,8 @@
 // Modo historia: la competencia escolar (64 corredores, 8 series), el patio del colegio y las cinemáticas
 import*as THREE from'three';
 import{mergeGeometries}from'../lib/utils/BufferGeometryUtils.js';
-import{canvas,noiseTex,macro,cieloDia,arboles}from'./stadium.js?v=ddaa8861';
-import{runPose,strideLen,POSES,mix}from'./people.js?v=ddaa8861';
+import{canvas,noiseTex,macro,cieloDia,arboles}from'./stadium.js?v=c9042c86';
+import{runPose,strideLen,POSES,mix}from'./people.js?v=c9042c86';
 // Marca de Leo en 60 m con 14 toques parejos por segundo. Es una referencia, no un tope.
 export const REF={5:8.9,6:8.2};
 export const ALTO={5:.89,6:.99};              // tamaño del protagonista en cada curso
