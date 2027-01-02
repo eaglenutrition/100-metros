@@ -79,7 +79,7 @@ li i{font-style:normal;font-size:15px;opacity:.75;margin-left:6px}li u{text-deco
 #cine button{position:absolute;right:14px;top:calc(8.5vh + 12px);min-height:44px;padding:0 16px;pointer-events:auto}
 body.cine #cam,body.cine #mute,body.cine #izq,body.cine #hud{visibility:hidden!important}
 </style><script>
-(()=>{const V='bc0fcb38',quieto=()=>{const c=document.getElementById('card'),n=document.getElementById('net');return !c||document.getElementById('load')||!c.hidden&&/^Jugar online/.test(n.textContent)};
+(()=>{const V='c0dd024a',quieto=()=>{const c=document.getElementById('card'),n=document.getElementById('net');return !c||document.getElementById('load')||!c.hidden&&/^Jugar online/.test(n.textContent)};
 const mira=async()=>{try{const t=await(await fetch(location.pathname+'?n='+Date.now(),{cache:'no-store'})).text(),n=t.match(/js\?v=([a-z0-9]{8})/)?.[1];
 if(!n||n===V||sessionStorage.getItem('cien-version')===n||!quieto())return;sessionStorage.setItem('cien-version',n);const u=new URL(location.href);u.searchParams.set('v',n);location.replace(u)}catch{}};
 mira();setInterval(mira,60000);document.addEventListener('visibilitychange',()=>document.hidden||mira())})();
@@ -90,19 +90,19 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',()=>
 <div id="pad" class="pad"><b></b><div class="k" id="kL"><svg viewBox="0 0 24 24"><path d="M3 12 13 3v6h8v6h-8v6z"/></svg></div><div class="meter" id="meter"><i></i></div><div class="k" id="kR"><svg viewBox="0 0 24 24"><path d="M21 12 11 3v6H3v6h8v6z"/></svg></div></div></div>
 <div id="izq"><button id="again" hidden></button><button id="menu" hidden>Menú<b> (Esc)</b></button></div><button id="cam">Cámara: TV</button><button id="mute">Sonido: sí</button>
 <div id="fiesta" role="status" hidden></div><div id="fps"></div>
-<section id="card"><button id="his">Modo historia</button><button id="oly" hidden>Olympics</button><div id="ev" role="group" aria-label="Distancia en metros"></div><h1 id="ttl">100 metros</h1><div id="eqa" class="equipo" role="group" aria-label="Equipo" hidden><span></span><div></div></div><div id="eqb" class="equipo" role="group" aria-label="Equipo del jugador 2" hidden><span></span><div></div></div><div id="body"><p>Toca las flechas izquierda y derecha. Cuanto más rápido las toques, más rápido corres.</p><p>Da lo mismo el orden: alternadas, repetidas o las dos a la vez. Dejarlas apretadas no suma.</p></div><button id="dosb" aria-pressed="false">2 jugadores en este compu</button><div id="pi" role="group" aria-label="Pista"><span id="pit">Tu pista</span><div></div></div><label class="f" id="n1f">Tu nombre, sale en los récords<input id="n1" maxlength="12" autocomplete="off" placeholder="Jugador"></label><div id="j2" hidden><label class="f">Nombre del jugador 2<input id="n2" maxlength="12" autocomplete="off" placeholder="Jugador 2"></label><div id="pib" role="group" aria-label="Pista del jugador 2"><span id="pit2"></span><div></div></div></div><div id="bo" role="group" aria-label="Bots en la carrera" hidden><span>Bots en la carrera</span><button id="bom" aria-label="Quitar un bot">−</button><output id="bon">0</output><button id="boM" aria-label="Agregar un bot">+</button></div><label id="nv">Nivel de los bots <output id="nvo"></output><input id="nvi" type="range" min="0" max="100" step="1"></label><div id="nbm" role="group" aria-label="Cambiar todos los bots a la vez" hidden><span>Todos</span></div><div id="nb" role="group" aria-label="Nivel de cada bot" hidden></div><button id="nbt"></button><button id="go">Correr (Espacio)</button><p id="rec"></p><button id="pjb"></button><button id="pjb2" hidden></button><button id="net">Jugar online con amigos</button></section><div id="cine" hidden><i></i><p role="status"></p><button>Saltar</button></div><div id="tags" aria-hidden="true"></div>
+<section id="card"><button id="his">Modo historia</button><button id="oly" hidden>Olympics</button><div id="ev" role="group" aria-label="Distancia en metros"></div><h1 id="ttl">100 metros</h1><div id="eqa" class="equipo" role="group" aria-label="Equipo" hidden><span></span><div></div></div><div id="eqb" class="equipo" role="group" aria-label="Equipo del jugador 2" hidden><span></span><div></div></div><div id="body"><p>Toca las flechas izquierda y derecha. Cuanto más rápido las toques, más rápido corres.</p><p>Da lo mismo el orden: alternadas, repetidas o las dos a la vez. Dejarlas apretadas no suma.</p></div><button id="dosb" aria-pressed="false">2 jugadores en este compu</button><div id="pi" role="group" aria-label="Pista"><span id="pit">Tu pista</span><div></div></div><label class="f" id="n1f">Tu nombre, sale en los récords<input id="n1" maxlength="12" autocomplete="off" placeholder="Jugador"></label><div id="j2" hidden><label class="f">Nombre del jugador 2<input id="n2" maxlength="12" autocomplete="off" placeholder="Jugador 2"></label><div id="pib" role="group" aria-label="Pista del jugador 2"><span id="pit2"></span><div></div></div></div><div id="bo" role="group" aria-label="Bots en la carrera" hidden><span>Bots en la carrera</span><button id="bom" aria-label="Quitar un bot">−</button><output id="bon">0</output><button id="boM" aria-label="Agregar un bot">+</button></div><label id="nv">Nivel de los bots <output id="nvo"></output><input id="nvi" type="range" min="0" max="120" step="1"></label><div id="nbm" role="group" aria-label="Cambiar todos los bots a la vez" hidden><span>Todos</span></div><div id="nb" role="group" aria-label="Nivel de cada bot" hidden></div><button id="nbt"></button><button id="go">Correr (Espacio)</button><p id="rec"></p><button id="pjb"></button><button id="pjb2" hidden></button><button id="net">Jugar online con amigos</button></section><div id="cine" hidden><i></i><p role="status"></p><button>Saltar</button></div><div id="tags" aria-hidden="true"></div>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 <script type="module">
-import'./js/p2p.js?v=bc0fcb38';
+import'./js/p2p.js?v=c0dd024a';
 import * as THREE from 'three';
 import{EXRLoader}from'./lib/loaders/EXRLoader.js';
-import{alfa,loadModel,loadB64,dress,undress,runPose,strideLen,POSES,mix,setBib}from'./js/people.js?v=bc0fcb38';
-import{PJ,CUERPO,PIEL,PELO,COLOR as TINTA,BASE,limpia,viste}from'./js/personajes.js?v=bc0fcb38';
-import{fuegos}from'./js/fuegos.js?v=bc0fcb38';
-import{buildStadium,makeTrack,LANE,SUN,vueltas}from'./js/stadium.js?v=bc0fcb38';
-import{REF as MARCA,PASO,LEO,campo,tabla,tiemposFinal,patio,cinematicas,podio,LUGARES,medalla}from'./js/historia.js?v=bc0fcb38';
-import{nube}from'./js/nube.js?v=bc0fcb38';
-import{Net,MAX,EQ,DIST,LEGS,MUERTO,RONDAS,pasan,FIN,PARTES,DIF,nivelR}from'./js/online.js?v=bc0fcb38';
+import{alfa,loadModel,loadB64,dress,undress,runPose,strideLen,POSES,mix,setBib}from'./js/people.js?v=c0dd024a';
+import{PJ,CUERPO,PIEL,PELO,COLOR as TINTA,BASE,limpia,viste}from'./js/personajes.js?v=c0dd024a';
+import{fuegos}from'./js/fuegos.js?v=c0dd024a';
+import{buildStadium,makeTrack,LANE,SUN,vueltas}from'./js/stadium.js?v=c0dd024a';
+import{REF as MARCA,PASO,LEO,campo,tabla,tiemposFinal,patio,cinematicas,podio,LUGARES,medalla}from'./js/historia.js?v=c0dd024a';
+import{nube}from'./js/nube.js?v=c0dd024a';
+import{Net,MAX,EQ,DIST,LEGS,MUERTO,RONDAS,pasan,FIN,PARTES,DIF,nivelR,NIVEL}from'./js/online.js?v=c0dd024a';
 const $=i=>document.getElementById(i),cv=$('c');
 const posta1=d=>d==='3x133'?'3x133.33':d; // nombre del relevo como se lee
 for(const k of DIST){const b=document.createElement('button');b.id='p'+k;b.textContent=LEGS[k]?posta1(k):k;if(LEGS[k]){if(!$('relt')){const s=document.createElement('span');s.id='relt';s.textContent='Relevos';s.hidden=true;$('ev').append(s)}b.className='rel';b.hidden=true;b.setAttribute('aria-label','Relevo '+posta1(k))}else b.setAttribute('aria-label',k+' metros');$('ev').append(b)}
@@ -161,10 +161,10 @@ const nombre=j=>j===2?n2||'Jugador 2':texto('cien-metros-nombre')||'Jugador 1',j
 const PJde=j=>j===2?pj2:pj,LKde=j=>j===2?looks2:looks,miLook=(j=1)=>LKde(j)[PJde(j)]??BASE[PJde(j)],lookOnline=(j=1)=>LKde(j)[PJde(j)]||PJde(j)?miLook(j):null; // sin personalizar, online cada carril conserva sus colores
 let pista=lee('cien-metros-pista',3);if(!Number.isInteger(pista)||pista<0||pista>7)pista=3;
 let pista2=lee('cien-metros-pista-2',4);if(!Number.isInteger(pista2)||pista2<0||pista2>7)pista2=4;const separa=()=>{if(pista2===pista)pista2=pista===4?3:4};separa();
-let nivel=Math.min(100,Math.max(0,Number.isFinite(lee('cien-metros-nivel',90))?lee('cien-metros-nivel',90):90));
+let nivel=Math.min(NIVEL,Math.max(0,Number.isFinite(lee('cien-metros-nivel',90))?lee('cien-metros-nivel',90):90));
 // un nivel para todos, o uno para cada bot
 let varios=lee('cien-metros-varios',false)===true,niveles=lee('cien-metros-niveles',null);
-niveles=Array.isArray(niveles)&&niveles.length>=7&&niveles.every(v=>Number.isFinite(v)&&v>=0&&v<=100)?[...niveles,...Array(19).fill(nivel)].slice(0,19):null;if(!niveles)varios=false;
+niveles=Array.isArray(niveles)&&niveles.length>=7&&niveles.every(v=>Number.isFinite(v)&&v>=0&&v<=NIVEL)?[...niveles,...Array(19).fill(nivel)].slice(0,19):null;if(!niveles)varios=false;
 const nivelDe=i=>OL?nivelR(OL.r,OL.g):varios?niveles[i]:nivel;
 // 90 = los bots de siempre; 100 ronda 9.50 y 0 ronda 15 en los 100 m
 const ritmo=(n=nivel)=>n>=90?1-(n-90)*.003:1+(90-n)*.0061;
@@ -474,13 +474,13 @@ const mandaBots=n=>{if(mode==='sala')net.ponBots(n??net.host?.b??0,nivel,varios?
 let filasV='';
 function filas(N,quieto){ // un control por bot; solo se rehacen si cambian los bots, para no soltar el que se está arrastrando
   const k=N.join();if(k!==filasV){filasV=k;$('nb').textContent='';
-    N.forEach((n,i)=>{const l=el('label'),r=el('input'),o=el('output');r.type='range';r.min=0;r.max=100;r.step=1;r.setAttribute('aria-label','Nivel de '+n);
+    N.forEach((n,i)=>{const l=el('label'),r=el('input'),o=el('output');r.type='range';r.min=0;r.max=NIVEL;r.step=1;r.setAttribute('aria-label','Nivel de '+n);
       r.oninput=()=>{niveles[i]=+r.value;o.textContent=r.value;guarda('cien-metros-niveles',niveles);mandaBots()};r.onchange=()=>r.blur();l.append(el('span','',n),r,o);$('nb').append(l)})}
   [...$('nb').children].forEach((l,i)=>{const[,r,o]=l.children;if(+r.value!==niveles[i])r.value=niveles[i];o.textContent=niveles[i];r.disabled=quieto});
-  for(const y of $('nbm').querySelectorAll('button')){const d=+y.value;y.disabled=quieto||N.every((_,i)=>niveles[i]===(d>0?100:0))}
+  for(const y of $('nbm').querySelectorAll('button')){const d=+y.value;y.disabled=quieto||N.every((_,i)=>niveles[i]===(d>0?NIVEL:0))}
 }
 for(const d of[-20,-10,10,20]){const y=el('button','',(d>0?'+':'−')+Math.abs(d));y.value=d;y.setAttribute('aria-label',(d>0?'Subir ':'Bajar ')+Math.abs(d)+' a todos los bots');$('nbm').append(y);
-  y.onclick=()=>{y.blur();niveles=niveles.map(v=>Math.min(100,Math.max(0,v+d)));guarda('cien-metros-niveles',niveles);mandaBots();card()}}
+  y.onclick=()=>{y.blur();niveles=niveles.map(v=>Math.min(NIVEL,Math.max(0,v+d)));guarda('cien-metros-niveles',niveles);mandaBots();card()}}
 $('nbt').onclick=()=>{$('nbt').blur();varios=!varios;niveles??=Array(19).fill(nivel);guarda('cien-metros-varios',varios);guarda('cien-metros-niveles',niveles);firma='';mandaBots();card()};
 $('bom').onclick=()=>{$('bom').blur();masBots(-1)};$('boM').onclick=()=>{$('boM').blur();masBots(1)};
 function pistas(wait){ // online, las que ya tomó otro quedan deshabilitadas

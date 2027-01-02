@@ -1,7 +1,7 @@
 // Salas online sobre la capacidad "room" de la página: todo viaja como presencia (estado absoluto), nada se guarda.
 // Todos comparten el reloj del anfitrión, y solo él publica el resultado oficial (res), para que todas las pantallas muestren lo mismo.
 // Vestíbulo: cada jugador anuncia su sala. Sala: {n:nombre, h:anfitrión, d:prueba, go:{id,d,l:[peers],c:[pistas],m}, c:pista que pido, j2:{n,pj,p} segundo jugador del mismo compu (viaja como el corredor "<peer>~2", con c2 y r2), car:{peer:pista concedida}, r:{i,x,v,t,f}, q:mi hora, e:{peer:[q,hora anfitrión]}, res:{id,at,o:[[peer,tiempo,vel]],w:[quién batió el récord, 1 si había una marca antes]}}
-import{limpia,PJ}from'./personajes.js?v=bc0fcb38';
+import{limpia,PJ}from'./personajes.js?v=c0dd024a';
 export const MAX=8,DIST=[10,20,30,40,50,60,70,80,90,100,200,300,400,'4x100','2x200','3x133','5x80','2x400','3x400','4x400'];
 export const LEGS={'4x100':4,'2x200':2,'3x133':3,'5x80':5,'2x400':2,'3x400':3,'4x400':4}; // corredores por equipo; 3x133 son tramos de 133.33 m
 export const EQ=4;                                          // equipos por relevo, como máximo
@@ -18,6 +18,7 @@ const ent=v=>Number.isInteger(v)&&v>=0&&v<8?v:null;
 const reparto=o=>{const r={},u=new Set();if(o&&typeof o==='object')for(const k of Object.keys(o).slice(0,20)){const v=ent(o[k]);if(v!=null&&!u.has(v)){u.add(v);r[k]=v}}return r};
 export const MUERTO=.5; // segundos quietos en cada entrega del bastón
 // Olympics: hasta seis rondas (se elige desde cuál partir), cada una con su nivel de bots; pasa la mitad de los corredores (o equipos)
+export const NIVEL=120; // nivel más alto de los bots
 export const RONDAS=[['1/32 de final',50,'los 1/32 de final'],['1/16 de final',60,'los 1/16 de final'],['1/8vos de final',70,'los 1/8vos de final'],['1/4vos de final',80,'los 1/4vos de final'],['Semifinal',90,'la semifinal'],['Final',100,'la final']],pasan=n=>Math.max(1,n>>1),FIN=RONDAS.length-1,PARTES=3,DIF=[['Fácil',20],['Intermedio',10],['Difícil',0]],nivelR=(r,g)=>RONDAS[r][1]-(DIF[g]??DIF[2])[1]; // FIN: la final; se puede partir desde cualquiera de las primeras PARTES. DIF: cuántos niveles se le bajan a los bots en cada ronda; RONDAS trae los de Difícil
 const ronda=v=>Number.isInteger(v)&&v>=0&&v<=FIN?v:null;
 const oly=o=>o&&typeof o==='object'&&ronda(o.r)!=null?{r:o.r,p:Math.min(o.r,PARTES-1,ronda(o.p)??0),g:DIF[o.g]&&typeof o.g==='number'?o.g:2,q:Array.isArray(o.q)?o.q.filter(x=>typeof x==='string').slice(0,TOPE):null,f:o.f===1?1:0}:null;
@@ -54,7 +55,7 @@ export class Net{
   get lista(){return !this.p2p||!this.game||!this.isHost||this.game.lista}
   get code(){return this.p2p&&this.game?this.game.name.slice(2).toUpperCase():''}
   leave(){const g=this.game;this.game=null;g?.leave().catch(()=>{});this.announce();this.on()}
-  members(){return(this.game?.peers()??[]).filter(p=>p.kind==='viewer').flatMap(p=>{const m=({id:p.peer,me:p.sameTab,h:p.presence.h===1,n:name(p.presence.n),d:dist(p.presence.d),go:p.presence.go,ord:p.presence.ord,res:p.presence.res,look:limpia(p.presence.p),pj:PJ[p.presence.pj]?p.presence.pj:0,rc:p.presence.rc,rp:p.presence.rp,c:ent(p.presence.c),eq:equipo(p.presence.eq),tu:Array.isArray(p.presence.tu)?p.presence.tu.filter(x=>typeof x==='string').slice(0,TOPE*2):null,b:num(p.presence.b,0,TOPE-1)??0,bl:num(p.presence.bl,0,100)??90,bn:Array.isArray(p.presence.bn)?p.presence.bn.slice(0,TOPE-1).map(v=>num(v,0,100)):null,ol:oly(p.presence.ol),car:p.presence.car,q:num(p.presence.q,0,1e14),e:p.presence.e,r:race(p.presence.r)}),b=p.presence.j2;
+  members(){return(this.game?.peers()??[]).filter(p=>p.kind==='viewer').flatMap(p=>{const m=({id:p.peer,me:p.sameTab,h:p.presence.h===1,n:name(p.presence.n),d:dist(p.presence.d),go:p.presence.go,ord:p.presence.ord,res:p.presence.res,look:limpia(p.presence.p),pj:PJ[p.presence.pj]?p.presence.pj:0,rc:p.presence.rc,rp:p.presence.rp,c:ent(p.presence.c),eq:equipo(p.presence.eq),tu:Array.isArray(p.presence.tu)?p.presence.tu.filter(x=>typeof x==='string').slice(0,TOPE*2):null,b:num(p.presence.b,0,TOPE-1)??0,bl:num(p.presence.bl,0,NIVEL)??90,bn:Array.isArray(p.presence.bn)?p.presence.bn.slice(0,TOPE-1).map(v=>num(v,0,NIVEL)):null,ol:oly(p.presence.ol),car:p.presence.car,q:num(p.presence.q,0,1e14),e:p.presence.e,r:race(p.presence.r)}),b=p.presence.j2;
     // dos personas en el mismo compu: la segunda es un corredor más, sin poderes de anfitrión
     return b&&typeof b==='object'?[m,{id:m.id+'~2',me:m.me,j:2,h:false,n:name(b.n),d:m.d,look:limpia(b.p),pj:PJ[b.pj]?b.pj:0,c:ent(p.presence.c2),eq:equipo(p.presence.eq2),b:0,ol:null,q:null,r:race(p.presence.r2)}]:[m]})}
   // orden de la sala, igual en todas las pantallas: el que fijó el anfitrión y al final los recién llegados
