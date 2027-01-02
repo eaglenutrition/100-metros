@@ -79,7 +79,7 @@ li i{font-style:normal;font-size:15px;opacity:.75;margin-left:6px}li u{text-deco
 #cine button{position:absolute;right:14px;top:calc(8.5vh + 12px);min-height:44px;padding:0 16px;pointer-events:auto}
 body.cine #cam,body.cine #mute,body.cine #izq,body.cine #hud{visibility:hidden!important}
 </style><script>
-(()=>{const V='c0dd024a',quieto=()=>{const c=document.getElementById('card'),n=document.getElementById('net');return !c||document.getElementById('load')||!c.hidden&&/^Jugar online/.test(n.textContent)};
+(()=>{const V='58303151',quieto=()=>{const c=document.getElementById('card'),n=document.getElementById('net');return !c||document.getElementById('load')||!c.hidden&&/^Jugar online/.test(n.textContent)};
 const mira=async()=>{try{const t=await(await fetch(location.pathname+'?n='+Date.now(),{cache:'no-store'})).text(),n=t.match(/js\?v=([a-z0-9]{8})/)?.[1];
 if(!n||n===V||sessionStorage.getItem('cien-version')===n||!quieto())return;sessionStorage.setItem('cien-version',n);const u=new URL(location.href);u.searchParams.set('v',n);location.replace(u)}catch{}};
 mira();setInterval(mira,60000);document.addEventListener('visibilitychange',()=>document.hidden||mira())})();
@@ -90,30 +90,30 @@ mira();setInterval(mira,60000);document.addEventListener('visibilitychange',()=>
 <div id="pad" class="pad"><b></b><div class="k" id="kL"><svg viewBox="0 0 24 24"><path d="M3 12 13 3v6h8v6h-8v6z"/></svg></div><div class="meter" id="meter"><i></i></div><div class="k" id="kR"><svg viewBox="0 0 24 24"><path d="M21 12 11 3v6H3v6h8v6z"/></svg></div></div></div>
 <div id="izq"><button id="again" hidden></button><button id="menu" hidden>Menú<b> (Esc)</b></button></div><button id="cam">Cámara: TV</button><button id="mute">Sonido: sí</button>
 <div id="fiesta" role="status" hidden></div><div id="fps"></div>
-<section id="card"><button id="his">Modo historia</button><button id="oly" hidden>Olympics</button><div id="ev" role="group" aria-label="Distancia en metros"></div><h1 id="ttl">100 metros</h1><div id="eqa" class="equipo" role="group" aria-label="Equipo" hidden><span></span><div></div></div><div id="eqb" class="equipo" role="group" aria-label="Equipo del jugador 2" hidden><span></span><div></div></div><div id="body"><p>Toca las flechas izquierda y derecha. Cuanto más rápido las toques, más rápido corres.</p><p>Da lo mismo el orden: alternadas, repetidas o las dos a la vez. Dejarlas apretadas no suma.</p></div><button id="dosb" aria-pressed="false">2 jugadores en este compu</button><div id="pi" role="group" aria-label="Pista"><span id="pit">Tu pista</span><div></div></div><label class="f" id="n1f">Tu nombre, sale en los récords<input id="n1" maxlength="12" autocomplete="off" placeholder="Jugador"></label><div id="j2" hidden><label class="f">Nombre del jugador 2<input id="n2" maxlength="12" autocomplete="off" placeholder="Jugador 2"></label><div id="pib" role="group" aria-label="Pista del jugador 2"><span id="pit2"></span><div></div></div></div><div id="bo" role="group" aria-label="Bots en la carrera" hidden><span>Bots en la carrera</span><button id="bom" aria-label="Quitar un bot">−</button><output id="bon">0</output><button id="boM" aria-label="Agregar un bot">+</button></div><label id="nv">Nivel de los bots <output id="nvo"></output><input id="nvi" type="range" min="0" max="120" step="1"></label><div id="nbm" role="group" aria-label="Cambiar todos los bots a la vez" hidden><span>Todos</span></div><div id="nb" role="group" aria-label="Nivel de cada bot" hidden></div><button id="nbt"></button><button id="go">Correr (Espacio)</button><p id="rec"></p><button id="pjb"></button><button id="pjb2" hidden></button><button id="net">Jugar online con amigos</button></section><div id="cine" hidden><i></i><p role="status"></p><button>Saltar</button></div><div id="tags" aria-hidden="true"></div>
+<section id="card"><button id="his">Modo historia</button><button id="oly" hidden>Olympics</button><div id="ev" role="group" aria-label="Distancia en metros"></div><h1 id="ttl">100 metros</h1><div id="eqa" class="equipo" role="group" aria-label="Equipo" hidden><span></span><div></div></div><div id="eqb" class="equipo" role="group" aria-label="Equipo del jugador 2" hidden><span></span><div></div></div><div id="body"><p>Toca las flechas izquierda y derecha. Cuanto más rápido las toques, más rápido corres.</p><p>Da lo mismo el orden: alternadas, repetidas o las dos a la vez. Dejarlas apretadas no suma.</p></div><button id="dosb" aria-pressed="false">2 jugadores en este compu</button><div id="pi" role="group" aria-label="Pista"><span id="pit">Tu pista</span><div></div></div><label class="f" id="n1f">Tu nombre, sale en los récords<input id="n1" maxlength="12" autocomplete="off" placeholder="Jugador"></label><div id="j2" hidden><label class="f">Nombre del jugador 2<input id="n2" maxlength="12" autocomplete="off" placeholder="Jugador 2"></label><div id="pib" role="group" aria-label="Pista del jugador 2"><span id="pit2"></span><div></div></div></div><div id="bo" role="group" aria-label="Bots en la carrera" hidden><span>Bots en la carrera</span><button id="bom" aria-label="Quitar un bot">−</button><output id="bon">0</output><button id="boM" aria-label="Agregar un bot">+</button></div><label id="nv">Nivel de los bots <output id="nvo"></output><input id="nvi" type="range" min="0" max="100" step="1"></label><div id="nbm" role="group" aria-label="Cambiar todos los bots a la vez" hidden><span>Todos</span></div><div id="nb" role="group" aria-label="Nivel de cada bot" hidden></div><button id="nbt"></button><button id="go">Correr (Espacio)</button><p id="rec"></p><button id="pjb"></button><button id="pjb2" hidden></button><button id="net">Jugar online con amigos</button></section><div id="cine" hidden><i></i><p role="status"></p><button>Saltar</button></div><div id="tags" aria-hidden="true"></div>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 <script type="module">
-import'./js/p2p.js?v=c0dd024a';
+import'./js/p2p.js?v=58303151';
 import * as THREE from 'three';
 import{EXRLoader}from'./lib/loaders/EXRLoader.js';
-import{alfa,loadModel,loadB64,dress,undress,runPose,strideLen,POSES,mix,setBib}from'./js/people.js?v=c0dd024a';
-import{PJ,CUERPO,PIEL,PELO,COLOR as TINTA,BASE,limpia,viste}from'./js/personajes.js?v=c0dd024a';
-import{fuegos}from'./js/fuegos.js?v=c0dd024a';
-import{buildStadium,makeTrack,LANE,SUN,vueltas}from'./js/stadium.js?v=c0dd024a';
-import{REF as MARCA,PASO,LEO,campo,tabla,tiemposFinal,patio,cinematicas,podio,LUGARES,medalla}from'./js/historia.js?v=c0dd024a';
-import{nube}from'./js/nube.js?v=c0dd024a';
-import{Net,MAX,EQ,DIST,LEGS,MUERTO,RONDAS,pasan,FIN,PARTES,DIF,nivelR,NIVEL}from'./js/online.js?v=c0dd024a';
+import{alfa,loadModel,loadB64,dress,undress,runPose,strideLen,POSES,mix,setBib}from'./js/people.js?v=58303151';
+import{PJ,CUERPO,PIEL,PELO,COLOR as TINTA,BASE,limpia,viste}from'./js/personajes.js?v=58303151';
+import{fuegos}from'./js/fuegos.js?v=58303151';
+import{buildStadium,makeTrack,LANE,SUN,vueltas}from'./js/stadium.js?v=58303151';
+import{REF as MARCA,PASO,LEO,campo,tabla,tiemposFinal,patio,cinematicas,podio,LUGARES,medalla}from'./js/historia.js?v=58303151';
+import{nube}from'./js/nube.js?v=58303151';
+import{Net,MAX,EQ,DIST,LEGS,MUERTO,RONDAS,pasan,FIN,PARTES,DIF,nivelR,NIVEL}from'./js/online.js?v=58303151';
 const $=i=>document.getElementById(i),cv=$('c');
 const posta1=d=>d==='3x133'?'3x133.33':d; // nombre del relevo como se lee
 for(const k of DIST){const b=document.createElement('button');b.id='p'+k;b.textContent=LEGS[k]?posta1(k):k;if(LEGS[k]){if(!$('relt')){const s=document.createElement('span');s.id='relt';s.textContent='Relevos';s.hidden=true;$('ev').append(s)}b.className='rel';b.hidden=true;b.setAttribute('aria-label','Relevo '+posta1(k))}else b.setAttribute('aria-label',k+' metros');$('ev').append(b)}
 // ---------- Ajustes ----------
 const EV={                                  // best: tiempo con toques parejos a REF por segundo (no es un tope)
-  100:{best:9.5,rival:[9.79,9.79,9.81,9.82,9.85,9.88,9.91],jit:.1,wr:'9.58',or:'9.63',a:-50,key:'cien-metros-record-v2'},
-  200:{best:18.9,rival:[19.46,19.62,19.70,19.99,20.02,20.07,20.26],jit:.16,wr:'19.19',or:'19.30',a:15.6,key:'cien-metros-record-200-v2'}};
+  100:{best:9.58,rival:[9.79,9.79,9.81,9.82,9.85,9.88,9.91],jit:.1,wr:'9.58',or:'9.63',a:-50,key:'cien-metros-record-v2'},
+  200:{best:19.19,rival:[19.46,19.62,19.70,19.99,20.02,20.07,20.26],jit:.16,wr:'19.19',or:'19.30',a:15.6,key:'cien-metros-record-200-v2'}};
 // de 10 a 90 m: misma recta y mismos corredores que los 100, con la largada más cerca de la meta
 for(let d=10;d<100;d+=10)EV[d]={...EV[100],wr:'',or:'',key:'cien-metros-record-'+d};
 // 300 y 400 m: mismos rivales que los 200, llevados al ritmo de cada prueba; óvalo de 400 m, con la largada en la curva
-for(const[d,best,wr,or]of[[300,30.5,'30.69',''],[400,43,'43.03','43.03']])EV[d]={best,rival:EV[200].rival.map(t=>+(t*best/18.9).toFixed(2)),jit:.16*best/18.9,wr,or,a:15.6,b:100,key:'cien-metros-record-'+d};
+for(const[d,best,k,wr,or]of[[300,30.69,30.5/18.9,'30.69',''],[400,43.03,43/18.9,'43.03','43.03']])EV[d]={best,rival:EV[200].rival.map(t=>+(t*k).toFixed(2)),jit:.16*k,wr,or,a:15.6,b:100,key:'cien-metros-record-'+d};
 // relevos (solo online): una vuelta a la pista, con el mismo ritmo de los 100 o los 200
 for(const[d,n]of[['4x100',100],['2x200',200]])EV[d]={...EV[n],leg:n,dist:400,a:15.6,b:100,wr:n===100?'36.84':'',or:n===100?'36.84':'',key:'cien-metros-record-'+d};
 // inventados por nosotros: tres tramos de 133.33 m (ritmo entre el de 100 y el de 200) y cinco de 80 m
@@ -121,14 +121,16 @@ for(const[d,n]of[['4x100',100],['2x200',200]])EV[d]={...EV[n],leg:n,dist:400,a:1
 EV['5x80']={...EV['4x100'],leg:80,wr:'',or:'',key:'cien-metros-record-5x80'}}
 // relevos de 400: una vuelta por corredor
 for(const n of[2,3,4])EV[n+'x400']={...EV[400],leg:400,dist:400*n,wr:n===4?'174.29':'',or:'',key:'cien-metros-record-'+n+'x400'};
+// marcas desde el ajuste de tiempos del 02-01-2027: las anteriores se corrieron con otra velocidad y no se comparan
+for(const d in EV)EV[d].key+='-t2';
 const full=d=>d>400?400:d>100?d:100,enX=d=>{const l=D>400?Math.max(0,Math.min(D/400-1,Math.floor(d/400))):0;return D>400?d-l*400-300:100-D+d}, // enX: metros sobre la recta (la meta es 100), contando las vueltas
  label=d=>EV[d].leg?'relevo '+posta1(d):d+' m';
 const REACT=.12, TAU=1.25;                 // reacción ideal y aceleración
 let D=100,E=100;                    // D: metros, E: prueba
-const REF=14, BAR=18;                      // toques por segundo de referencia; barra llena
+const REF=16, BAR=20;                      // toques por segundo de referencia; barra llena
 const REBOTE=.025;                         // la misma tecla antes de 25 ms es un rebote del teclado, no un toque
 let ME=3,mz=0;                              // mi corredor; su pista es r.lane
-const speedFor=(q,r)=>q<=0?0:r.VI*Math.sqrt(q/REF);
+const speedFor=(q,r)=>q<=0?0:r.VI*(q/REF)**(q<REF?.5:.25); // pasado el ritmo de referencia cada toque extra rinde menos, sin llegar a un tope
 
 // ---------- Estado ----------
 let markAt=0,setAt=0,endAt=0,state='menu',R=[],me,zero=0,simT=0,phaseAt=0,timers=[],mios=[],snd=true,ac,best=null,readyAt=0;
@@ -164,13 +166,13 @@ let pista2=lee('cien-metros-pista-2',4);if(!Number.isInteger(pista2)||pista2<0||
 let nivel=Math.min(NIVEL,Math.max(0,Number.isFinite(lee('cien-metros-nivel',90))?lee('cien-metros-nivel',90):90));
 // un nivel para todos, o uno para cada bot
 let varios=lee('cien-metros-varios',false)===true,niveles=lee('cien-metros-niveles',null);
-niveles=Array.isArray(niveles)&&niveles.length>=7&&niveles.every(v=>Number.isFinite(v)&&v>=0&&v<=NIVEL)?[...niveles,...Array(19).fill(nivel)].slice(0,19):null;if(!niveles)varios=false;
+niveles=Array.isArray(niveles)&&niveles.length>=7&&niveles.every(v=>Number.isFinite(v)&&v>=0)?[...niveles.map(v=>Math.min(NIVEL,v)),...Array(19).fill(nivel)].slice(0,19):null;if(!niveles)varios=false;
 const nivelDe=i=>OL?nivelR(OL.r,OL.g):varios?niveles[i]:nivel;
-// 90 = los bots de siempre; 100 ronda 9.50 y 0 ronda 15 en los 100 m
+// 90 = los bots de siempre; 100 ronda 9.60 y 0 ronda 15 en los 100 m
 const ritmo=(n=nivel)=>n>=90?1-(n-90)*.003:1+(90-n)*.0061;
 function motor(pj){ // velocidad según personaje: su tiempo es el de toques parejos a REF por segundo, no un tope
   if(H){const q=MARCA[H.g]-REACT;return 60/(q-TAU*(1-Math.exp(-q/TAU)))}
-  const cap=PJ[pj][1],L=full(EV[E].leg??D),T=cap*EV[E].best/9.5,q=(cap?T:EV[E].best)-REACT;
+  const cap=PJ[pj][1],L=full(EV[E].leg??D),T=cap*EV[E].best/EV[100].best,q=(cap?T:EV[E].best)-REACT;
   return L/(q-TAU*(1-Math.exp(-q/TAU)));
 }
 let H=null;                                 // modo historia: {g, fase, c (competencia), linea, carril...}
@@ -346,17 +348,17 @@ function chispas(now){
 // ---------- Online ----------
 // Récord de cada prueba: parte de la marca mundial real si existe, y desde ahí lo rompen los jugadores.
 // Se guarda en este navegador, en la base común (mundo) y se comparte con todos los que entran a la misma sala.
-const REC={};for(const d of DIST){const w=+EV[d].wr;if(w)REC[d]={t:w,n:'',r:1};const g=lee('cien-metros-marcas',{})[d];if(g&&g.t>0&&!(REC[d]?.t<=g.t))REC[d]={t:+g.t,n:String(g.n??''),y:g.y};
+const REC={};for(const d of DIST){const w=+EV[d].wr;if(w)REC[d]={t:w,n:'',r:1};const g=lee('cien-metros-marcas-t2',{})[d];if(g&&g.t>0&&!(REC[d]?.t<=g.t))REC[d]={t:+g.t,n:String(g.n??''),y:g.y};
   let b=0;try{b=+localStorage.getItem(EV[d].key)}catch{}if(b>0&&!(REC[d]?.t<=b))REC[d]={t:b,n:'',y:1}}
 const quien=d=>REC[d]?.y?(LEGS[d]?'Tu equipo':'Tú'):REC[d]?.n??'';
 function marca(d,t,n,y){
   if(!(t>0)||REC[d]?.t<=t)return false;
-  REC[d]={t,n,y:y?1:0};guarda('cien-metros-marcas',Object.fromEntries(Object.entries(REC).filter(([,r])=>!r.r)));comparte();recs();pronto();return true;
+  REC[d]={t,n,y:y?1:0};guarda('cien-metros-marcas-t2',Object.fromEntries(Object.entries(REC).filter(([,r])=>!r.r)));comparte();recs();pronto();return true;
 }
 // Récord mundial de cada personaje en cada prueba individual: lo ponen y lo rompen los jugadores
-const RP={};{const g=lee('cien-metros-marcas-personaje',{});for(const d of DIST)if(!LEGS[d])for(const i in PJ){const r=g?.[d+':'+i];if(r&&r.t>0)RP[d+':'+i]={t:+r.t,n:String(r.n??''),y:r.y?1:0}}}
+const RP={};{const g=lee('cien-metros-marcas-personaje-t2',{});for(const d of DIST)if(!LEGS[d])for(const i in PJ){const r=g?.[d+':'+i];if(r&&r.t>0)RP[d+':'+i]={t:+r.t,n:String(r.n??''),y:r.y?1:0}}}
 const mejorP=(d,i,t)=>!LEGS[d]&&t>0&&t<1e9&&!(RP[d+':'+i]?.t<=t);
-function marcaP(d,i,t,n,y){if(!PJ[i]||!mejorP(d,i,t))return false;RP[d+':'+i]={t,n,y:y?1:0};guarda('cien-metros-marcas-personaje',RP);comparte();recs();pronto();return true}
+function marcaP(d,i,t,n,y){if(!PJ[i]||!mejorP(d,i,t))return false;RP[d+':'+i]={t,n,y:y?1:0};guarda('cien-metros-marcas-personaje-t2',RP);comparte();recs();pronto();return true}
 const compP=()=>PJ.map((_,i)=>[i,RP[E+':'+i]]).filter(([,r])=>r).map(([i,r])=>[i,r.t,r.n||net.nick]);
 const comparte=()=>net?.soy({rp:[E,compP()],pj,p:lookOnline(),j2:dos?{n:nombre(2),pj:pj2,p:lookOnline(2)}:null,rc:Object.fromEntries(Object.entries(REC).filter(([,r])=>!r.r).map(([d,r])=>[d,[r.t,r.n||net.nick]]))});
 function recs(){$('wr').textContent=REC[E]?fmt(REC[E].t):'--';$('wn').textContent=quien(E);$('recs').firstElementChild.style.display=H?'none':'';$('or').textContent=best?fmt(best):'--';$('orl').textContent=LEGS[E]?'EQ':'TÚ';
