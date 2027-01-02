@@ -1,6 +1,6 @@
 # 100 metros
 
-Juego de atletismo en 3D para el navegador. Alterna las flechas izquierda y derecha: cuanto más rápido las toques, más rápido corres.
+Juego de atletismo en 3D para el navegador. Toca las flechas izquierda y derecha, en cualquier orden: cuanto más rápido las toques, más rápido corres.
 
 - Carreras de 10 a 100 m, de 10 en 10, y 200 m.
 - Modo historia: un niño de 5th grade y su primera competencia de 60 m.
