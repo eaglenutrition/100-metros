@@ -1,7 +1,7 @@
 // Salas online sobre la capacidad "room" de la página: todo viaja como presencia (estado absoluto), nada se guarda.
 // Todos comparten el reloj del anfitrión, y solo él publica el resultado oficial (res), para que todas las pantallas muestren lo mismo.
 // Vestíbulo: cada jugador anuncia su sala. Sala: {n:nombre, h:anfitrión, d:prueba, go:{id,d,l:[peers],c:[pistas],m}, c:pista que pido, j2:{n,pj,p} segundo jugador del mismo compu (viaja como el corredor "<peer>~2", con c2 y r2), car:{peer:pista concedida}, r:{i,x,v,t,f}, q:mi hora, e:{peer:[q,hora anfitrión]}, res:{id,at,o:[[peer,tiempo,vel]],w:[quién batió el récord, 1 si había una marca antes]}}
-import{limpia,PJ}from'./personajes.js?v=58303151';
+import{limpia,PJ}from'./personajes.js?v=19a77015';
 export const MAX=8,DIST=[10,20,30,40,50,60,70,80,90,100,200,300,400,'4x100','2x200','3x133','5x80','2x400','3x400','4x400'];
 export const LEGS={'4x100':4,'2x200':2,'3x133':3,'5x80':5,'2x400':2,'3x400':3,'4x400':4}; // corredores por equipo; 3x133 son tramos de 133.33 m
 export const EQ=4;                                          // equipos por relevo, como máximo
